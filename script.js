@@ -495,7 +495,11 @@ class MyClass {
         const totalSize = contentLength ? parseInt(contentLength, 10) : undefined;
         let pointer = 0;
 
-        var byteArray = new Uint8Array(contentLength);
+        // VRANAK fix: some servers send the file compressed (GitHub Pages does, for .pk3). Content-Length is then the
+        // compressed size, which is smaller than what arrives, and a buffer of that size cut the end off the file
+        // (the pk3 was then unreadable and the game started as plain Freedoom). The buffer now grows when the body
+        // is longer than announced and is trimmed to what really arrived.
+        var byteArray = new Uint8Array(totalSize > 0 ? totalSize : 0);
 
         let finished = false;
         this.resetProgress();
@@ -516,7 +520,7 @@ class MyClass {
     
                 let loaded = downloaded;
                 let total = totalSize;
-                let percent = (loaded / total)*100;
+                let percent = total > 0 ? Math.min(100, (loaded / total)*100) : 0;
                 this.updateProgress(percent);
         
                 loaded = Math.ceil(loaded / 1000000);
@@ -539,13 +543,14 @@ class MyClass {
                     console.log('performance.memory is not supported in this browser.');
                   }
         
-                let tempPointer = 0;
-                for(let i = pointer; i < pointer + value.length; i++)
+                if (pointer + value.length > byteArray.length)
                 {
-                    byteArray[i] = value[tempPointer];
-                    tempPointer++;
+                    let bigger = new Uint8Array(Math.max(pointer + value.length, Math.ceil(byteArray.length * 1.25) + 1048576));
+                    bigger.set(byteArray.subarray(0, pointer));
+                    byteArray = bigger;
                 }
-        
+                byteArray.set(value, pointer);
+
                 pointer += value.length;
         
             }
@@ -554,6 +559,7 @@ class MyClass {
 
         this.finishProgress();
 
+        if (pointer < byteArray.length) byteArray = byteArray.subarray(0, pointer);
         this.writeFileOwn(dest, byteArray);
         console.log('wrote ' + dest + ' (' + byteArray.length + ' bytes)');
         return byteArray.length;
