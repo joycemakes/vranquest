@@ -1,0 +1,583 @@
+<!DOCTYPE html><html data-game="aim"><head>
+<title>Aim the beam</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>html,body{margin:0;background:#05060c;overflow:hidden;touch-action:none}</style>
+</head>
+<!--
+VRANQUEST mini-game: Aim the beam. A reskin of Mini Golf from LittleJS Arcade
+(MIT License, Copyright (c) 2026 Frank Force; full text in ../LICENSE-LittleJSArcade.txt),
+built on the LittleJS engine (MIT, Copyright 2021 Frank Force; ../LICENSE-LittleJS.txt) and box2d.wasm.js
+(Box2D compiled to WebAssembly, as shipped in LittleJS Arcade's dist folder).
+Silent unless the address has sound=1 (see ../templates/engineLoader.js).
+Address: aim.html?hole=passport|jeff|editor|pm   (&auto=good|fair|miss ends at once, for testing)
+-->
+<script src="../templates/engineLoader.js"></script>
+<script src="../templates/textureGenerator.js"></script>
+<script src="../templates/gameFx.js"></script>
+<script src="../dist/box2d.wasm.js"></script>
+<script src="../font/vpx.js"></script>
+<script src="../templates/vrkArcade.js"></script>
+<script>
+'use strict';
+
+// belt and braces: silent unless ?sound=1 (the loader already did this before any game code)
+if (!window.VRK_SOUND) { soundEnable = false; soundVolume = 0; }
+
+canvasFixedSize = vec2(1920, 1080);
+cameraScale = 50;
+
+///////////////////////////////////////////////////////////////////////////////
+// Aim the beam: Vran's thought, pulled back from his forehead, across Canada to the person the Letter is for
+
+const COURSE_SIZE = vec2(34, 17);   // the map; its edge is a wall
+const WALL_THICKNESS = 1;
+const BALL_DIAMETER = 1.0;
+const HOLE_DIAMETER = 1.7;
+const MAX_DRAG = 9;                 // world units of pull for full power
+const SHOT_STRENGTH = 24;
+const STOP_SPEED = .2;
+const TOO_HARD = .9;                // pulled past this: it goes pink and his nose bleeds
+const MAX_STROKES = 5;
+const MAX_TIME = 30;                // seconds, then it ends by itself
+const TEE = vec2(-14.6, -6.2);      // Surrey Central, his forehead
+
+// palette, from the travel map (art/raw/MAP_CANADA.png), toned down to the game's dark, muted look
+const C = {
+    ocean: rgb(.07,.10,.33), oceanHi: rgb(.13,.18,.46), us: rgb(.23,.22,.27), usHi: rgb(.28,.27,.32),
+    land: [rgb(.22,.38,.15), rgb(.25,.42,.17), rgb(.20,.35,.14), rgb(.27,.44,.18)],
+    prairie: [rgb(.55,.44,.17), rgb(.60,.48,.19), rgb(.50,.40,.16)],
+    tundra: [rgb(.45,.49,.42), rgb(.50,.54,.47), rgb(.58,.60,.58)],
+    pine: rgb(.09,.22,.10), pineHi: rgb(.14,.30,.13),
+    rock: rgb(.40,.31,.24), rockDk: rgb(.24,.18,.14), snow: rgb(.86,.87,.90),
+    lake: rgb(.06,.12,.40), lakeRim: rgb(.36,.52,.80),
+    roof: rgb(.60,.20,.16), wall: rgb(.80,.76,.66),
+    thought: rgb(.72,.86,1), thoughtCore: rgb(1,1,1), pink: rgb(.95,.50,.66),
+};
+
+// One hole per Letter. Rockies: wall segments (a to b); lakes: round walls; walkers: Cynics and aides.
+const HOLES = {
+    // the short first one: Surrey Central to the passport office in Ottawa; the south road round the Rockies is open
+    passport: {
+        to: 'THE PASSPORT OFFICE, OTTAWA', label: 'PASSPORT OFFICE', place: 'ottawa', hole: vec2(9.5, -5),
+        rockies: [[vec2(-12.5, 8.5), vec2(-10.5, 3)], [vec2(-10.5, 3), vec2(-9.2, -2.6)]],
+        lakes: [{pos: vec2(2, 9.6), d: 9}, {pos: vec2(4.2, -7.4), d: 1.8}],
+        walkers: [{kind: 'cynic', pos: vec2(1, -4.5), axis: 'y', range: 2.4, speed: 1.2}],
+    },
+    // to Jeff in Quebec: through the pass in the Rockies, round the Bay
+    jeff: {
+        to: 'JEFF, QUEBEC', label: 'JEFF', place: 'quebec', hole: vec2(13, -2.6),
+        rockies: [[vec2(-12.8, 8.5), vec2(-11.4, 3.6)], [vec2(-10.6, 1), vec2(-9.2, -4)], [vec2(-9.2, -4), vec2(-8.6, -8.5)]],
+        lakes: [{pos: vec2(3, 9.2), d: 10}, {pos: vec2(6, -6.6), d: 2.2}, {pos: vec2(-1.6, 1.6), d: 1.6}],
+        walkers: [{kind: 'cynic', pos: vec2(-3, -3), axis: 'y', range: 3, speed: 1.4},
+                  {kind: 'cynic', pos: vec2(8, -1), axis: 'y', range: 2.6, speed: 1.8}],
+    },
+    // to the editor's tower in Toronto, in among the lakes
+    editor: {
+        to: 'THE EDITOR, TORONTO', label: 'THE EDITOR', place: 'toronto', hole: vec2(6.4, -7),
+        rockies: [[vec2(-12.8, 8.5), vec2(-10.8, 1)], [vec2(-10.8, 1), vec2(-10, -2.6)], [vec2(-9.4, -5.6), vec2(-9, -8.5)]],
+        lakes: [{pos: vec2(2, 9.4), d: 9}, {pos: vec2(4.2, -5.2), d: 2.4}, {pos: vec2(8.6, -5.4), d: 1.7},
+                {pos: vec2(2.8, -7.6), d: 1.6}, {pos: vec2(-1.6, 1.6), d: 1.6}],
+        walkers: [{kind: 'cynic', pos: vec2(-4, -2), axis: 'y', range: 3.5, speed: 1.6},
+                  {kind: 'cynic', pos: vec2(6.4, -3.4), axis: 'x', range: 2.2, speed: 1.5}],
+    },
+    // to the Prime Minister's office in Ottawa: the hardest; a narrow pass, and aides at the door
+    pm: {
+        to: 'THE PRIME MINISTER, OTTAWA', label: 'THE PRIME MINISTER', place: 'ottawa', hole: vec2(10, -4.4),
+        rockies: [[vec2(-12.8, 8.5), vec2(-11.6, 2.6)], [vec2(-10.9, .2), vec2(-9.6, -5)], [vec2(-9.6, -5), vec2(-9.1, -8.5)]],
+        lakes: [{pos: vec2(2, 9.4), d: 9.6}, {pos: vec2(5.2, -6.8), d: 2.2}, {pos: vec2(-1.6, 1.6), d: 1.6}],
+        walkers: [{kind: 'cynic', pos: vec2(-3, -2.4), axis: 'y', range: 3.6, speed: 1.7},
+                  {kind: 'aide', pos: vec2(7.6, -4.4), axis: 'y', range: 2.6, speed: 2.2},
+                  {kind: 'aide', pos: vec2(10, -1.9), axis: 'x', range: 2.4, speed: 1.9}],
+    },
+};
+
+let holeKey = (VRK.param('hole') || 'passport').toLowerCase();
+if (!HOLES[holeKey]) holeKey = 'passport';
+const H = HOLES[holeKey];
+
+let ball, hole, icons;
+let courseObjects = [], walkers = [];
+let strokes = 0, startTime = 0, sunk = false, tooHard = false, tooHardAt = 0;
+let completeTimer = new Timer();
+let decor = [];                    // land pixels, pines, waves: generated once
+// aiming
+let aiming = false, aimStart = vec2(), aimPower = 0, aimDir = vec2(1, 0), keyAngle = 0, keyCharging = false;
+
+///////////////////////////////////////////////////////////////////////////////
+// the map
+
+function inPrairie(x, y) { return x > -9.6 + (y + 8.5) * .05 && x < -1.5 - (y + 8.5) * .2 && y < -.5; }
+
+function buildDecor()
+{
+    decor = [];
+    const rng = new RandomGenerator(holeKey.length * 977 + 13);
+    const half = COURSE_SIZE.scale(.5);
+    const cell = .5;
+    // the land, as coarse pixels
+    for (let x = -half.x + cell/2; x < half.x; x += cell)
+    for (let y = -half.y + cell/2; y < half.y; y += cell)
+    {
+        let pal = C.land;
+        if (y > 5.6 + sin(x * .7) * .6) pal = C.tundra;
+        else if (inPrairie(x, y)) pal = C.prairie;
+        decor.push({t: 'px', pos: vec2(x, y), color: pal[rng.int(pal.length)]});
+    }
+    // pines, thick in the boreal belt, sparse on the prairie, none on the tundra
+    for (let i = 0; i < 230; i++)
+    {
+        const p = vec2(rng.float(-half.x + .4, half.x - .4), rng.float(-half.y + .4, half.y - .6));
+        if (p.y > 5.4) continue;
+        if (inPrairie(p.x, p.y) && rng.float() < .8) continue;
+        if (p.distance(TEE) < 2.2 || p.distance(H.hole) < 1.8) continue;
+        decor.push({t: 'pine', pos: p, s: rng.float(.45, .75)});
+    }
+    // waves on the oceans round the edge, and the border with the States below
+    for (let i = 0; i < 90; i++)
+    {
+        const p = vec2(rng.float(-half.x - 4, half.x + 4), rng.float(-half.y, half.y + 4));
+        if (abs(p.x) < half.x + .6 && p.y < half.y + .6) continue;
+        decor.push({t: 'wave', pos: p, w: rng.float(.4, 1.1)});
+    }
+    // little towns
+    for (const tp of [vec2(-13.4, -6.9), vec2(-6, -6.5), vec2(-4.2, -3.6), vec2(0, -6.8), vec2(12.6, 1.4), vec2(14.5, -4)])
+        if (tp.distance(H.hole) > 2.5) decor.push({t: 'town', pos: tp});
+}
+
+function drawPine(p, s)
+{
+    drawPoly([p.add(vec2(0, s)), p.add(vec2(-s * .45, -s * .35)), p.add(vec2(s * .45, -s * .35))], C.pine);
+    drawRect(p.add(vec2(-.04 * s, s * .25)), vec2(s * .12, s * .4), C.pineHi);
+}
+
+function drawMap()
+{
+    const half = COURSE_SIZE.scale(.5);
+    // oceans on three sides, the States underneath
+    drawRect(vec2(0, 2), COURSE_SIZE.add(vec2(10, 12)), C.ocean);
+    drawRect(vec2(0, -half.y - 3), vec2(COURSE_SIZE.x + 10, 6), C.us);
+    for (let x = -half.x - 4; x < half.x + 4; x += 1.4)
+        drawRect(vec2(x, -half.y - 1.6 - abs(sin(x)) * .6), vec2(.5, .5), C.usHi);
+    // the land
+    for (const d of decor)
+        if (d.t === 'px') drawRect(d.pos, vec2(.52), d.color);
+    // a ragged coastline over the edge (decoration only; the edge is the wall)
+    const rng = new RandomGenerator(7);
+    for (let x = -half.x; x <= half.x; x += .5)
+    {
+        drawRect(vec2(x, half.y + .25), vec2(.5, rng.float(.1, .7)), C.tundra[0]);
+        drawRect(vec2(x, -half.y - .2), vec2(.5, .4), C.rockDk);
+    }
+    for (let y = -half.y; y <= half.y; y += .5)
+    {
+        drawRect(vec2(-half.x - .2, y), vec2(rng.float(.1, .7), .5), C.land[2]);
+        drawRect(vec2(half.x + .2, y), vec2(rng.float(.1, .7), .5), C.land[2]);
+    }
+    for (const d of decor)
+    {
+        if (d.t === 'wave') drawRect(d.pos.add(vec2(sin(time + d.pos.x) * .15, 0)), vec2(d.w, .12), C.oceanHi);
+        else if (d.t === 'pine') drawPine(d.pos, d.s);
+        else if (d.t === 'town')
+        {
+            drawRect(d.pos, vec2(.5, .35), C.wall);
+            drawPoly([d.pos.add(vec2(-.32, .17)), d.pos.add(vec2(.32, .17)), d.pos.add(vec2(0, .45))], C.roof);
+        }
+    }
+    // the faint pull of the line from the thought to the person (only while it is still)
+    if (ball && canShoot()) drawLine(ball.pos, hole.pos, .06, rgb(.72, .86, 1, .14));
+}
+
+function drawRockies(a, b)
+{
+    const d = b.subtract(a), len = d.length(), n = Math.max(2, Math.round(len / .9));
+    for (let i = 0; i <= n; i++)
+    {
+        const p = a.add(d.scale(i / n)).add(vec2(((i * 37) % 5 - 2) * .06, 0));
+        const s = 1.05 + ((i * 53) % 3) * .15;
+        drawPoly([p.add(vec2(0, s * .8)), p.add(vec2(-s * .62, -s * .5)), p.add(vec2(s * .62, -s * .5))], C.rockDk);
+        drawPoly([p.add(vec2(0, s * .8)), p.add(vec2(-s * .1, -s * .5)), p.add(vec2(s * .62, -s * .5))], C.rock);
+        drawPoly([p.add(vec2(0, s * .8)), p.add(vec2(-s * .22, s * .45)), p.add(vec2(s * .22, s * .45))], C.snow);
+    }
+}
+
+function drawLake(pos, dia)
+{
+    drawTile(pos, vec2(dia + .3), icons.circle, C.lakeRim);
+    drawTile(pos, vec2(dia), icons.circle, C.lake);
+    drawRect(pos.add(vec2(-dia * .15, dia * .12)), vec2(dia * .3, .1), rgb(.25, .35, .7, .7));
+}
+
+// Vran, the top of his head from above: hair, forehead, the glasses just under where the thought sits
+function drawVranHead()
+{
+    const p = TEE;
+    drawTile(p.add(vec2(0, .5)), vec2(2.6, 2.1), icons.circle, rgb(.22, .15, .10));          // hair
+    drawTile(p.add(vec2(0, -.35)), vec2(2.3, 1.7), icons.circle, rgb(.85, .69, .55));         // forehead
+    drawRect(p.add(vec2(0, -.75)), vec2(2.1, .12), rgb(.08, .08, .1));                         // the frame
+    drawTile(p.add(vec2(-.55, -.95)), vec2(.85, .6), icons.circle, rgb(.08, .08, .1));
+    drawTile(p.add(vec2(.55, -.95)), vec2(.85, .6), icons.circle, rgb(.08, .08, .1));
+    drawTile(p.add(vec2(-.55, -.95)), vec2(.62, .4), icons.circle, rgb(.45, .55, .65, .8));
+    drawTile(p.add(vec2(.55, -.95)), vec2(.62, .4), icons.circle, rgb(.45, .55, .65, .8));
+    if (tooHard)
+    {
+        // his nose bleeds
+        const t = min(1, (timeReal - tooHardAt) / 1.2);
+        drawRect(p.add(vec2(-.12, -1.45 - t * .5)), vec2(.14, .3 + t * 1), rgb(.7, .05, .08));
+        drawRect(p.add(vec2(.16, -1.4 - t * .35)), vec2(.12, .2 + t * .7), rgb(.7, .05, .08));
+    }
+}
+
+// the person the Letter is for
+function drawTarget(pos)
+{
+    const pulse = .5 + .5 * sin(time * 3);
+    drawTile(pos, vec2(HOLE_DIAMETER + .9 + pulse * .3), icons.circle, rgb(.95, .85, .5, .18));
+    drawTile(pos, vec2(HOLE_DIAMETER), icons.circle, rgb(.05, .06, .12, .85));
+    const b = pos.add(vec2(0, 1.5));
+    if (H.place === 'ottawa')
+    {
+        drawRect(b, vec2(2.2, .8), rgb(.62, .58, .50));
+        drawRect(b.add(vec2(0, .6)), vec2(.5, .9), rgb(.62, .58, .50));
+        drawPoly([b.add(vec2(-.3, 1.05)), b.add(vec2(.3, 1.05)), b.add(vec2(0, 1.6))], rgb(.30, .50, .40));
+        drawRect(b.add(vec2(-1.1, .48)), vec2(.3, .16), rgb(.30, .50, .40));
+        drawRect(b.add(vec2(1.1, .48)), vec2(.3, .16), rgb(.30, .50, .40));
+    }
+    else if (H.place === 'toronto')
+    {
+        drawRect(b.add(vec2(0, .6)), vec2(.24, 2.2), rgb(.62, .60, .58));
+        drawTile(b.add(vec2(0, 1.1)), vec2(.6, .35), icons.circle, rgb(.70, .68, .64));
+        drawRect(b.add(vec2(.9, -.05)), vec2(.7, 1.1), rgb(.35, .37, .45));
+        drawRect(b.add(vec2(-.8, -.15)), vec2(.6, .9), rgb(.40, .42, .50));
+    }
+    else
+    {
+        drawRect(b, vec2(1.1, .7), C.wall);
+        drawPoly([b.add(vec2(-.7, .35)), b.add(vec2(.7, .35)), b.add(vec2(0, .9))], C.roof);
+    }
+}
+
+// Cynics (grey coats, arms folded) and aides (dark suits, a lanyard), seen from above
+function drawWalker(w)
+{
+    const p = w.obj.pos, aide = w.kind === 'aide';
+    const body = aide ? rgb(.12, .13, .2) : rgb(.42, .42, .44), skin = rgb(.80, .64, .52);
+    const step = sin(time * 8 + p.x) * .12;
+    drawTile(p.add(vec2(.12, -.12)), vec2(1.3, 1.0), icons.circle, rgb(0, 0, 0, .3));
+    drawRect(p.add(vec2(-.28, -.5 + step)), vec2(.22, .4), rgb(.1, .1, .1));
+    drawRect(p.add(vec2(.28, -.5 - step)), vec2(.22, .4), rgb(.1, .1, .1));
+    drawTile(p, vec2(1.3, .9), icons.circle, body);
+    if (aide) { drawRect(p.add(vec2(0, .1)), vec2(.12, .5), rgb(.85, .82, .7)); drawRect(p.add(vec2(0, -.2)), vec2(.22, .16), rgb(.2, .5, .8)); }
+    else drawRect(p.add(vec2(0, -.05)), vec2(.95, .22), rgb(.32, .32, .34));        // folded arms
+    drawTile(p.add(vec2(0, .52)), vec2(.62), icons.circle, skin);
+    drawTile(p.add(vec2(0, .62)), vec2(.62, .4), icons.circle, aide ? rgb(.15, .1, .08) : rgb(.55, .55, .55));
+    VRK_worldLabel(aide ? 'AIDE' : 'CYNIC', p.add(vec2(0, -1.05)));
+}
+
+let worldLabels = [];
+function VRK_worldLabel(s, pos) { worldLabels.push({s, pos}); }
+
+///////////////////////////////////////////////////////////////////////////////
+// physics objects
+
+function addCourseObject(o) { courseObjects.push(o); return o; }
+
+function createWall(pos, size, angle = 0)
+{
+    const w = addCourseObject(new Box2dStaticObject(pos));
+    w.addBox(size, vec2(), angle, 0, .25, .9);
+    w.render = () => {};
+    return w;
+}
+
+function createRidge(a, b)
+{
+    const d = b.subtract(a), mid = a.add(d.scale(.5));
+    const angle = -Math.atan2(d.y, d.x);
+    const w = addCourseObject(new Box2dStaticObject(mid));
+    w.addBox(vec2(d.length() + .6, 1.3), vec2(), angle, 0, .3, .6);
+    w.render = () => drawRockies(a, b);
+    return w;
+}
+
+function createLake(pos, d)
+{
+    const p = addCourseObject(new Box2dStaticObject(pos));
+    p.addCircle(d, vec2(), 0, .3, .5);
+    p.render = () => drawLake(pos, d);
+    return p;
+}
+
+function createWalker(spec)
+{
+    const b = addCourseObject(new Box2dStaticObject(spec.pos));
+    b.addBox(vec2(1.2, 1.4), vec2(), 0, 0, .3, .7);
+    const w = {kind: spec.kind, obj: b, basePos: spec.pos.copy(), axis: spec.axis, range: spec.range, speed: spec.speed, phase: 0};
+    b.render = () => drawWalker(w);
+    walkers.push(w);
+    return b;
+}
+
+class Thought extends Box2dObject
+{
+    constructor(pos)
+    {
+        super(pos);
+        this.addCircle(BALL_DIAMETER, vec2(), 1, .25, .1);
+        this.setLinearDamping(.22);
+        this.setAngularDamping(.14);
+        this.setBullet(true);
+        this.trail = [];
+    }
+    update()
+    {
+        super.update();
+        if (this.getSpeed() > 1) { this.trail.unshift(this.pos.copy()); if (this.trail.length > 12) this.trail.length = 12; }
+        else if (this.trail.length) this.trail.pop();
+    }
+    render()
+    {
+        const pink = tooHard, col = pink ? C.pink : C.thought;
+        for (let i = 0; i < this.trail.length; i++)
+        {
+            const t = i / this.trail.length;
+            drawTile(this.trail[i], vec2(BALL_DIAMETER * (1 - t * .6)), icons.circle, col.scale(1, (1 - t) * .35));
+        }
+        // it wobbles, like a thought
+        const wob = vec2(sin(time * 9) * .06, cos(time * 7.3) * .06);
+        const s = 1 + sin(time * 11) * .07;
+        drawTile(this.pos.add(wob), vec2(BALL_DIAMETER * 1.9 * s), icons.circle, col.scale(1, .18));
+        drawTile(this.pos.add(wob), vec2(BALL_DIAMETER * s, BALL_DIAMETER * (2 - s)), icons.circle, col);
+        drawTile(this.pos.add(wob.scale(.5)), vec2(BALL_DIAMETER * .48), icons.circle, C.thoughtCore);
+    }
+    beginContact(other)
+    {
+        if (other === hole) return;
+        const speed = this.getSpeed();
+        if (speed > 2)
+        {
+            const vel = this.getLinearVelocity();
+            const dirAngle = vel.lengthSquared() ? vel.scale(-1).angle() : 0;
+            const k = clamp((speed - 2) / 28);
+            new ParticleEmitter(this.pos, dirAngle, 0, .08, 40 + 160 * k, 2, undefined,
+                rgb(.8, .9, 1, .8), rgb(.6, .75, 1, .7), rgb(.8, .9, 1, 0), rgb(.6, .75, 1, 0),
+                .35, .16, .5, .1 + .1 * k, .03, .94, 1, 0, .7, .15, .5, false, true, true);
+        }
+    }
+}
+
+class Target extends Box2dStaticObject
+{
+    constructor(pos)
+    {
+        super(pos);
+        this.pos = pos.copy();
+        this.addCircle(HOLE_DIAMETER, vec2(), 0, 0, 0, true);
+    }
+    beginContact(other)
+    {
+        if (other !== ball || completeTimer.isSet() || tooHard || VRK.isEnded()) return;
+        if (ball.getSpeed() > 16) return;
+        completeTimer.set(1.0);
+        sunk = true;
+        ball.setLinearDamping(8);
+        ball.setAngularDamping(8);
+        ball.setLinearVelocity(ball.getLinearVelocity().scale(.25));
+        ball.applyAcceleration(this.pos.subtract(ball.pos).scale(4), ball.getCenterOfMass());
+    }
+    render() { drawTarget(this.pos); }
+}
+
+function buildHole()
+{
+    const half = COURSE_SIZE.scale(.5);
+    createWall(vec2(0,  half.y + WALL_THICKNESS/2), vec2(COURSE_SIZE.x + 2*WALL_THICKNESS, WALL_THICKNESS));
+    createWall(vec2(0, -half.y - WALL_THICKNESS/2), vec2(COURSE_SIZE.x + 2*WALL_THICKNESS, WALL_THICKNESS));
+    createWall(vec2( half.x + WALL_THICKNESS/2, 0), vec2(WALL_THICKNESS, COURSE_SIZE.y));
+    createWall(vec2(-half.x - WALL_THICKNESS/2, 0), vec2(WALL_THICKNESS, COURSE_SIZE.y));
+    for (const [a, b] of H.rockies) createRidge(a, b);
+    for (const l of H.lakes) createLake(l.pos, l.d);
+    for (const w of H.walkers) createWalker(w);
+    hole = new Target(H.hole);
+    ball = new Thought(TEE);
+    const head = addCourseObject(new EngineObject(TEE, vec2(1)));
+    head.renderOrder = -1;
+    head.update = () => {};
+    head.render = drawVranHead;
+    keyAngle = H.hole.subtract(TEE).angle();
+}
+
+function canShoot()
+{
+    return ball && !completeTimer.isSet() && !tooHard && !VRK.isEnded() && strokes < MAX_STROKES && ball.getSpeed() < STOP_SPEED;
+}
+
+function shoot(dir, power)
+{
+    if (!canShoot() || power < .05) return;
+    strokes++;
+    if (power >= TOO_HARD)
+    {
+        tooHard = true;
+        tooHardAt = timeReal;
+        addScreenShake(.4, .5);
+    }
+    ball.applyAcceleration(dir.normalize().scale(min(power, 1.05) * SHOT_STRENGTH), ball.getCenterOfMass());
+}
+
+///////////////////////////////////////////////////////////////////////////////
+const END_TEXT = 'Just a coincidence, I\'m sure.';
+const ENDS = {
+    good: [{text: 'Word for word.', color: VRK.GOLD}, {text: END_TEXT}],
+    fair: [{text: 'It arrived garbled.', color: VRK.PALE}, {text: END_TEXT}],
+    miss: [{text: 'Too much truth.', color: VRK.PINK}, {text: END_TEXT}],
+};
+
+async function gameInit()
+{
+    await box2dInit();
+    icons = initDefaultAtlas();
+    canvasClearColor = rgb(.03, .04, .09);
+    touchGamepadEnable = false;
+    buildDecor();
+    buildHole();
+    startTime = timeReal;
+    console.log('VRKARCADE-PAGE start aim ' + holeKey + ' sound ' + (soundEnable ? 'on' : 'off'));
+}
+
+function gameUpdate()
+{
+    VRK.autoCheck(ENDS);
+    if (VRK.isEnded()) { aiming = keyCharging = false; return; }
+
+    const t = timeReal - startTime;
+    // sunk
+    if (completeTimer.elapsed()) { VRK.finish(strokes <= 1 ? 'good' : 'fair', ENDS[strokes <= 1 ? 'good' : 'fair']); return; }
+    // too hard: it goes pink, his nose bleeds
+    if (tooHard && timeReal - tooHardAt > 1.6) { VRK.finish('miss', ENDS.miss); return; }
+    // out of strokes or out of time and still not there
+    const still = ball.getSpeed() < STOP_SPEED;
+    if (!sunk && !tooHard && ((strokes >= MAX_STROKES && still) || t > MAX_TIME))
+    {
+        VRK.finish('miss', [{text: 'It fizzled out on the way.', color: VRK.PALE}, {text: END_TEXT}]);
+        return;
+    }
+
+    // pointer or one thumb: press anywhere, pull back, let go (the shot goes the other way)
+    if (!aiming && !keyCharging && mouseWasPressed(0) && canShoot())
+    {
+        aiming = true;
+        aimStart = mousePos.copy();
+    }
+    if (aiming)
+    {
+        const pull = mousePos.subtract(aimStart);
+        aimPower = clamp(pull.length() / MAX_DRAG, 0, 1.05);
+        if (pull.length() > .3) aimDir = pull.scale(-1).normalize();
+        if (!mouseIsDown(0))
+        {
+            aiming = false;
+            if (pull.length() > .3) shoot(aimDir, aimPower);
+            aimPower = 0;
+        }
+    }
+
+    // keyboard: arrows (or A and D) turn the aim, hold Space (or Up, W, Enter) to pull back, let go to send it
+    if (!aiming)
+    {
+        const k = keyDirection();
+        keyAngle += k.x * timeDelta * 1.6;
+        if (k.x) aimDir = vec2().setAngle(keyAngle, 1);
+        const held = keyIsDown('Space') || keyIsDown('Enter') || keyIsDown('ArrowUp') || keyIsDown('KeyW');
+        if (held && canShoot())
+        {
+            if (!keyCharging) { keyCharging = true; aimPower = 0; aimDir = vec2().setAngle(keyAngle, 1); }
+            aimPower = min(1.05, aimPower + timeDelta * .62);
+        }
+        else if (keyCharging)
+        {
+            keyCharging = false;
+            shoot(vec2().setAngle(keyAngle, 1), aimPower);
+            aimPower = 0;
+        }
+    }
+
+    const half = COURSE_SIZE.scale(.5).add(vec2(3));
+    if (abs(ball.pos.x) > half.x || abs(ball.pos.y) > half.y) { ball.setTransform(TEE, 0); ball.setLinearVelocity(vec2()); }
+}
+
+function gameUpdatePost()
+{
+    setCameraPos(vec2(0, -.6));
+    for (const w of walkers)
+    {
+        w.phase += timeDelta * w.speed;
+        const off = sin(w.phase) * w.range, np = w.basePos.copy();
+        if (w.axis === 'x') np.x += off; else np.y += off;
+        w.obj.setTransform(np, w.obj.angle);
+    }
+    if (ball && !completeTimer.isSet())
+    {
+        const s = ball.getSpeed();
+        if (s > STOP_SPEED && s < STOP_SPEED * 10) ball.setLinearVelocity(ball.getLinearVelocity().scale(.92));
+    }
+}
+
+function gameRender()
+{
+    worldLabels = [];
+    drawMap();
+}
+
+function gameRenderPost()
+{
+    const W = mainCanvasSize.x, Hh = mainCanvasSize.y;
+    // labels on the map
+    for (const L of worldLabels) { const s = worldToScreen(L.pos); VRK.text(L.s, s.x, s.y, 2, VRK.PALE); }
+    const hs = worldToScreen(hole.pos.add(vec2(0, 4.0)));
+    VRK.text(H.label, hs.x, hs.y, 3, VRK.CREAM);
+
+    // the pull: an arrow from the thought, pale blue, pink past the line
+    if ((aiming || keyCharging) && canShoot())
+    {
+        const p = aimPower, pinkNow = p >= TOO_HARD;
+        const col = pinkNow ? C.pink : C.thought;
+        const dir = aimDir, tip = ball.pos.add(dir.scale(1 + 6 * min(p, 1)));
+        const base = tip.subtract(dir.scale(1)), perp = vec2(-dir.y, dir.x);
+        const a = worldToScreen(ball.pos), bb = worldToScreen(base), tp = worldToScreen(tip);
+        const p1 = worldToScreen(base.add(perp.scale(.35))), p2 = worldToScreen(base.subtract(perp.scale(.35)));
+        mainContext.save();
+        mainContext.strokeStyle = col.toString(); mainContext.lineWidth = 9; mainContext.globalAlpha = .85;
+        mainContext.beginPath(); mainContext.moveTo(a.x, a.y); mainContext.lineTo(bb.x, bb.y); mainContext.stroke();
+        mainContext.fillStyle = col.toString();
+        mainContext.beginPath(); mainContext.moveTo(tp.x, tp.y); mainContext.lineTo(p1.x, p1.y); mainContext.lineTo(p2.x, p2.y); mainContext.fill();
+        mainContext.restore();
+        // the strength bar: blue, then the pink part at the top
+        const bx = W / 2 - 300, by = Hh - 70, bw = 600, bh = 26;
+        VRK.panel(bx - 18, by - 22, bw + 36, bh + 44, .9);
+        mainContext.fillStyle = '#121a3a'; mainContext.fillRect(bx, by, bw, bh);
+        mainContext.fillStyle = '#7a3048'; mainContext.fillRect(bx + bw * TOO_HARD, by, bw * (1 - TOO_HARD), bh);
+        mainContext.fillStyle = pinkNow ? '#f080a8' : '#b8dcff'; mainContext.fillRect(bx, by + 6, bw * min(p, 1), bh - 12);
+    }
+
+    // the top line: who it is for, the strokes, the time left
+    VRK.panel(0, 0, W, 86, .88);
+    VRK.text('TO: ' + H.to, 40, 44, 3, VRK.CREAM, 'left');
+    const left = Math.max(0, MAX_TIME - (timeReal - startTime));
+    VRK.text('BEAMS ' + strokes + ' OF ' + MAX_STROKES, W - 40, 44, 3, VRK.GOLD, 'right');
+    mainContext.fillStyle = '#2a3060'; mainContext.fillRect(W / 2 + 120, 36, 300, 14);
+    mainContext.fillStyle = left < 8 ? '#e87a9a' : '#8a9ac8'; mainContext.fillRect(W / 2 + 120, 36, 300 * left / MAX_TIME, 14);
+    if (timeReal - startTime < 5 && !VRK.isEnded() && strokes === 0 && !aiming && !keyCharging)
+    {
+        const hint = 'PULL BACK FROM HIS FOREHEAD AND LET GO';
+        const hint2 = 'OR: ARROWS TO AIM, HOLD SPACE';
+        VRK.panel(W / 2 - 520, Hh - 150, 1040, 120, .85);
+        VRK.text(hint, W / 2, Hh - 112, 3, VRK.CREAM);
+        VRK.text(hint2, W / 2, Hh - 66, 3, VRK.PALE);
+    }
+    VRK.drawEnd();
+}
+
+engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+</script>
+</html>

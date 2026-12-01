@@ -1,0 +1,478 @@
+<!DOCTYPE html><html data-game="bear"><head>
+<title>The bear on top</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>html,body{margin:0;background:#05060c;overflow:hidden;touch-action:none}</style>
+</head>
+<!--
+VRANQUEST mini-game: The bear on top. A reskin of Jouster from LittleJS Arcade
+(MIT License, Copyright (c) 2026 Frank Force; full text in ../LICENSE-LittleJSArcade.txt),
+built on the LittleJS engine (MIT, Copyright 2021 Frank Force; ../LICENSE-LittleJS.txt).
+Silent unless the address has sound=1 (see ../templates/engineLoader.js).
+Address: bear.html   (&auto=good|miss ends at once, for testing)
+-->
+<script src="../templates/engineLoader.js"></script>
+<script src="../templates/textureGenerator.js"></script>
+<script src="../templates/gameFx.js"></script>
+<script src="../font/vpx.js"></script>
+<script src="../templates/vrkArcade.js"></script>
+<script>
+'use strict';
+
+// belt and braces: silent unless ?sound=1 (the loader already did this before any game code)
+if (!window.VRK_SOUND) { soundEnable = false; soundVolume = 0; }
+
+gravity = vec2(0, -0.005);
+canvasFixedSize = vec2(1920, 1080);
+cameraScale = 48;
+
+///////////////////////////////////////////////////////////////////////////////
+// The bear on top: Vran is the wolverine, Jake's animals are polar bears. When two meet, the higher one wins.
+
+const LEVEL_WIDTH = 38;
+const LEVEL_HEIGHT = 22;
+const FLAP_FORCE = 0.105;
+const BEAR_FLAP = 0.075;
+const MAX_SPEED = 0.2;
+const HORIZONTAL_ACCEL = 0.0022;
+const AIR_FRICTION = 0.999;
+const WRAP_MARGIN = 1;
+const MAX_TIME = 30;
+const BEARS = 3;
+const HITS = 3;
+
+const FUR = rgb(.36, .25, .17), FUR_LT = rgb(.80, .64, .40), CLOAK = rgb(.64, .64, .67), CLOAK_DK = rgb(.44, .44, .48);
+const BEAR = rgb(.90, .88, .82), BEAR_DK = rgb(.70, .68, .63);
+const SNOW = rgb(.86, .89, .94), ROCK = rgb(.17, .17, .22), ROCK_DK = rgb(.10, .10, .14);
+
+let player, enemies = [], platforms = [], icons, stars;
+let cleared = 0, spawned = 0, hits = 0, startTime = 0, spawnTimer = 1.2;
+let flatTimer = 0, flatBy = null, finalFlat = false, ending = '';
+
+///////////////////////////////////////////////////////////////////////////////
+// snowy ledges
+
+class Platform
+{
+    constructor(x, y, width) { this.pos = vec2(x, y); this.size = vec2(width, .5); }
+    render()
+    {
+        drawRect(this.pos.add(vec2(0, -.2)), vec2(this.size.x, .5), ROCK);
+        drawRect(this.pos.add(vec2(0, -.42)), vec2(this.size.x - .2, .16), ROCK_DK);
+        drawRect(this.pos.add(vec2(0, .16)), vec2(this.size.x + .1, .3), SNOW);
+        for (let x = -this.size.x / 2 + .4; x < this.size.x / 2 - .2; x += .9)   // icicles
+            drawPoly([this.pos.add(vec2(x - .12, -.45)), this.pos.add(vec2(x + .12, -.45)), this.pos.add(vec2(x, -.45 - .25 - abs(sin(x * 3)) * .25))], rgb(.75, .82, .92));
+    }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// riders: the wolverine and the bears (from Jouster's Rider)
+
+class Rider
+{
+    constructor(x, y, isPlayer = false)
+    {
+        this.pos = vec2(x, y);
+        this.vel = vec2(0, 0);
+        this.size = vec2(1.2, 1.4);
+        this.isPlayer = isPlayer;
+        this.facingRight = true;
+        this.flapTimer = 0;
+        this.wing = 0;
+        this.alive = true;
+        this.grounded = false;
+        this.invulnerable = 0;
+        this.aiTimer = 0;
+        this.sitting = 0;       // a bear sat down hard: stars round its head, then it goes
+    }
+
+    update()
+    {
+        if (!this.alive) return;
+        if (this.sitting > 0)
+        {
+            this.sitting -= timeDelta;
+            this.vel = vec2(0, this.vel.y + gravity.y);
+            this.pos = this.pos.add(vec2(0, this.vel.y));
+            this.landOnPlatforms();
+            if (this.sitting <= 0) { this.alive = false; spawnBurst(this.pos, SNOW, 14, .16, .6, .18, 1.2); }
+            return;
+        }
+        this.vel.y += gravity.y;
+        this.vel = this.vel.scale(AIR_FRICTION);
+        this.vel.x = clamp(this.vel.x, -MAX_SPEED, MAX_SPEED);
+        this.vel.y = clamp(this.vel.y, -MAX_SPEED * 1.5, MAX_SPEED);
+        this.pos = this.pos.add(this.vel);
+        if (this.pos.x < -WRAP_MARGIN) this.pos.x = LEVEL_WIDTH + WRAP_MARGIN;
+        else if (this.pos.x > LEVEL_WIDTH + WRAP_MARGIN) this.pos.x = -WRAP_MARGIN;
+        this.landOnPlatforms();
+        if (this.pos.y > LEVEL_HEIGHT - 1) { this.pos.y = LEVEL_HEIGHT - 1; this.vel.y = -abs(this.vel.y) * .5; }
+        if (this.flapTimer > 0) this.flapTimer -= timeDelta;
+        if (this.invulnerable > 0) this.invulnerable -= timeDelta;
+        this.wing = this.flapTimer > 0 ? sin(time * 30) * .8 : (!this.grounded ? sin(time * 8) * .3 : 0);
+    }
+
+    landOnPlatforms()
+    {
+        this.grounded = false;
+        for (const p of platforms)
+        {
+            if (this.vel.y > 0) continue;
+            const feet = this.pos.y - this.size.y / 2, prev = feet - this.vel.y, top = p.pos.y + p.size.y / 2;
+            if (prev >= top - .1 && feet <= top + .1 && abs(this.pos.x - p.pos.x) < p.size.x / 2 + this.size.x / 2 - .3)
+            {
+                this.pos.y = top + this.size.y / 2;
+                this.vel.y = 0;
+                this.grounded = true;
+            }
+        }
+    }
+
+    flap()
+    {
+        if (!this.alive || this.sitting > 0) return;
+        this.vel.y = this.isPlayer ? FLAP_FORCE : BEAR_FLAP;
+        this.flapTimer = .15;
+        this.grounded = false;
+    }
+
+    moveHorizontal(dir)
+    {
+        if (!this.alive || this.sitting > 0) return;
+        this.vel.x += dir * HORIZONTAL_ACCEL;
+        if (dir) this.facingRight = dir > 0;
+    }
+
+    render()
+    {
+        if (!this.alive) return;
+        const a = (this.invulnerable > 0 && sin(time * 20) > 0) ? .45 : 1;
+        // drawn half as big again as the original riders, so they read at phone size (collision size unchanged)
+        drawScaled(this.pos, 1.45, () =>
+        {
+            if (this.isPlayer) drawWolverine(this.pos, !this.facingRight, this.wing, a, flatTimer > 0 ? .35 : 1);
+            else drawBear(this.pos, !this.facingRight, this.wing, a, this.sitting);
+        });
+    }
+}
+
+// draw with everything scaled by k about point c (the camera trick Mini Golf uses for its previews)
+function drawScaled(c, k, fn)
+{
+    glFlush();
+    const savedPos = cameraPos, savedScale = cameraScale;
+    cameraScale = savedScale * k;
+    cameraPos = c.subtract(c.subtract(savedPos).scale(1 / k));
+    glPreRender(false);
+    fn();
+    glFlush();
+    cameraPos = savedPos; cameraScale = savedScale;
+    glPreRender(false);
+}
+
+// Vran as the wolverine: dark fur, the pale band along his side, and the long grey cloak, flapping
+function drawWolverine(pos, mirror, wing, a, squash)
+{
+    const m = mirror ? -1 : 1, p = pos.add(vec2(0, -(1 - squash) * .55));
+    const s = vec2(1, squash);
+    const P = (x, y) => p.add(vec2(x * m, y * s.y));
+    drawTile(P(0, -.62 / squash * squash), vec2(1.3, .25), icons.circle, rgb(0, 0, 0, .25 * a));
+    // the cloak, behind him: it opens like wings when he rises
+    const lift = .35 + wing * .45;
+    drawPoly([P(.25, .35), P(-.95, .2 + lift), P(-1.15, -.25 + lift * .4), P(-.2, -.05)], CLOAK_DK.scale(1, a));
+    drawPoly([P(.2, .4), P(-.75, .45 + lift), P(-1.0, .0 + lift * .5), P(-.1, 0)], CLOAK.scale(1, a));
+    // body, legs, tail
+    drawRect(P(-.35, -.42), vec2(.16, .3 * squash), FUR.scale(.8, a));
+    drawRect(P(.32, -.42), vec2(.16, .3 * squash), FUR.scale(.8, a));
+    drawTile(P(-.62, -.05), vec2(.45, .3 * squash), icons.circle, FUR.scale(1, a), .5 * m);
+    drawTile(P(0, -.05), vec2(1.25, .7 * squash), icons.circle, FUR.scale(1, a));
+    drawTile(P(0, -.02), vec2(.95, .22 * squash), icons.circle, FUR_LT.scale(1, a));
+    drawTile(P(0, .1), vec2(.9, .3 * squash), icons.circle, FUR.scale(1, a));
+    // head: round ears, the pale brow, dark muzzle
+    drawTile(P(.62, .22), vec2(.55, .48 * squash), icons.circle, FUR.scale(1, a));
+    drawTile(P(.48, .48), vec2(.18, .18 * squash), icons.circle, FUR.scale(.8, a));
+    drawTile(P(.62, .34), vec2(.42, .1 * squash), icons.circle, FUR_LT.scale(1, a));
+    drawTile(P(.86, .16), vec2(.12, .1 * squash), icons.circle, rgb(.05, .04, .04, a));
+    drawTile(P(.7, .26), vec2(.07, .07 * squash), icons.circle, rgb(.9, .85, .6, a));
+    // the clasp of the cloak at his neck
+    drawTile(P(.32, .36), vec2(.14, .14 * squash), icons.circle, rgb(.72, .58, .30, a));
+}
+
+// Jake's animal: a polar bear
+function drawBear(pos, mirror, wing, a, sitting)
+{
+    const m = mirror ? -1 : 1;
+    if (sitting > 0)
+    {
+        // sat down hard, stars round its head
+        const p = pos.add(vec2(0, -.25));
+        drawTile(p.add(vec2(0, -.05)), vec2(1.4, 1.1), icons.circle, BEAR.scale(1, a));
+        drawTile(p.add(vec2(.45 * m, .7)), vec2(.7, .6), icons.circle, BEAR.scale(1, a));
+        drawTile(p.add(vec2(.72 * m, .64)), vec2(.13), icons.circle, rgb(.05, .05, .05, a));
+        drawRect(p.add(vec2(-.4, -.55)), vec2(.4, .22), BEAR_DK.scale(1, a));
+        drawRect(p.add(vec2(.4, -.55)), vec2(.4, .22), BEAR_DK.scale(1, a));
+        for (let i = 0; i < 4; i++)
+        {
+            const ang = time * 5 + i * PI / 2;
+            drawTile(p.add(vec2(.45 * m + cos(ang) * .65, 1.15 + sin(ang) * .2)), vec2(.3), icons.star, rgb(1, .86, .45, a));
+        }
+        return;
+    }
+    const p = pos, P = (x, y) => p.add(vec2(x * m, y));
+    const step = sin(time * 10 + p.x) * .08 * (wing ? 1 : .4);
+    drawTile(P(0, -.62), vec2(1.5, .25), icons.circle, rgb(0, 0, 0, .25 * a));
+    for (const [lx, ph] of [[-.45, 1], [-.15, -1], [.25, 1], [.5, -1]])
+        drawRect(P(lx, -.38 + step * ph), vec2(.2, .38), BEAR_DK.scale(1, a));
+    drawTile(P(-.1, 0), vec2(1.55, .85), icons.circle, BEAR.scale(1, a));
+    drawTile(P(-.72, .08), vec2(.22), icons.circle, BEAR.scale(1, a));
+    drawTile(P(.72, .25), vec2(.6, .5), icons.circle, BEAR.scale(1, a));
+    drawTile(P(.6, .5), vec2(.18), icons.circle, BEAR_DK.scale(1, a));
+    drawTile(P(.98, .2), vec2(.13, .11), icons.circle, rgb(.05, .05, .05, a));
+    drawTile(P(.78, .32), vec2(.07), icons.circle, rgb(.05, .05, .05, a));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// clashes: the higher one wins
+
+function checkClash()
+{
+    if (!player || flatTimer > 0 || player.invulnerable > 0 || ending) return;
+    for (const e of enemies)
+    {
+        if (!e.alive || e.sitting > 0) continue;
+        if (!isOverlapping(player.pos, player.size, e.pos, e.size)) continue;
+        const dh = player.pos.y - e.pos.y;
+        if (dh > .15)
+        {
+            // the bear sits down hard, stars round its head
+            e.sitting = 1.3;
+            e.vel = vec2(0, .02);
+            cleared++;
+            player.vel.y = .06;
+            addScreenShake(.25, .25);
+            spawnBurst(e.pos.add(vec2(0, .8)), rgb(1, .9, .5), 12, .15, .5, .14, 1.4);
+            if (cleared >= BEARS) end('good');
+        }
+        else if (dh < -.15)
+            flatten(e);
+        else
+        {
+            const dir = sign(player.pos.x - e.pos.x) || 1;
+            player.vel.x = dir * .06; e.vel.x = -dir * .06;
+            player.vel.y = .04; e.vel.y = .04;
+        }
+    }
+}
+
+// the bear lands on him
+function flatten(bear, final = false)
+{
+    hits++;
+    flatTimer = final || hits >= HITS ? 3 : 1.7;       // flattened a bit longer at the end
+    finalFlat = final || hits >= HITS;
+    flatBy = bear;
+    if (bear) { bear.pos = player.pos.add(vec2(0, .7)); bear.vel = vec2(); }
+    player.vel = vec2();
+    addScreenShake(.5, .4);
+    spawnBurst(player.pos, SNOW, 18, .2, .6, .16, 2.2);
+}
+
+function updateBearAI(e)
+{
+    if (!e.alive || e.sitting > 0 || !player) return;
+    e.aiTimer -= timeDelta;
+    const dx = player.pos.x - e.pos.x, dy = player.pos.y - e.pos.y;
+    if (e.aiTimer <= 0)
+    {
+        e.aiTimer = rand(.45, 1.0);
+        if (abs(dx) > 2) e.moveHorizontal(sign(dx) * 1.6);
+        if (dy > 1.2 || rand() < .22) e.flap();
+    }
+    if (!e.grounded && rand() < .012) e.flap();
+    e.moveHorizontal(sign(dx) * .08);
+}
+
+function spawnBear()
+{
+    const left = spawned % 2 === 0;
+    const e = new Rider(left ? 1 : LEVEL_WIDTH - 1, LEVEL_HEIGHT - 4, false);
+    e.facingRight = left;
+    enemies.push(e);
+    spawned++;
+}
+
+function spawnBurst(pos, color, count, speed, life, size, cone)
+{
+    const fade = rgb(color.r, color.g, color.b, 0);
+    new ParticleEmitter(pos, 0, 0, count / 400, 400, cone, undefined, color, color, fade, fade,
+        life, size, size, speed, 0, 1, 1, .3, 0, .15, .4, false, false);
+}
+
+function createPlatforms()
+{
+    platforms = [];
+    platforms.push(new Platform(LEVEL_WIDTH / 2, .9, LEVEL_WIDTH + 6));     // the snow underfoot, all the way across
+    platforms.push(new Platform(LEVEL_WIDTH / 2, 5, 10));
+    platforms.push(new Platform(6, 8, 6));
+    platforms.push(new Platform(LEVEL_WIDTH - 6, 8, 6));
+    platforms.push(new Platform(LEVEL_WIDTH / 2, 12, 8));
+    platforms.push(new Platform(4, 15, 5));
+    platforms.push(new Platform(LEVEL_WIDTH - 4, 15, 5));
+    platforms.push(new Platform(LEVEL_WIDTH / 2, 18, 6));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+const END_TEXT = 'Even bears won\'t mess with it.';
+const ENDS = {
+    good: [{text: 'VRAN: No weakness.', color: VRK.GOLD}, {text: END_TEXT}],
+    miss: [{text: 'JAKE: He\'s on top of you, dude.', color: VRK.PALE}, {text: END_TEXT}],
+};
+ENDS.fair = ENDS.miss;
+
+function end(r)
+{
+    if (ending) return;
+    ending = r;
+    if (r === 'good') setTimeout(() => VRK.finish('good', ENDS.good), 1300);
+}
+
+function gameInit()
+{
+    icons = initDefaultAtlas();
+    canvasClearColor = rgb(.03, .04, .09);
+    touchGamepadEnable = false;
+    cameraPos = vec2(LEVEL_WIDTH / 2, LEVEL_HEIGHT / 2);
+    stars = new Starfield({center: vec2(LEVEL_WIDTH / 2, 14), area: vec2(22, 9), count: 90, sizeMin: .05, sizeMax: .12, alphaMin: .3, alphaMax: .8});
+    createPlatforms();
+    player = new Rider(LEVEL_WIDTH / 2, 3, true);
+    startTime = timeReal;
+    console.log('VRKARCADE-PAGE start bear sound ' + (soundEnable ? 'on' : 'off'));
+}
+
+function gameUpdate()
+{
+    VRK.autoCheck(ENDS);
+    if (VRK.isEnded()) return;
+    const t = timeReal - startTime;
+
+    // flattened: nothing moves until he is up again
+    if (flatTimer > 0)
+    {
+        flatTimer -= timeDelta;
+        if (flatTimer <= 0)
+        {
+            if (finalFlat) { VRK.finish('miss', ENDS.miss); return; }
+            if (flatBy) { flatBy.pos = flatBy.pos.add(vec2(0, 1)); flatBy.vel = vec2((rand() < .5 ? -1 : 1) * .12, .09); }
+            flatBy = null;
+            player.pos = vec2(LEVEL_WIDTH / 2, LEVEL_HEIGHT - 4);
+            player.vel = vec2();
+            player.invulnerable = 2;
+        }
+        return;
+    }
+    // out of time: a bear comes down on him
+    if (t > MAX_TIME && !ending)
+    {
+        ending = 'miss';
+        const b = enemies.find(e => e.alive && !e.sitting) || (spawnBear(), enemies[enemies.length - 1]);
+        flatten(b, true);
+        return;
+    }
+    if (ending === 'good') { for (const e of enemies) e.update(); player.update(); return; }
+
+    // up to two bears out at once, three in all
+    const out = enemies.filter(e => e.alive && !(e.sitting > 0)).length;
+    spawnTimer -= timeDelta;
+    if (spawned < BEARS && out < 2 && spawnTimer <= 0) { spawnBear(); spawnTimer = 2.2; }
+
+    // one key: tap to rise. Arrows or A and D steer. On a touch screen: tap or hold on the side you want to go
+    if (keyWasPressed('Space') || keyWasPressed('ArrowUp') || keyWasPressed('KeyW') || keyWasPressed('Enter') || mouseWasPressed(0) || gamepadWasPressed(0))
+    {
+        player.flap();
+        if (mouseWasPressed(0)) { const dx = mousePos.x - player.pos.x; if (abs(dx) > .6) player.vel.x += sign(dx) * .03; }
+    }
+    let move = keyDirection().x;
+    if (!move && mouseIsDown(0)) { const dx = mousePos.x - player.pos.x; if (abs(dx) > .6) move = sign(dx); }
+    const stick = gamepadStick(0).x;
+    if (!move && abs(stick) > .2) move = stick;
+    if (move) player.moveHorizontal(move);
+
+    player.update();
+    for (const e of enemies) if (e.alive) { updateBearAI(e); e.update(); }
+    enemies = enemies.filter(e => e.alive);
+    checkClash();
+}
+
+function gameUpdatePost() { cameraPos = vec2(LEVEL_WIDTH / 2, LEVEL_HEIGHT / 2); }
+
+function gameRender()
+{
+    // night sky, the northern lights, far hills, pines, the snow coming down
+    drawRect(cameraPos, vec2(100), rgb(.03, .04, .10));
+    drawRect(vec2(LEVEL_WIDTH / 2, 3), vec2(60, 8), rgb(.05, .08, .14));
+    stars.draw();
+    for (let x = -3; x < LEVEL_WIDTH + 3; x += .5)
+    {
+        const y1 = 16.5 + sin(x * .22 + time * .45) * 1.6 + sin(x * .07 - time * .2) * 1.2;
+        const h1 = 2.6 + sin(x * .5 + time * 1.1) * 1.1;
+        drawRect(vec2(x, y1), vec2(.52, h1), rgb(.25, .85, .55, .10));
+        drawRect(vec2(x, y1 - h1 * .35), vec2(.52, h1 * .4), rgb(.35, .95, .65, .08));
+        const y2 = 13.5 + sin(x * .16 - time * .35 + 2) * 1.3;
+        drawRect(vec2(x, y2), vec2(.52, 1.6 + sin(x * .4 + time) * .6), rgb(.55, .35, .85, .07));
+    }
+    // far hills
+    for (let x = -4; x < LEVEL_WIDTH + 4; x += 3)
+    {
+        const h = 4 + abs(sin(x * .37)) * 4;
+        drawPoly([vec2(x - 3.5, 1), vec2(x, 1 + h), vec2(x + 3.5, 1)], rgb(.07, .09, .15));
+        drawPoly([vec2(x - .7, 1 + h * .8), vec2(x, 1 + h), vec2(x + .7, 1 + h * .8)], rgb(.45, .48, .56));
+    }
+    // pines
+    for (let x = -2; x < LEVEL_WIDTH + 2; x += 1.3)
+    {
+        const h = 2.2 + abs(sin(x * 1.7)) * 2.4, b = 1.1;
+        for (let k = 0; k < 3; k++)
+        {
+            const yb = b + k * h * .28, w = (1.1 - k * .28) * h * .45;
+            drawPoly([vec2(x - w, yb), vec2(x + w, yb), vec2(x, yb + h * .5)], rgb(.04, .10, .09));
+            drawPoly([vec2(x - w * .6, yb + h * .12), vec2(x + w * .2, yb + h * .12), vec2(x - w * .1, yb + h * .32)], rgb(.70, .75, .82, .55));
+        }
+    }
+    // snow falling
+    const rng = new RandomGenerator(9);
+    for (let i = 0; i < 140; i++)
+    {
+        const sx = rng.float(), sy = rng.float(), sp = rng.float(.6, 1.4), sz = rng.float(.06, .14);
+        const x = mod(sx * (LEVEL_WIDTH + 6) + sin(time * .8 + i) * .4, LEVEL_WIDTH + 6) - 3;
+        const y = mod(sy * (LEVEL_HEIGHT + 4) - time * sp, LEVEL_HEIGHT + 4) - 1;
+        drawRect(vec2(x, y), vec2(sz), rgb(.9, .93, 1, .55));
+    }
+    for (const p of platforms) p.render();
+    for (const e of enemies) e.render();
+    if (player) player.render();
+    if (flatBy && flatTimer > 0) flatBy.render();      // the bear on top of him, drawn over him
+}
+
+function gameRenderPost()
+{
+    const W = mainCanvasSize.x, Hh = mainCanvasSize.y;
+    VRK.panel(0, 0, W, 86, .88);
+    VRK.text('BEARS LEFT ' + Math.max(0, BEARS - cleared), 40, 44, 3, VRK.CREAM, 'left');
+    VRK.text('HITS ' + Math.min(hits, HITS) + ' OF ' + HITS, W - 40, 44, 3, hits ? VRK.PINK : VRK.GOLD, 'right');
+    const left = Math.max(0, MAX_TIME - (timeReal - startTime));
+    mainContext.fillStyle = '#2a3060'; mainContext.fillRect(W / 2 - 150, 36, 300, 14);
+    mainContext.fillStyle = left < 8 ? '#e87a9a' : '#8a9ac8'; mainContext.fillRect(W / 2 - 150, 36, 300 * left / MAX_TIME, 14);
+    if (flatTimer > 0 && !VRK.isEnded())
+        VRK.text('FLATTENED', W / 2, Hh / 2 - 120, 6, VRK.PINK);
+    if (timeReal - startTime < 5 && !VRK.isEnded())
+    {
+        VRK.panel(W / 2 - 520, 120, 1040, 120, .85);
+        VRK.text('TAP TO RISE. COME DOWN ON THE BEAR.', W / 2, 158, 3, VRK.CREAM);
+        VRK.text('ARROWS STEER, SPACE TO RISE', W / 2, 204, 3, VRK.PALE);
+    }
+    VRK.drawEnd();
+}
+
+engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+</script>
+</html>

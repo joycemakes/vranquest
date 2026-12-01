@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRANQUEST: all levels</title>
+<style>
+  :root { --bg:#14100c; --panel:#221a12; --line:#6b5326; --gold:#e8c56a; --cream:#fbf5e6; --dim:#b9a98a; --blue:#8fd3ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--cream); font:16px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 34px; letter-spacing: 3px; color: var(--gold); margin: 8px 0 4px; }
+  p.lead { color: var(--dim); margin: 0 0 18px; }
+  label.snd { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; }
+  ol { list-style:none; margin:18px 0 0; padding:0; display:grid; gap:10px; }
+  li { border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:12px 14px; display:grid; grid-template-columns: 1fr auto; gap:6px 14px; align-items:center; }
+  .n { color: var(--gold); font-weight:bold; margin-right:8px; }
+  .t { font-size: 19px; }
+  .w { color: var(--dim); font-size: 14px; grid-column: 1 / 2; }
+  .s { font-size: 13px; color: var(--blue); grid-column: 1 / 2; }
+  .go { grid-row: 1 / 4; grid-column: 2 / 3; display:flex; flex-direction:column; gap:6px; }
+  a.btn { display:block; text-align:center; text-decoration:none; color:#1a1208; background:var(--gold); padding:10px 16px; border-radius:5px; font-weight:bold; min-width: 130px; }
+  a.btn.alt { background:transparent; color:var(--gold); border:1px solid var(--line); font-weight:normal; }
+  a.btn:hover { filter: brightness(1.1); }
+  footer { color: var(--dim); font-size: 13px; margin-top: 22px; }
+  @media (max-width: 600px) { li { grid-template-columns: 1fr; } .go { grid-row:auto; grid-column:1 / 2; flex-direction:row; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>VRANQUEST</h1>
+  <p class="lead">Every level, in story order. The first two are the main game. The others are work in progress and open as separate builds: expect stand-in pictures and rough edges. Progress and Chapters are shared between them on this computer.</p>
+  <label class="snd"><input type="checkbox" id="snd"> Play with sound</label>
+  <ol id="list"></ol>
+  <footer>Controls: WASD move, mouse look, click punch (hold for a haymaker), 2 3 4 throw, Space jump, E use and talk, V view. Press Escape for the menu; Chapters is on the starting menu.</footer>
+</main>
+<script>
+const LEVELS = [
+  { n:'1', t:'Now Showing', w:'The Luminarium cinema, with Audrey.', s:'In the main game.', mod:'', map:'' , whole:true },
+  { n:'2', t:'The Blue Light', w:'Home on the Peninsula: the note, the fob, the first Letter.', s:'In the main game.', mod:'', map:'MAP02' },
+  { n:'3', t:'On Air', w:'Lexie’s podcast at the Foundry, with Rikki.', s:'First build. Being rebuilt with the quiz and the escort mission.', mod:'vranak_onair.pk3', map:'MAP09' },
+  { n:'4', t:'The Passport Office', w:'Surrey Central: two stars, one Letter.', s:'In the main game.', mod:'', map:'MAP10' },
+  { n:'5', t:'Undisclosed Location: Scandinavia', w:'Jake’s training.', s:'In the main game (first version).', mod:'', map:'MAP03' },
+  { n:'6', t:'The Kitchen', w:'Home again: the Son, the Cousins, the Cook, the Landlord.', s:'In the main game.', mod:'', map:'MAP04' },
+  { n:'7', t:'The Duel', w:'Jake’s forest at night: the duel.', s:'In the main game (first version).', mod:'', map:'MAP11' },
+  { n:'8', t:'Truth to Power', w:'The coal train and Quebec, then Toronto.', s:'In the main game.', mod:'', map:'MAP05', extra:[['Toronto','MAP06']] },
+  { n:'9', t:'Adviser to the Prime Minister', w:'Ottawa: the Hill, then the chamber.', s:'In the main game.', mod:'', map:'MAP07', extra:[['The chamber','MAP08']] },
+];
+const snd = document.getElementById('snd');
+try { snd.checked = localStorage.getItem('vrk_levels_sound') === '1'; } catch (e) {}
+function url(l, map) {
+  const q = [];
+  if (snd.checked) q.push('sound=1');
+  if (l.mod) q.push('mod=wad/' + l.mod);
+  const m = map || l.map;
+  if (m) q.push('args=%2Bmap%20' + m);
+  return './' + (q.length ? '?' + q.join('&') : '');
+}
+function draw() {
+  const ol = document.getElementById('list'); ol.textContent = '';
+  for (const l of LEVELS) {
+    const li = document.createElement('li');
+    const t = document.createElement('div'); t.className = 't';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = l.n; t.append(n, l.t);
+    const w = document.createElement('div'); w.className = 'w'; w.textContent = l.w;
+    const s = document.createElement('div'); s.className = 's'; s.textContent = l.s;
+    const go = document.createElement('div'); go.className = 'go';
+    const a = document.createElement('a'); a.className = 'btn'; a.href = url(l); a.textContent = l.whole ? 'Play from the start' : 'Play';
+    go.append(a);
+    for (const [name, map] of (l.extra || [])) { const b = document.createElement('a'); b.className = 'btn alt'; b.href = url(l, map); b.textContent = name; go.append(b); }
+    li.append(t, w, s, go); ol.append(li);
+  }
+}
+snd.addEventListener('change', () => { try { localStorage.setItem('vrk_levels_sound', snd.checked ? '1' : '0'); } catch (e) {} draw(); });
+draw();
+</script>
+</body>
+</html>

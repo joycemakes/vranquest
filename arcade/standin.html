@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini-game stand-in</title>
+<!-- dev10: a stand-in for the real mini-game pages, to test the bridge. Makes no sound. Posts exactly what the
+     mini-game team's pages post: {type:'vrq-minigame', game, result, ...} to the parent window. -->
+<style>
+html,body{margin:0;height:100%;background:#0a0e22;color:#f4ead2;font:20px/1.4 Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.box{border:3px solid #9c7a3c;padding:28px 36px}
+button{font:inherit;margin:10px;padding:18px 34px;background:#1a2048;color:#f2c85a;border:2px solid #9c7a3c;cursor:pointer;min-width:160px}
+button:focus{outline:3px solid #f2c85a}
+small{color:#8a9ac8}
+</style></head><body>
+<div class="box">
+  <div id="what">STAND-IN</div>
+  <div id="btns"></div>
+  <small>keys: 1 2 3 = the buttons in order</small>
+</div>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search);
+const game = (q.get('game') === 'bear') ? 'bear' : 'beam';
+const hole = q.get('hole') || '';
+const results = game === 'bear' ? ['win', 'lose'] : ['clean', 'delivered', 'garbled'];
+document.getElementById('what').textContent = 'STAND-IN for ' + game + (hole ? ' (' + hole + ')' : '');
+function send(result)
+{
+    window.vrqResult = game === 'bear' ? {game, result, hearts: 0, seconds: 0} : {game, hole, result, strokes: 0};
+    window.parent.postMessage(Object.assign({type: 'vrq-minigame'}, window.vrqResult), '*');
+}
+const box = document.getElementById('btns');
+results.forEach((r, i) => { const b = document.createElement('button'); b.textContent = r; b.onclick = () => send(r); box.appendChild(b); });
+addEventListener('keydown', e => { const i = +e.key - 1; if (results[i]) send(results[i]); });
+const auto = q.get('auto');
+if (auto) setTimeout(() => send({good: results[0], fair: results[1] || results[0], miss: results[results.length - 1]}[auto] || auto), 1500);
+</script>
+</body></html>

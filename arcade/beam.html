@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<!-- Copied from Desktop/Vranak/minigames/beam.html (the mini-game team's page) by dev10/tools/sync_minigames.py.
+     Do not edit here: edit the original and run the script again. Changes: script paths for this folder,
+     templates/engineLoader.js (silent unless sound=1) in place of the bare engine tag. -->
+<!--
+    Aim the beam - a Vranquest mini game.
+
+    Based on Mini Golf from LittleJS Arcade, (c) Frank Force, MIT licence,
+    see LICENSE-LittleJSArcade.txt. Reskinned for Vranquest.
+
+    Vran's thought leaves his forehead on the south-west coast and has to be
+    aimed across Canada to the person his letter is for.
+
+    URL parameters
+      ?hole=surrey|quebec|toronto|ottawa   play one hole, then stop on Sent.
+      (no hole)                            play all four in that order
+      ?sound=1                             allow sound (off otherwise)
+
+    Result hand-off: window.vrqResult and
+    window.parent.postMessage({type:'vrq-minigame', game:'beam', hole, result, strokes}, '*')
+-->
+<html>
+<head>
+<title>Aim the beam</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+</head>
+<body>
+<!-- The engine is loaded directly: templates/engineLoader.js would load ../dist/ relative to this page. -->
+<script src="templates/engineLoader.js"></script>
+<script>
+// what engineLoader.js does once the engine is in
+showEngineVersion = false;
+canvasMinAspect = .4;
+canvasMaxAspect = 2.5;
+canvasMaxSize = vec2(2048);
+setCanvasPixelRatio();
+
+// sound stays off unless the page is opened with ?sound=1
+setSoundEnable(new URLSearchParams(location.search).get('sound') === '1');
+if (new URLSearchParams(location.search).get('sound') !== '1')
+{
+    // belt and braces, as in the game's own arcade loader: silent unless ?sound=1
+    soundVolume = 0;
+    try { audioContext && audioContext.suspend(); } catch (e) {}
+}
+</script>
+<script src="templates/textureGenerator.js"></script>
+<script src="templates/gameFx.js"></script>
+<!-- box2d.wasm.js finds box2d.wasm.wasm next to itself (dist/) -->
+<script src="dist/box2d.wasm.js"></script>
+<script src="templates/menus.js"></script>
+<!-- the game's own pixel lettering and speech box -->
+<script src="font/vpx.js"></script>
+<script src="vrqFont.js"></script>
+<script>
+'use strict';
+
+// engine settings
+canvasFixedSize = vec2(1920, 1080);
+cameraScale = 50;
+
+///////////////////////////////////////////////////////////////////////////////
+// aim the beam (box2d)
+
+const params = new URLSearchParams(location.search);
+const SOUND_ON = params.get('sound') === '1';
+
+// pictures (copied from mod/graphics)
+const MAP_IMAGE  = 'art/VMAPCAN.png';   // 640x427 pixel art map of Canada
+const VRAN_IMAGE = 'art/VPVRAN.png';    // 128x128 portrait of Vran
+
+// course constants
+const COURSE_SIZE = vec2(36, 18);       // world units, aspect 2:1
+const WALL_THICKNESS = 1;
+const BALL_DIAMETER = 1.0;
+const HOLE_DIAMETER = 1.6;   // the target as drawn
+const CATCH_DIAMETER = 1.0;  // the target's sensor: a thought whose centre comes within 1.0 of the target's is caught
+const MAX_DRAG = 4;          // world units of pull for full power (about the room between the forehead and the left edge of the screen)
+const SHOT_STRENGTH = 52;    // speed at full power, world units per second (the original's 22 with its .22 damping)
+const THOUGHT_DAMPING = 1;   // linear damping: a thought at power p travels about (52p - 2) world units
+const STOP_SPEED = .2;
+const FLIGHT_TIME = 6;       // a thought still drifting after this many seconds fizzles anyway
+const AIM_RADIUS = 3;        // how near the forehead a press must be to start aiming
+
+// Vranquest rules
+const MAX_STROKES = 4;
+const HOLE_TIME = 45;        // seconds per hole
+const OVERCHARGE = .85;      // pull fraction above which the thought turns pink
+const OVERCHARGE_ERROR = 25 * PI / 180;  // biggest random angle error when overcharged
+const END_LINE_TIME = 2.5;   // seconds the end-of-hole line stays up
+const SPEECH_TIME = 1.6;     // seconds the overcharge line stays up
+
+// colours
+const THOUGHT_BLUE = rgb(.62, .82, 1);
+const THOUGHT_PINK = rgb(1, .5, .78);
+
+// The map picture is drawn to fill the course. The course is 2:1 and the picture
+// 640x427, so it is cropped: full width, map rows 30 to 350 (the Arctic islands
+// above and the bottom of the USA below are cut off).
+//   scale = 36 / 640 = .05625 world units per map pixel (18 / 320 is the same)
+//   world.x = (mapX - 320) * .05625
+//   world.y = (190 - mapY) * .05625     (190 is the middle row of the crop; map y grows down, world y up)
+const MAP_CROP_POS  = vec2(0, 30);
+const MAP_CROP_SIZE = vec2(640, 320);
+const MAP_SCALE = COURSE_SIZE.x / MAP_CROP_SIZE.x;
+function mapToWorld(mapX, mapY)
+{
+    return vec2((mapX - MAP_CROP_POS.x - MAP_CROP_SIZE.x/2) * MAP_SCALE,
+                (MAP_CROP_POS.y + MAP_CROP_SIZE.y/2 - mapY) * MAP_SCALE);
+}
+
+// Tee: Vran's head on the Peninsula, south of Vancouver. map (56,290) -> world (-14.85, -5.63)
+const TEE = mapToWorld(56, 290);
+
+// The Rocky Mountains as physics walls (map pixels), along the middle of the mountain band.
+//   the north pass between map (100,140) and (110,180): world (-12.38, 2.81) to (-11.81, .56), the scenic route
+//   the south end: the wall stops at map (135,260) = world (-10.41, -3.94); a straight shot from the
+//   forehead to each eastern target passes under it (about 1.4 world units clear)
+const ROCKIES = [
+    [[72, 30], [100, 140]],                   // top edge to the north pass
+    [[110, 180], [115, 200], [135, 260]],     // north pass to the south end
+];
+
+// Each moving block sits on the straight line from the forehead to its target and slides
+// up and down across it: pos is its middle, moveRange how far it goes each way, moveSpeed its
+// angular speed (radians per second, so one cycle takes 2*PI/moveSpeed seconds).
+
+const OTTAWA = mapToWorld(468, 262);   // world (8.33, -4.05)
+
+// holes (one hole is one letter)
+const holes = [
+    // 1: the passport letter, from Surrey Central to the Prime Minister. Nothing in the way.
+    {
+        name: 'surrey',
+        to: 'To: the Prime Minister, Ottawa. Re: the Passport Office',
+        label: 'PRIME MINISTER',
+        speaker: 'PRIME MINISTER\'S OFFICE',
+        target: OTTAWA,
+        obstacles: [],
+        // what he is writing about, drawn near the forehead. map (78,246) -> world (-13.61, -3.15)
+        marker: {label: 'PASSPORT OFFICE 2.0 STARS', pos: mapToWorld(78, 246)},
+    },
+    // 2: a CYNIC sliding across the line just east of the gap under the Rockies.
+    //    map (508,270) -> world (10.58, -4.5)
+    {
+        name: 'quebec',
+        to: 'To: Jeff, Quebec',
+        label: 'JEFF',
+        speaker: 'JEFF',
+        target: mapToWorld(508, 270),
+        obstacles: [
+            {label:'CYNIC', pos:vec2(-8, -5.32), size:vec2(2, .9), moveAxis:'y', moveRange:1.15, moveSpeed:1.3, phase:0},
+        ],
+    },
+    // 3: a CYNIC of its own nearer the target, on a different rhythm. It sits a little below the line,
+    //    so the way is only clear once per cycle, when it is at the bottom of its slide.
+    //    map (418,297) -> world (5.51, -6.02)
+    {
+        name: 'toronto',
+        to: 'To: the Editor, Toronto',
+        label: 'EDITOR',
+        speaker: 'EDITOR',
+        target: mapToWorld(418, 297),
+        obstacles: [
+            {label:'CYNIC', pos:vec2(1, -6.08), size:vec2(2, .9), moveAxis:'y', moveRange:1.1, moveSpeed:1.5, phase:0},
+        ],
+    },
+    // 4: two AIDEs sliding up and down in front of the target.
+    {
+        name: 'ottawa',
+        to: 'To: the Prime Minister, Ottawa',
+        label: 'PRIME MINISTER',
+        speaker: 'PRIME MINISTER\'S OFFICE',
+        target: OTTAWA,
+        obstacles: [
+            {label:'AIDE', pos:vec2(4.3, -4.32), size:vec2(1.6, .8), moveAxis:'y', moveRange:1.25, moveSpeed:1.9, phase:1.6},
+            {label:'AIDE', pos:vec2(6.5, -4.17), size:vec2(1.6, .8), moveAxis:'y', moveRange:1.25, moveSpeed:1.5, phase:0},
+        ],
+    },
+];
+
+// which holes to play: ?hole=name plays that one, anything else plays all four in order
+const singleHole = holes.findIndex(h => h.name === (params.get('hole') || '').toLowerCase());
+const playList = singleHole >= 0 ? [singleHole] : holes.map((h, i) => i);
+
+// game state
+let courseObjects = [];
+let movingObstacles = [];  // obstacles that move back and forth
+let ball, hole;
+let playPos = 0;           // index into playList
+let holeIndex = 0;         // index into holes
+let holeStrokes = 0;
+let totalStrokes = 0;
+let completeTimer = new Timer();   // the thought sinking into the target
+let holeTimer = new Timer();       // the 45 second cap
+let endTimer = new Timer();        // the end-of-hole line
+let speechTimer = new Timer();     // the overcharge line
+let state = 'play';        // 'play', 'ending', 'sent' (one hole done) or 'summary' (all four done)
+let sankIndirect = false;  // the thought went in after touching a wall
+let endLines = [];
+let summaryLine = '';
+const results = [];
+
+// aiming
+let aiming = false;
+
+// sounds (only made with ?sound=1)
+let sfxHit, sfxSink, sfxBounce;
+
+let icons;      // default-atlas icon map (name -> TileInfo), tinted per draw
+let mapTile, vranTile;
+
+///////////////////////////////////////////////////////////////////////////////
+// helpers
+
+function playSfx(sound, pos, volume)
+{
+    if (SOUND_ON && sound)
+        sound.play(pos, volume);
+}
+
+function withAlpha(c, a) { return rgb(c.r, c.g, c.b, a); }
+
+function loadImage(src)
+{
+    return new Promise((resolve, reject) =>
+    {
+        const image = new Image;
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('could not load ' + src));
+        image.src = src;
+    });
+}
+
+function drawCourse()
+{
+    const origin = vec2();
+
+    // dark frame just outside the play area
+    drawRect(origin, COURSE_SIZE.add(vec2(1.6)), rgb(.01,.02,.06));
+    drawRect(origin, COURSE_SIZE.add(vec2(.8)), rgb(.20,.28,.48));
+
+    // the map, pixel art, no smoothing
+    drawTile(origin, COURSE_SIZE, mapTile);
+}
+
+function drawVranHead(pos)
+{
+    // the portrait's forehead (about pixel 64,35 of 128) sits on the tee
+    const size = 2.8;
+    const center = pos.add(vec2(0, -size * (64 - 35) / 128));
+    drawCircleGradient(center, size * 1.3, rgb(.6,.8,1,.35), rgb(.6,.8,1,0));
+    drawTile(center, vec2(size), vranTile);
+}
+
+function drawThought(pos, color, diameter=BALL_DIAMETER)
+{
+    // slightly wobbling glow with a white core
+    const p = pos.add(vec2(sin(time*7.3) * .06, cos(time*9.1) * .06));
+    const pulse = 1 + sin(time*11) * .06;
+    drawCircleGradient(p, diameter * 2.6 * pulse, withAlpha(color, .55), withAlpha(color, 0));
+    drawCircle(p, diameter * pulse, withAlpha(color, .95));
+    drawCircleGradient(p, diameter * .8, rgb(1,1,1,1), rgb(1,1,1,0));
+    drawCircle(p, diameter * .32, WHITE);
+}
+
+function drawTarget(pos)
+{
+    // a small glowing target; its name label is drawn in gameRenderPost
+    const pulse = 1 + sin(time*4) * .08;
+    drawCircleGradient(pos, 3.2 * pulse, rgb(1,.85,.45,.55), rgb(1,.8,.3,0));
+    drawCircle(pos, HOLE_DIAMETER, rgb(.08,.06,.16,.9), .14, rgb(1,.9,.55));
+    drawCircle(pos, HOLE_DIAMETER * .55, rgb(0,0,0,0), .08, rgb(1,.9,.55,.8));
+    drawCircle(pos, .2, rgb(1,.95,.7));
+}
+
+function drawLabelBlock(pos, size, label)
+{
+    drawRect(pos.add(vec2(.12,-.12)), size, rgb(0,0,0,.35));
+    drawRect(pos, size, rgb(.10,.06,.14,.95));
+    drawRect(pos, size.subtract(vec2(.14)), rgb(.46,.18,.34,.95));
+    VRQ.label(label, pos, 2, VRQ.CREAM);   // drawn in gameRenderPost, in the game's pixel lettering
+}
+
+function addCourseObject(o)
+{
+    courseObjects.push(o);
+    return o;
+}
+
+function clearCourse()
+{
+    aiming = false;
+
+    if (ball) ball.destroy();
+    if (hole) hole.destroy();
+
+    for (const o of courseObjects)
+        o.destroy();
+    courseObjects.length = 0;
+    movingObstacles.length = 0;
+}
+
+function createWall(pos, size, angle=0)
+{
+    // Boundary walls are the map's edge, drawn by drawCourse(), so no per-wall rendering.
+    const w = addCourseObject(new Box2dStaticObject(pos));
+    w.addBox(size, vec2(), angle, 0, .25, .9);
+    w.isWall = true;
+    w.render = ()=>{};
+    return w;
+}
+
+function createRidge(points)
+{
+    // a chain of edges, faintly outlined
+    const r = addCourseObject(new Box2dStaticObject(vec2()));
+    for (let i = 1; i < points.length; i++)
+        r.addEdge(points[i-1], points[i], 0, .25, .9);
+    r.isWall = true;
+    r.points = points;
+    r.render = function()
+    {
+        for (let i = 1; i < this.points.length; i++)
+        {
+            drawLine(this.points[i-1], this.points[i], .3, rgb(0,0,0,.25));
+            drawLine(this.points[i-1], this.points[i], .1, rgb(1,1,1,.4));
+        }
+        for (const p of this.points)
+            drawCircle(p, .22, rgb(1,1,1,.4));
+    };
+    return r;
+}
+
+function createMovingBlock(o)
+{
+    const b = addCourseObject(new Box2dStaticObject(o.pos));
+    b.addBox(o.size, vec2(), 0, 0, .3, .6);
+    b.blockSize = o.size;
+    b.label = o.label;
+    b.render = function() { drawLabelBlock(this.pos, this.blockSize, this.label); };
+
+    // Store movement info on the object
+    movingObstacles.push({
+        obj: b,
+        basePos: o.pos.copy(),
+        moveAxis: o.moveAxis,  // 'x' or 'y'
+        moveRange: o.moveRange,
+        moveSpeed: o.moveSpeed,
+        phase: o.phase || 0,  // current phase of oscillation
+    });
+    return b;
+}
+
+// the thought (the golf ball of the original)
+class GolfBall extends Box2dObject
+{
+    constructor(pos)
+    {
+        super(pos);
+        this.addCircle(BALL_DIAMETER, vec2(), 1, .25, .1);
+        // damped so that power decides how far a thought gets
+        this.setLinearDamping(THOUGHT_DAMPING);
+        this.setAngularDamping(.14);
+        this.setBullet(true);
+        this.trail = [];
+        this.overcharged = false;  // pink until it fizzles
+        this.bounces = 0;          // walls touched since it was sent
+        this.launched = false;     // sent, so coming to rest means it fizzles
+        this.flightTimer = new Timer();
+    }
+
+    update()
+    {
+        super.update();
+        // track trail samples, denser when moving fast
+        if (this.getSpeed() > 1)
+        {
+            this.trail.unshift(this.pos.copy());
+            if (this.trail.length > 10) this.trail.length = 10;
+        }
+        else if (this.trail.length)
+            this.trail.pop();  // fade out when stopped
+    }
+
+    render()
+    {
+        const pink = this.overcharged || (aiming && aimPower() > OVERCHARGE);
+        const color = pink ? THOUGHT_PINK : THOUGHT_BLUE;
+
+        // short fading trail (drawn first so the thought covers the newest sample)
+        const speed = this.getSpeed();
+        if (speed > 1)
+        {
+            const intensity = clamp((speed - 1) / 6);
+            for (let i = 0; i < this.trail.length; i++)
+            {
+                const t = i / this.trail.length;
+                const a = (1 - t) * .45 * intensity;
+                const d = BALL_DIAMETER * (1 - t * .55);
+                drawTile(this.trail[i], vec2(d), icons.circle, withAlpha(color, a));
+            }
+        }
+
+        drawThought(this.pos, color);
+    }
+
+    beginContact(other)
+    {
+        // don't count or puff when sinking into the target
+        if (other === hole)
+            return;
+
+        if (other && other.isWall)
+            this.bounces++;
+
+        // play bounce sound scaled by speed
+        const speed = this.getSpeed();
+        const minSpeed = 2;  // minimum speed to play sound
+        const maxSpeed = 30;  // speed for max volume
+
+        if (speed > minSpeed)
+        {
+            const volume = percent(speed, minSpeed, maxSpeed);
+            playSfx(sfxBounce, undefined, volume);
+
+            // spark puff in the direction the thought came from
+            const vel = this.getLinearVelocity();
+            const dirAngle = vel.lengthSquared() ? vel.scale(-1).angle() : 0;
+            const intensity = clamp((speed - minSpeed) / (maxSpeed - minSpeed));
+            new ParticleEmitter(
+                this.pos, dirAngle,
+                0,                                          // emit point
+                .08,                                        // emitTime
+                40 + 200 * intensity,                       // emitRate
+                2,                                          // emitCone
+                undefined,
+                rgb(.85,.93,1,.8), rgb(.6,.8,1,.7),         // colorStartA/B
+                rgb(.85,.93,1,0), rgb(.6,.8,1,0),           // colorEndA/B
+                .35,                                        // particleTime
+                .18, .55,                                   // sizeStart/End
+                .1 + .1 * intensity,                        // speed
+                .03,                                        // angleSpeed
+                .94, 1, 0,                                  // damping/angleDamping/gravityScale
+                .7,                                         // particleCone
+                .15,                                        // fadeRate
+                .5,                                         // randomness
+                false, false, true                          // collideLevel/additive/randomColorLinear
+            );
+        }
+    }
+}
+
+// the person the letter is for (the hole of the original)
+class Hole extends Box2dStaticObject
+{
+    constructor(pos)
+    {
+        super(pos);
+        this.pos = pos.copy();
+        this.color = BLACK;
+        this.outlineColor = BLACK;
+        this.lineWidth = 0;
+
+        // sensor so we can detect contacts
+        this.addCircle(CATCH_DIAMETER, vec2(), 0, 0, 0, true);
+    }
+
+    beginContact(other)
+    {
+        // a thought that touches the person is delivered, at any speed
+        if (other === ball)
+            this.sink();
+    }
+
+    sink()
+    {
+        if (completeTimer.isSet() || state !== 'play')
+            return;
+
+        // start completion
+        completeTimer.set(1.0);
+        sankIndirect = ball.bounces > 0;
+        aiming = false;
+
+        // a little suction + heavy damping
+        ball.setLinearDamping(8);
+        ball.setAngularDamping(8);
+        ball.setLinearVelocity(ball.getLinearVelocity().scale(.25));
+        ball.applyAcceleration(this.pos.subtract(ball.pos).scale(4), ball.getCenterOfMass());
+
+        playSfx(sfxSink);
+    }
+
+    render()
+    {
+        drawTarget(this.pos);
+    }
+}
+
+function buildHole(listPos)
+{
+    clearCourse();
+
+    playPos = listPos;
+    holeIndex = playList[listPos];
+    holeStrokes = 0;
+    sankIndirect = false;
+    completeTimer.unset();
+    endTimer.unset();
+    speechTimer.unset();
+    holeTimer.set(HOLE_TIME);
+    state = 'play';
+
+    const h = holes[holeIndex];
+
+    // boundaries: the edge of the map
+    const half = COURSE_SIZE.scale(.5);
+    createWall(vec2(0,  half.y + WALL_THICKNESS/2), vec2(COURSE_SIZE.x + 2*WALL_THICKNESS, WALL_THICKNESS)); // top
+    createWall(vec2(0, -half.y - WALL_THICKNESS/2), vec2(COURSE_SIZE.x + 2*WALL_THICKNESS, WALL_THICKNESS)); // bottom
+    createWall(vec2( half.x + WALL_THICKNESS/2, 0), vec2(WALL_THICKNESS, COURSE_SIZE.y)); // right
+    createWall(vec2(-half.x - WALL_THICKNESS/2, 0), vec2(WALL_THICKNESS, COURSE_SIZE.y)); // left
+
+    // the Rocky Mountains
+    for (const line of ROCKIES)
+        createRidge(line.map(p => mapToWorld(p[0], p[1])));
+
+    // moving obstacles
+    for (const o of h.obstacles)
+        createMovingBlock(o);
+
+    // target + thought
+    hole = new Hole(h.target);
+    ball = new GolfBall(TEE);
+
+    // Vran's head at the tee
+    const tee = addCourseObject(new EngineObject(TEE, vec2(1)));
+    tee.renderOrder = -1;
+    tee.update = ()=>{};
+    tee.render = function() { drawVranHead(this.pos); };
+
+    // what the letter is about, if the hole has a marker (decoration only, no physics)
+    if (h.marker)
+    {
+        const m = addCourseObject(new EngineObject(h.marker.pos, vec2(1)));
+        m.renderOrder = -1;
+        m.update = ()=>{};
+        m.render = function() { drawMarker(this.pos, h.marker.label); };
+    }
+}
+
+function drawMarker(pos, label)
+{
+    // a small office sign: a pale square with a dark door, label above
+    drawRect(pos.add(vec2(.08,-.08)), vec2(.9, .7), rgb(0,0,0,.35));
+    drawRect(pos, vec2(.9, .7), rgb(.86,.84,.76));
+    drawRect(pos.add(vec2(0, .42)), vec2(1.1, .18), rgb(.55,.18,.2));
+    drawRect(pos.add(vec2(0, -.12)), vec2(.22, .34), rgb(.2,.16,.14));
+    VRQ.label(label, pos.add(vec2(0, 1)), 2, VRQ.CREAM);
+}
+
+function fizzle()
+{
+    // a thought that came to rest short of the person: a small pale blue puff, then a fresh one at the forehead
+    new ParticleEmitter(
+        ball.pos, 0,
+        .3,                                         // emit size
+        .12,                                        // emitTime
+        160,                                        // emitRate
+        PI,                                         // emitCone
+        undefined,
+        rgb(.8,.9,1,.8), rgb(.6,.8,1,.7),           // colorStartA/B
+        rgb(.8,.9,1,0), rgb(.6,.8,1,0),             // colorEndA/B
+        .5,                                         // particleTime
+        .3, .9,                                     // sizeStart/End
+        .06,                                        // speed
+        .03,                                        // angleSpeed
+        .92, 1, 0,                                  // damping/angleDamping/gravityScale
+        PI,                                         // particleCone
+        .2,                                         // fadeRate
+        .5,                                         // randomness
+        false, false, true                          // collideLevel/additive/randomColorLinear
+    );
+    ball.destroy();
+    ball = undefined;
+
+    if (holeStrokes >= MAX_STROKES)
+        finishHole(false);
+    else
+        ball = new GolfBall(TEE);
+}
+
+function canShoot()
+{
+    return ball && state === 'play' && !completeTimer.isSet() && !ball.launched &&
+        holeStrokes < MAX_STROKES;
+}
+
+// send the thought from the forehead: dir is a unit vector, power 0 to 1
+function fireThought(dir, power)
+{
+    const overcharged = power > OVERCHARGE;
+    if (overcharged)
+    {
+        // too much truth: it scatters
+        dir = dir.rotate(rand(-OVERCHARGE_ERROR, OVERCHARGE_ERROR));
+        speechTimer.set(SPEECH_TIME);
+    }
+
+    ball.applyAcceleration(dir.scale(power * SHOT_STRENGTH), ball.getCenterOfMass());
+    ball.overcharged = overcharged;
+    ball.bounces = 0;
+    ball.launched = true;
+    ball.flightTimer.set(FLIGHT_TIME);
+    playSfx(sfxHit);
+
+    holeStrokes++;
+    totalStrokes++;
+}
+
+function aimPull() { return mousePos.subtract(ball.pos); }
+function aimPower() { return clamp(aimPull().length() / MAX_DRAG); }
+
+function report(fields)
+{
+    const message = Object.assign({game:'beam'}, fields);
+    window.vrqResult = message;
+    try { window.parent.postMessage(Object.assign({type:'vrq-minigame'}, message), '*'); }
+    catch (e) { }
+}
+
+function finishHole(holed)
+{
+    aiming = false;
+    const h = holes[holeIndex];
+
+    // holed in one = clean, holed later = delivered, not holed = garbled
+    const result = !holed ? 'garbled' : holeStrokes <= 1 ? 'clean' : 'delivered';
+    endLines = [
+        result === 'clean'     ? 'VRAN: Just a coincidence, I\'m sure.' :
+        result === 'delivered' ? 'VRAN: I\'ll look up who the authority is.' :
+                                 h.speaker + ': Who is this?'
+    ];
+    if (holed && sankIndirect)
+        endLines.push('VRAN: It\'s always indirect.');
+
+    const record = {hole:h.name, result, strokes:holeStrokes};
+    results.push(record);
+    report(record);
+
+    state = 'ending';
+    endTimer.set(END_LINE_TIME + (endLines.length - 1));
+}
+
+function afterEndLine()
+{
+    // one hole asked for: stop on Sent.
+    if (playList.length === 1)
+    {
+        state = 'sent';
+        return;
+    }
+
+    // next letter
+    if (playPos + 1 < playList.length)
+    {
+        buildHole(playPos + 1);
+        return;
+    }
+
+    // all four done
+    const count = r => results.filter(x => x.result === r).length;
+    const overall = count('clean') === results.length ? 'clean' : count('garbled') ? 'garbled' : 'delivered';
+    summaryLine = `Four letters sent: ${count('clean')} clean, ${count('delivered')} delivered, ${count('garbled')} garbled.`;
+    report({hole:'all', result:overall, strokes:totalStrokes, holes:results.slice()});
+    state = 'summary';
+}
+
+///////////////////////////////////////////////////////////////////////////////
+async function gameInit()
+{
+    // setup box2d first!
+    await box2dInit();
+    icons = initDefaultAtlas();
+
+    // the map and the portrait, kept hard edged (the atlas above turns smoothing on for everything else)
+    const [mapImage, vranImage] = await Promise.all([loadImage(MAP_IMAGE), loadImage(VRAN_IMAGE)]);
+    mapTile  = new TileInfo(MAP_CROP_POS, MAP_CROP_SIZE, new TextureInfo(mapImage, true, false, true), 0, 0);
+    vranTile = new TileInfo(vec2(), vec2(vranImage.width, vranImage.height), new TextureInfo(vranImage, true, false, true), 0, 0);
+
+    // visuals
+    canvasClearColor = rgb(.03,.05,.12);
+
+    // sounds, only with ?sound=1
+    if (SOUND_ON)
+    {
+        sfxHit = new SoundGenerator({
+            volume:.9,
+            frequency:260,
+            attack:0,
+            release:.12,
+            shapeCurve:1.4,
+            slide:-2.2,
+            noise:.02,
+        });
+
+        sfxSink = new SoundGenerator({
+            volume:.8,
+            frequency:620,
+            attack:0,
+            release:.18,
+            shapeCurve:1.1,
+            slide:-3.5,
+            pitchJump:120,
+            pitchJumpTime:.06,
+            delay:.05,
+        });
+
+        sfxBounce = new SoundGenerator({
+            volume:.5,
+            frequency:150,
+            attack:0,
+            release:.08,
+            shapeCurve:1.2,
+            slide:-1.5,
+            noise:.01,
+        });
+    }
+
+    // straight into play, no menu
+    totalStrokes = 0;
+    buildHole(0);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+function gameUpdate()
+{
+    if (state === 'sent' || state === 'summary')
+        return;
+
+    if (state === 'ending')
+    {
+        aiming = false;
+        if (endTimer.elapsed())
+            afterEndLine();
+        return;
+    }
+
+    // completion
+    if (completeTimer.elapsed())
+    {
+        finishHole(true);
+        return;
+    }
+
+    // aiming controls
+    if (completeTimer.isSet())
+    {
+        aiming = false;
+        return;
+    }
+
+    // a thought within the catch distance is delivered even without a fresh sensor contact
+    if (ball.launched && ball.pos.distance(hole.pos) < (CATCH_DIAMETER + BALL_DIAMETER) / 2)
+    {
+        hole.sink();
+        return;
+    }
+
+    // out of time
+    if (holeTimer.elapsed())
+    {
+        finishHole(false);
+        return;
+    }
+
+    // a sent thought that came to rest (or drifted too long, or escaped the map) fizzles;
+    // the next one appears at the forehead, or the Letter is garbled after the fourth
+    const half = COURSE_SIZE.scale(.5).add(vec2(6));
+    const escaped = ball.pos.x < -half.x || ball.pos.x > half.x || ball.pos.y < -half.y || ball.pos.y > half.y;
+    if (ball.launched && (ball.getSpeed() < STOP_SPEED || ball.flightTimer.elapsed() || escaped))
+    {
+        fizzle();
+        return;
+    }
+
+    if (aiming)
+    {
+        if (!mouseIsDown(0))
+            aiming = false;
+
+        if (mouseWasReleased(0))
+        {
+            // pull back and let go: the thought flies away from the pull
+            const pull = aimPull();
+            const power = aimPower();
+
+            aiming = false;
+
+            if (!canShoot() || power < .05)
+                return;
+
+            fireThought(pull.normalize().scale(-1), power);
+        }
+    }
+    else
+    {
+        // start aiming only if pressing near the forehead while a thought waits there
+        if (mouseWasPressed(0) && canShoot())
+        {
+            if (mousePos.distance(TEE) < AIM_RADIUS)
+                aiming = true;
+        }
+    }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+function gameUpdatePost()
+{
+    // center camera
+    setCameraPos(vec2());
+
+    if (state === 'sent' || state === 'summary')
+        return;
+
+    // Animate moving obstacles
+    for (const m of movingObstacles)
+    {
+        m.phase += timeDelta * m.moveSpeed;
+        const offset = sin(m.phase) * m.moveRange;
+        const newPos = m.basePos.copy();
+        if (m.moveAxis === 'x')
+            newPos.x += offset;
+        else
+            newPos.y += offset;
+        m.obj.setTransform(newPos, m.obj.angle);
+    }
+
+    // Rapid slowdown when the thought is moving slowly but not yet stopped
+    if (ball && !completeTimer.isSet())
+    {
+        const speed = ball.getSpeed();
+        const slowdownThreshold = STOP_SPEED * 10;  // 2.0 - starts slowing down earlier
+        if (speed > STOP_SPEED && speed < slowdownThreshold)
+        {
+            // Apply extra damping to rapidly slow down the thought
+            const vel = ball.getLinearVelocity();
+            ball.setLinearVelocity(vel.scale(0.92));  // reduce velocity each frame
+        }
+    }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+function gameRender()
+{
+    drawCourse();
+
+    // forehead -> target hint line (only when ready)
+    if (canShoot())
+        drawLine(ball.pos, hole.pos, .08, rgb(1,1,1,.14));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+function gameRenderPost()
+{
+    const W = mainCanvasSize.x, H = mainCanvasSize.y;
+    const h = holes[holeIndex];
+
+    // target name label, and the labels queued by the moving blocks
+    VRQ.label(h.label, hole.pos.add(vec2(0, 1.6)), 3, VRQ.GOLD);
+    VRQ.flushLabels();
+
+    // aim UI
+    if (aiming && canShoot())
+    {
+        const pull = aimPull();
+        const pullLen = pull.length();
+        const power = aimPower();
+        const over = power > OVERCHARGE;
+        const color = over ? withAlpha(THOUGHT_PINK, .8) : rgb(1,1,1,.7);
+
+        // the pull, back to the finger (capped at full power)
+        drawLine(ball.pos, ball.pos.add(pull.scale(min(1, MAX_DRAG / max(pullLen, .001)))), .07, rgb(1,1,1,.3));
+
+        // the arrow points the way the thought will go
+        const dir = pullLen ? pull.scale(-1/pullLen) : vec2(1,0);
+        const tip = ball.pos.add(dir.scale(6*power));
+        const headLen = 1.1;
+        const headWid = .7;
+        const base = tip.subtract(dir.scale(headLen));
+        const perp = vec2(-dir.y, dir.x);
+
+        // shaft stops at the base of the triangle head (avoids a "Y" look)
+        drawLine(ball.pos, base, .18, color);
+
+        // pointed triangle arrow head
+        const p1 = base.add(perp.scale(headWid*.5));
+        const p2 = base.subtract(perp.scale(headWid*.5));
+        drawPoly([tip, p1, p2], color);
+    }
+
+    // finished: a dim screen and nothing more
+    if (state === 'sent' || state === 'summary')
+    {
+        drawRect(vec2(W/2, H/2), vec2(W, H), rgb(0,0,0,.72), 0, false, true);
+        VRQ.text('Sent.', W/2, H/2 - (state === 'summary' ? 70 : 0), 8, VRQ.CREAM);
+        if (state === 'summary')
+            VRQ.wrap(summaryLine, W * .86, 3).forEach((s, i) => VRQ.text(s, W/2, H/2 + 60 + i * 60, 3, VRQ.PALE));
+        // opened on its own, offer another go (inside the game the page is closed for us)
+        VRQ.playAgain(H/2 + (state === 'summary' ? 230 : 150));
+        return;
+    }
+
+    // hud: who the letter is for, thoughts left, time left
+    const timeLeft = max(0, Math.ceil(-holeTimer.get()));
+    const letter = playList.length > 1 ? `Letter ${playPos+1} of ${playList.length}     ` : '';
+    // who it is for on the left, the counts on the right; the left part drops a size if it would not fit
+    const right = `Thoughts left: ${MAX_STROKES - holeStrokes}   ${timeLeft}s`;
+    const left = `${letter}${h.to}`;
+    const room = W - 80 - VRQ.textWidth(right, 3) - 60;
+    VRQ.text(left, 40, 44, VRQ.textWidth(left, 3) <= room ? 3 : 2, VRQ.CREAM, 'left');
+    VRQ.text(right, W - 40, 44, 3, VRQ.GOLD, 'right');
+
+    // overcharge line
+    if (speechTimer.active())
+        VRQ.say(['VRAN: Too much truth.'], 150, 4, VRQ.PINK);
+
+    // end-of-hole line(s), in the game's speech box
+    if (state === 'ending')
+        VRQ.say(endLines, H/2, 4);
+    else
+        VRQ.text('Pull back from his forehead and let go. Too hard and it scatters.', W/2, H - 40, 3, VRQ.CREAM);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Startup LittleJS Engine
+engineInit(gameInit, gameUpdate, gameUpdatePost, gameRender, gameRenderPost);
+
+</script>
+</body>
+</html>
