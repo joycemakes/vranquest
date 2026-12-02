@@ -1490,10 +1490,12 @@ document.head.appendChild(gzScript);
             localStorage.setItem('vranak:crashes', JSON.stringify(hist.slice(-12)));
         } catch (e) { /* storage full or off */ }
     }
+    window.__vrkTail = function () { return ring.slice(-25); };
     window.vrkCrashNote = function (text) {
         var t = strip(text);
         if (!t) return;
         ring.push(t.slice(0, 400));
+        var mm = /^(MAP\d\d) - /.exec(t); if (mm) window.__vrkMap = mm[1];
         if (ring.length > MAX * 2) ring = ring.slice(-MAX);
         if (FATAL.test(t)) { save('engine: ' + t); setTimeout(function () { save('engine (after): ' + t); }, 1500); }
     };
@@ -1512,15 +1514,147 @@ document.head.appendChild(gzScript);
     }, 500);
 })();
 
-// ---- VRANAK silent test mode: ?sound=1&silent=1 runs the engine with sound fully on (files are decoded and mixed)
-// but connects nothing to the speakers, so sound code can be tested without anything being heard.
+// ---- VRANAK silent test mode: ?sound=1&silent=1 runs the engine with sound on but connects nothing to the speakers.
+// NOTE: in Chrome that also means the mixer callback never runs. ?sound=1&silent=2 keeps the mixer running and
+// sends it through a zero-volume node instead, so the sound code is really exercised and still nothing is heard.
 (function () {
     try {
-        if (new URLSearchParams(location.search).get('silent') !== '1') return;
+        var mode = new URLSearchParams(location.search).get('silent');
+        if (mode !== '1' && mode !== '2') return;
         var oc = AudioNode.prototype.connect;
-        AudioNode.prototype.connect = function (d) { if (d instanceof AudioDestinationNode) return d; return oc.apply(this, arguments); };
+        AudioNode.prototype.connect = function (d) {
+            if (d instanceof AudioDestinationNode) {
+                if (mode !== '2') return d;
+                try {
+                    var ctx = d.context, g = ctx.__vrkMute;
+                    if (!g) { g = ctx.createGain(); g.gain.value = 0; oc.call(g, d); ctx.__vrkMute = g; }
+                    return oc.call(this, g);
+                } catch (e) { return d; }
+            }
+            return oc.apply(this, arguments);
+        };
         var P = HTMLMediaElement.prototype, op = P.play;
         P.play = function () { try { this.muted = true; this.volume = 0; } catch (e) {} return op.apply(this, arguments); };
         window.VRK_SILENT = true;
+    } catch (e) {}
+})();
+
+// ---- VRANAK black box ---------------------------------------------------------------------------------------------
+// Once a second this tab writes its state to localStorage ('vranak:bb:<id>'): engine frame count, focus, visibility,
+// pointer lock, sound state, graphics state, the last lines the engine printed and the last special key. If the
+// engine's loop stops while the page is in view, that is saved to the crash history as a "freeze". If the page dies
+// or hangs without a goodbye, the next page load finds the stale entry and saves that too. Nothing is sent anywhere.
+(function () {
+    try {
+        var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), KEY = 'vranak:bb:' + id;
+        var t0 = Date.now(), lastFrame = -1, lastMoveAt = Date.now(), frozen = false, freezes = 0, events = [], exitNote = '';
+        function ev(s) { events.push(new Date().toISOString().slice(11, 19) + ' ' + s); if (events.length > 40) events = events.slice(-30); try { if (window.vrkCrashNote) window.vrkCrashNote('BB ' + s); } catch (e) {} }
+        function hist(why, extra) {
+            try {
+                var h = []; try { h = JSON.parse(localStorage.getItem('vranak:crashes') || '[]'); } catch (e) { h = []; }
+                h.push({ when: new Date().toISOString(), url: location.href, why: String(why).slice(0, 300), tail: (extra && extra.tail) || [], state: extra || null });
+                localStorage.setItem('vranak:crashes', JSON.stringify(h.slice(-12)));
+            } catch (e) {}
+        }
+        // stale entries from earlier page loads: a tab that never said goodbye died or hung
+        try {
+            for (var i = localStorage.length - 1; i >= 0; i--) {
+                var k = localStorage.key(i);
+                if (!k || k.indexOf('vranak:bb:') !== 0) continue;
+                var o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+                if (!o) { localStorage.removeItem(k); continue; }
+                var age = Date.now() - (o.t || 0);
+                if (o.end) { if (age > 60000) localStorage.removeItem(k); continue; }
+                if (age > 15000) {           // not updated for 15 s and never said goodbye
+                    hist('page died or hung without a goodbye (last seen ' + new Date(o.t).toISOString() + ', frame ' + o.frame + ', ' + (o.frozen ? 'already frozen' : 'running') + ')', o);
+                    localStorage.removeItem(k);
+                }
+            }
+        } catch (e) {}
+        function state() {
+            var o = { t: Date.now(), up: Math.round((Date.now() - t0) / 1000), url: location.search.slice(0, 200) };
+            try { o.frame = (window.Browser && Browser.mainLoop) ? Browser.mainLoop.currentFrameNumber : -1; } catch (e) { o.frame = -2; }
+            try { o.vis = document.visibilityState; o.focus = document.hasFocus(); o.lock = !!document.pointerLockElement; o.full = !!document.fullscreenElement; } catch (e) {}
+            try { var a = document.activeElement; o.active = a ? (a.tagName + (a.id ? '#' + a.id : '')) : ''; } catch (e) {}
+            try { o.audio = (window.SDL2 && SDL2.audioContext) ? SDL2.audioContext.state : 'none'; } catch (e) {}
+            try { var c = document.getElementById('canvas'), gl = window.GLctx || (window.Module && Module.ctx); o.gl = gl ? (gl.isContextLost() ? 'LOST' : 'ok') : 'none'; o.canvas = c ? (c.width + 'x' + c.height) : ''; } catch (e) {}
+            try { o.heap = window.HEAP8 ? Math.round(HEAP8.length / 1048576) : 0; } catch (e) {}
+            try { o.loop = (window.Browser && Browser.mainLoop) ? { func: !!Browser.mainLoop.func, sched: !!Browser.mainLoop.scheduler, mode: Browser.mainLoop.timingMode, q: (Browser.mainLoop.queue || []).length, gen: Browser.mainLoop.currentlyRunningMainloop } : null; } catch (e) {}
+            try { o.abort = (typeof ABORT !== 'undefined') ? !!ABORT : null; o.exit = exitNote; } catch (e) {}
+            try { o.arcade = !!document.querySelector('iframe'); o.overlay = !!(window.VrkArcadeBridge && VrkArcadeBridge.open); } catch (e) {}
+            o.map = window.__vrkMap || '';
+            o.frozen = frozen; o.freezes = freezes; o.events = events.slice(-12);
+            return o;
+        }
+        function tick() {
+            var o = state();
+            if (o.frame >= 0 && o.frame !== lastFrame) {
+                if (frozen) { ev('loop moving again after ' + Math.round((Date.now() - lastMoveAt) / 1000) + ' s'); frozen = false; }
+                lastFrame = o.frame; lastMoveAt = Date.now();
+            } else if (o.frame > 200 && o.vis === 'visible' && !frozen && Date.now() - lastMoveAt > 3000) {
+                frozen = true; freezes++; o.frozen = true; o.freezes = freezes;
+                ev('FREEZE: engine loop stopped at frame ' + o.frame);
+                var tail = []; try { var lc = JSON.parse(localStorage.getItem('vranak:lastcrash') || 'null'); } catch (e) {}
+                o.tail = (window.__vrkTail ? window.__vrkTail() : []);
+                hist('freeze: engine loop stopped (focus ' + o.focus + ', lock ' + o.lock + ', audio ' + o.audio + ', gl ' + o.gl + ', abort ' + o.abort + ', exit ' + o.exit + ')', o);
+            }
+            if (!o.tail) o.tail = (window.__vrkTail ? window.__vrkTail().slice(-10) : []);
+            try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+        }
+        setInterval(tick, 1000);
+        window.addEventListener('pagehide', function () { try { var o = state(); o.end = true; o.tail = window.__vrkTail ? window.__vrkTail().slice(-10) : []; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} });
+        window.addEventListener('blur', function () { ev('window blur'); });
+        window.addEventListener('focus', function () { ev('window focus'); });
+        document.addEventListener('visibilitychange', function () { ev('visibility ' + document.visibilityState); });
+        document.addEventListener('pointerlockchange', function () { ev('pointer lock ' + (document.pointerLockElement ? 'on' : 'off')); });
+        document.addEventListener('pointerlockerror', function () { ev('pointer lock error'); });
+        document.addEventListener('fullscreenchange', function () { ev('fullscreen ' + (document.fullscreenElement ? 'on' : 'off')); });
+        window.addEventListener('keydown', function (e) {
+            if (e.ctrlKey || e.altKey || e.metaKey || /^(F\d+|Tab|Escape|Backspace|ContextMenu|Meta|OS)$/.test(e.key)) ev('key ' + (e.ctrlKey ? 'ctrl+' : '') + (e.altKey ? 'alt+' : '') + (e.metaKey ? 'meta+' : '') + e.key + (e.defaultPrevented ? '' : ' (not blocked)'));
+        }, false);
+        var hookTries = 0, hk = setInterval(function () {
+            hookTries++;
+            try {
+                var c = document.getElementById('canvas');
+                if (c && !c.__vrkBB) {
+                    c.__vrkBB = true;
+                    c.addEventListener('webglcontextlost', function () {
+                        ev('GRAPHICS LOST (webglcontextlost)'); hist('graphics lost: the browser took the game\'s graphics away', state());
+                        // VRANAK: the engine keeps running with a dead picture, so say so and restart this level
+                        // (at most 3 times in 3 minutes; progress is kept by the Chapters store).
+                        try {
+                            var now = Date.now(), log = [];
+                            try { log = JSON.parse(sessionStorage.getItem('vrk_glreloads') || '[]'); } catch (e) { log = []; }
+                            log = log.filter(function (t) { return now - t < 180000; });
+                            var box = document.createElement('div');
+                            box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#3a1408;color:#fbf5e6;font:18px Georgia,serif;padding:14px 18px;text-align:center;border-bottom:2px solid #e8c56a';
+                            if (log.length >= 3) { box.textContent = 'The browser keeps taking the game\'s graphics away. Close other tabs that use 3D graphics, then reload this page.'; document.body.appendChild(box); return; }
+                            box.textContent = 'The browser took the game\'s graphics away. Restarting this level in a moment; your progress is kept.';
+                            document.body.appendChild(box);
+                            log.push(now); sessionStorage.setItem('vrk_glreloads', JSON.stringify(log));
+                            setTimeout(function () {
+                                var q = new URLSearchParams(location.search), keep = [];
+                                ['sound', 'silent', 'mod'].forEach(function (k) { if (q.get(k) !== null) keep.push(k + '=' + encodeURIComponent(q.get(k))); });
+                                if (window.__vrkMap) keep.push('args=' + encodeURIComponent('+map ' + window.__vrkMap));
+                                location.href = location.pathname + (keep.length ? '?' + keep.join('&') : '');
+                            }, 2500);
+                        } catch (e) {}
+                    });
+                    c.addEventListener('webglcontextrestored', function () { ev('graphics restored'); });
+                }
+                if (window.Module && !Module.__vrkExitHooked) {
+                    var oe = Module.onExit;
+                    Module.onExit = function (code) { exitNote = 'exit(' + code + ')'; ev('ENGINE EXIT code ' + code); hist('engine exit: the engine stopped itself with code ' + code, state()); if (oe) try { oe(code); } catch (e) {} };
+                    Module.__vrkExitHooked = true;
+                }
+                if (window.Browser && Browser.mainLoop && Browser.mainLoop.runner && !Browser.mainLoop.runner.__vrkBB) {
+                    var r = Browser.mainLoop.runner;
+                    var w = function () { try { return r.apply(this, arguments); } catch (e) { exitNote = 'loop threw: ' + (e && (e.message || e.name || e)); ev('LOOP THREW ' + exitNote + ' ' + String(e && e.stack || '').slice(0, 300)); throw e; } };
+                    w.__vrkBB = true; Browser.mainLoop.runner = w;
+                }
+            } catch (e) {}
+            if (hookTries > 600) clearInterval(hk);
+        }, 500);
+        window.VRK_BB = { id: id, state: state };
     } catch (e) {}
 })();
