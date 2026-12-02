@@ -98,6 +98,8 @@ class MyClass {
             let m = /VRKPERSIST (vrk_[a-z_]+)=([A-Za-z0-9_,]*)/.exec(text.slice(i));
             if (m) { try { localStorage.setItem('vranak:' + m[1], m[2]); } catch (e) { /* storage off: progress lasts this session only */ } }
         }
+        // DIARY (dev20): "VRKDIARYSHOT <name>" -> the diary page is saved as <name>.png (read right after the frame that drew it)
+        if (typeof text === 'string' && text.indexOf('VRKDIARYSHOT ') >= 0 && text.indexOf('VRKDIARYSHOT saved') < 0) vrkDiaryShot(text);
     }
 
     // ---- emscripten lifecycle ------------------------------------------------
@@ -593,7 +595,7 @@ class MyClass {
         args = args.concat(['+vid_fullscreen', '0']);
 
         // VRANAK: the Chapters page's saved progress (see print())
-        for (let k of ['vrk_done', 'vrk_reached']) {
+        for (let k of ['vrk_done', 'vrk_reached', 'vrk_diary']) {   // DIARY (dev20, merged by dev25): the diary handed back too
             let v = null;
             try { v = localStorage.getItem('vranak:' + k); } catch (e) { v = null; }
             if (v && /^[A-Za-z0-9_,]+$/.test(v)) args = args.concat(['+set', k, v]);
@@ -1709,3 +1711,22 @@ document.head.appendChild(gzScript);
         window.VRK_BB = { id: id, state: state };
     } catch (e) {}
 })();
+
+// DIARY (dev20, merged by dev25): the canvas is WebGL without preserveDrawingBuffer, so it is read in Module.postMainLoop,
+// right after the frame that printed the marker drew the diary page, before the browser clears it
+function vrkDiaryShot(text) {
+    let m = /VRKDIARYSHOT ([A-Za-z0-9_-]+)/.exec(text);
+    let name = (m ? m[1] : 'vranquest-diary') + '.png';
+    let prev = Module.postMainLoop;
+    Module.postMainLoop = function () {
+        Module.postMainLoop = prev;
+        if (prev) prev();
+        try {
+            let c = document.getElementById('canvas');
+            let a = document.createElement('a');
+            a.href = c.toDataURL('image/png'); a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            console.log('VRKDIARYSHOT saved ' + name);
+        } catch (e) { console.log('VRKDIARYSHOT failed: ' + e); }
+    };
+}
