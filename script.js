@@ -1456,6 +1456,56 @@ if (typeof window.postLoad === 'function') window.postLoad();
 // before setupWadLoader reads mods.js and calls it. No fetch-timing race.
 myApp.setupWadLoader();
 
+// ---- dev16 HIRES: draw at the screen's real pixel density -----------------------------------------------------------
+// The engine's SDL window is made without SDL_WINDOW_ALLOW_HIGHDPI, so SDL sizes the window, the GL drawable and the
+// canvas's drawing buffer to the canvas's CSS size, and on a 150% screen Chrome stretches every engine pixel 1.5 times
+// (index.html has image-rendering: pixelated, so they show as blocks). SDL reads that size through the emscripten
+// glue's getBoundingClientRect helper (gzdoom.js, a global looked up at call time), so once gzdoom.js has loaded we
+// report the canvas as CSS size x devicePixelRatio (capped at 1.5: b10, Chris "1.5x"): SDL then makes the window, the drawable and the
+// canvas that big, and the engine draws one pixel per screen pixel. Mouse positions in menus are scaled by the same
+// factor in fillMouseEventData; pointer-locked turning is unchanged (SDL divides by the same reported size).
+// ?dpr=1 turns it off (the old behaviour); ?dpr=1.5 caps the factor at 1.5. Touch input is not scaled (no touch play).
+window.VRK_HIRES = (function () {
+    var q = new URLSearchParams(location.search);
+    var cap = parseFloat(q.get('dpr') || '1.5');
+    if (!(cap >= 1)) cap = 1.5;
+    var canvas = document.getElementById('canvas');
+    var scale = function () { return Math.max(1, Math.min(cap, window.devicePixelRatio || 1)); };
+    var on = false;
+    function install() {
+        try {
+            var gbr = window.getBoundingClientRect, fme = window.fillMouseEventData;
+            if (typeof gbr !== 'function' || typeof fme !== 'function') { console.log('[hires] not active: emscripten helpers not found'); return; }
+            window.getBoundingClientRect = function (e) {
+                var r = gbr(e);
+                if (e !== canvas) return r;
+                var s = scale();
+                return s === 1 ? r : { left: r.left, top: r.top, right: r.right, bottom: r.bottom, x: r.x, y: r.y, width: r.width * s, height: r.height * s };
+            };
+            window.fillMouseEventData = function (ev, e, target) {
+                fme(ev, e, target);
+                var s = scale();
+                if (s !== 1 && target === canvas) { var i = ev >> 2; HEAP32[i + 13] = Math.round(HEAP32[i + 13] * s); HEAP32[i + 14] = Math.round(HEAP32[i + 14] * s); }
+            };
+            on = true;
+            console.log('[hires] engine draws at CSS size x ' + scale() + ' (devicePixelRatio ' + window.devicePixelRatio + ', cap ' + cap + ')');
+        } catch (e) { console.log('[hires] not active: ' + e); }
+    }
+    // The screen's density changes when the window moves to another monitor or the page is zoomed: re-fit.
+    (function watch() {
+        try {
+            matchMedia('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)').addEventListener('change', function () {
+                try { myApp.applyCanvasSize(); } catch (e) {}
+                watch();
+            }, { once: true });
+        } catch (e) {}
+    })();
+    // setCap(n): change the cap while running (1 = old behaviour); used by the dev16 test harness to compare in one session
+    return { install: install, scale: scale, cap: cap, active: function () { return on; },
+             setCap: function (n) { cap = n >= 1 ? n : 1; try { myApp.applyCanvasSize(); } catch (e) {} return scale(); } };
+})();
+
+
 window['Module'] = {
     noInitialRun: true,
     canvas: document.getElementById('canvas'),
@@ -1468,6 +1518,7 @@ window['Module'] = {
 // load the emscripten-generated glue last (it reads window.Module)
 let gzScript = document.createElement('script');
 gzScript.src = 'gzdoom.js';
+    gzScript.onload = function () { window.VRK_HIRES.install(); };   // dev16 HIRES (b10): before the engine makes its window
 document.head.appendChild(gzScript);
 
 // ---- VRANAK crash recorder ---------------------------------------------------------------------------------------

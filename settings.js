@@ -1,3 +1,5 @@
+// b10: the sharper (1.5x) pictures by default? Decided by the frame-rate test on the Intel laptop (LIVE_BUILDER_NOTES.md).
+window.VRK_HIRES_DEFAULT = false;
 var GZDOOMSETTINGS = {
     CLOUDSAVEURL: "",
 
@@ -6,8 +8,18 @@ var GZDOOMSETTINGS = {
     //   WADURL:  "wad/doom2.wad",
     //   MODURLS: "wad/brutal.pk3, wad/myhouse.pk3"
     WADURL: "wad/freedoom2.wad",
-    // VRANAK: ?mod=wad/other.pk3 in the address loads a different build (for testing work in progress)
-    MODURLS: (new URLSearchParams(location.search).get("mod") || "wad/vranak.pk3")
+    // VRANAK: ?mod=wad/other.pk3 in the address loads a different build (for testing work in progress).
+    // b10: the game is several files (the site takes no file over 100 MB; tools/split_pk3.py): NAME.pk3 (code, maps,
+    // text, sounds), NAME_art.pk3 (sprites, textures), NAME_gfx.pk3 (stills, UI pictures), and NAME_hires.pk3 (the
+    // 1.5x pictures, tools/build_hires_pk3.py) when the sharper pictures are on. ?build=NAME loads a test build's files;
+    // ?hires=1 / ?hires=0 switch the sharper pictures on or off; with no ?build, the live game.
+    MODURLS: (function () {
+        var q = new URLSearchParams(location.search);
+        if (q.get("mod")) return q.get("mod");
+        var b = (q.get("build") || "vranak").replace(/[^A-Za-z0-9_\-]/g, "");
+        var hires = window.VRK_HIRES_ON = q.get("hires") ? q.get("hires") == "1" : window.VRK_HIRES_DEFAULT;
+        return "wad/" + b + ".pk3,wad/" + b + "_art.pk3,wad/" + b + "_gfx.pk3" + (hires ? ",wad/" + b + "_hires.pk3" : "");
+    })()
 };
 
 window.GZDOOMSETTINGS = GZDOOMSETTINGS;
@@ -20,6 +32,8 @@ function postLoad() {
     };
 
     window["myApp"].gzDoomIniHook = function (text) {
+        // b10 (dev16): with the sharper pictures, crisp texture filtering (6), for returning players too
+        if (window.VRK_HIRES_ON) return text.replace(/^gl_texture_filter=\d+\r?$/m, 'gl_texture_filter=6');
         return text;
     };
 }
