@@ -1,0 +1,36 @@
+@font-face {
+    font-family: VPX;
+    src: url("font/vpx-arcade.ttf") format("truetype");
+    font-display: swap;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; place-items: center; background: #0b1014; color: #f2e5ca; font-family: VPX, monospace; }
+main {
+    width: min(100vw, 177.7778vh); height: min(100vh, 56.25vw); container-type: inline-size;
+    display: grid; grid-template-rows: 15% 9% 51% 25%; overflow: hidden;
+    background: #403025 url("art/desk/table.webp") center / cover;
+    user-select: none; touch-action: manipulation; image-rendering: pixelated;
+}
+header, #rule { background: #172028; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 0 3cqw; }
+h1, p { margin: 0; font-weight: normal; }
+h1 { font-size: 7.15cqw; line-height: 1; }
+#count { font-size: 4.1cqw; color: #e8c987; }
+#rule { padding: 0 1cqw; text-align: center; font-size: 3.6cqw; line-height: 1.12; border-bottom: .25cqw solid #a48a60; }
+#tray { display: grid; place-items: center; min-height: 0; position: relative; }
+#paper { position: absolute; inset: 2% 25%; width: 50%; height: 96%; object-fit: contain; }
+#effect { position: absolute; width: 18%; height: 52%; inset: 24% 25% auto auto; object-fit: contain; }
+#tray[data-choice="beam"] #paper { visibility: hidden; }
+#tray[data-choice="beam"] #effect { animation: send .25s ease-in forwards; }
+@keyframes send { to { transform: translate(135%, -100%) scale(.45); } }
+#verdict { max-width: 85%; padding: 1.2cqw 2.8cqw; text-align: center; font-size: 5.6cqw; background: #172028; border: .2cqw solid #ad9266; }
+footer { display: flex; gap: 5cqw; align-items: center; justify-content: center; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; border: 0; background: transparent; padding: 0; }
+footer button { width: 22%; height: 92%; }
+button img { width: 100%; height: 100%; object-fit: contain; }
+button:focus-visible { outline: .35cqw solid #f2d294; outline-offset: .15cqw; }
+button:active { transform: translateY(.3cqw); }
+#replay { font-size: 5cqw; line-height: 1; width: auto; height: auto; color: #f2e5ca; background: #213139; border: .25cqw solid #a48a60; padding: .6cqw 2cqw; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { #tray[data-choice="beam"] #effect { animation: none; } }

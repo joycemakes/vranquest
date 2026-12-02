@@ -6,7 +6,9 @@
 //       The page puts arcade/<page>.html?hole=<hole> in an iframe over #canvas, lets go of the mouse, and gives the
 //       iframe the keyboard, so the engine gets no input (the ZScript side also freezes the world and the player).
 //   The marker's third word is the game's difficulty (1-5), passed on as skill=N.
-//   game: aim or beam -> beam.html; bear -> bear.html; paws -> paws.html (win -> good, lose -> miss).  which: passport/jeff/editor/pm (or surrey/quebec/toronto/ottawa).
+//   game: aim or beam -> beam.html; bear -> bear.html; paws -> paws.html (win -> good, lose -> miss); desk -> desk.html
+//   (the finale's six papers: good -> good, bad -> miss).  which (beam only): passport/jeff/editor/pm/OTTAWA, passed as
+//   hole=...&target=... (see HOLES).
 // Back: the mini-game posts {type:'vrq-minigame', game, result, ...} (or {type:'vrk-arcade', result}) to this window.
 //       result clean/win/good -> good, delivered/fair -> fair, garbled/lose/miss -> miss.
 //       The page removes the iframe, focuses the canvas and presses the key the mod binds for that result
@@ -22,11 +24,28 @@
 (function ()
 {
     const P = new URLSearchParams(location.search);
-    const PAGES = {aim: 'beam', beam: 'beam', bear: 'bear', paws: 'paws'};   // paws: a bear has him pinned
-    const HOLES = {passport: 'surrey', jeff: 'quebec', editor: 'toronto', pm: 'ottawa',
-                   surrey: 'surrey', quebec: 'quebec', toronto: 'toronto', ottawa: 'ottawa'};
+    // form: the Quebec queue-number form (Jeff and the ticket machine); ski: the Scandinavia ski chase after Jake's
+    // farewell in MAP03 (both from the ChatGPT handoff of 2 December 2026, merged by dev30)
+    const PAGES = {aim: 'beam', beam: 'beam', bear: 'bear', paws: 'paws', desk: 'desk', form: 'form', ski: 'ski'};   // paws: a bear has him pinned
+    // the overlay's own last-resort close, per game (the mod's VrkWebArcade timeout is 300 s for form, 180 s for ski)
+    const WATCHDOG_FOR = {form: 305000, ski: 185000};
+    // dev30: beam.html now picks its picture and cup by target (minigames/HANDOVER.md "Beam targets"), so the bridge
+    // passes hole (kept for the page's result) and an explicit target. The mod's words:
+    //   passport (the Passport Office, po_scenes)  jeff (Quebec, pq_handler)  editor (Toronto, p5_scenes)
+    //   pm (the Ottawa chamber, the dark wizard, p6_scenes)  OTTAWA (Part 2 The Blue Light, the Letter to Ottawa,
+    //   vrk_home_scenes h_letter: the planes over Surrey, NOT the wizard). Any other word goes through as both, and
+    //   the page knows its own names (planes, camera, demon, searchlight, jake, ...).
+    const HOLES = {passport: ['surrey', 'prime-minister'], surrey: ['surrey', 'prime-minister'],
+                   jeff: ['quebec', 'horns'], quebec: ['quebec', 'horns'],
+                   editor: ['toronto', 'editor'], toronto: ['toronto', 'editor'],
+                   pm: ['ottawa', 'wizard'], ottawa: ['ottawa', 'planes']};
     const RESULTS = {clean: 'good', win: 'good', good: 'good', delivered: 'fair', fair: 'fair',
-                     garbled: 'miss', lose: 'miss', miss: 'miss'};
+                     garbled: 'miss', lose: 'miss', miss: 'miss', bad: 'miss'};   // bad: desk.html, papers misfiled
+    // dev30: when the page itself is missing (404 or a server error) nothing could ever answer, so the overlay goes at
+    // once and this is sent instead of leaving the player frozen for the engine's 100 s timeout. paws/bear: good (the
+    // bear just gets off; a broken page never costs him). desk: fair, which the desk never sends itself (it says good
+    // or bad), so the finale can tell "no page" apart. beam: fair (delivered), which every caller lets land.
+    const PAGE_FAILED = {paws: 'good', bear: 'good'};
     const KEYS = {
         f:  {miss: ['F13', 124], fair: ['F14', 125], good: ['F15', 126]},
         kp: {miss: ['Numpad7', 103], fair: ['Numpad8', 104], good: ['Numpad9', 105]},
@@ -58,9 +77,9 @@
     {
         const page = P.get('arcadepage') || PAGES[game] || game;
         const q = new URLSearchParams();
-        const w = (which || '').toLowerCase();     // the scenes say OTTAWA, the kit says pm: both mean the ottawa hole
-        const hole = HOLES[w] || w;
-        if (hole) q.set('hole', hole);
+        const w = (which || '').toLowerCase();
+        const ht = HOLES[w] || (w ? [w, w] : null);
+        if (ht) { q.set('hole', ht[0]); q.set('target', ht[1]); }
         q.set('game', game);
         if (skill) q.set('skill', skill);        // the game's difficulty, 1 to 5 (pages that use it: paws)
         if (P.get('sound') === '1') q.set('sound', '1');
@@ -85,8 +104,22 @@
         div.appendChild(frame);
         try { canvas().blur(); frame.focus(); } catch (e) {}
         clearTimeout(watchdog);
-        watchdog = setTimeout(() => { log('no answer from the mini-game: closing, engine will time out'); close(); }, WATCHDOG_MS);
+        watchdog = setTimeout(() => { log('no answer from the mini-game: closing, engine will time out'); close(); }, WATCHDOG_FOR[game] || WATCHDOG_MS);
         log('open ' + game + ' ' + which + ' -> ' + frame.src);
+        // dev30: is the page there at all? (a network error proves nothing: the engine's own timeout covers that)
+        const f = frame, cur = current;
+        try
+        {
+            fetch(frame.src, {method: 'HEAD', cache: 'no-store'}).then((r) =>
+            {
+                if (r.ok || r.status === 405 || frame !== f || cur.answered) return;
+                cur.answered = true;
+                const res = PAGE_FAILED[game] || 'fair';
+                log('page missing (' + r.status + '): closing, sending ' + res);
+                close();
+                deliver(res);
+            }).catch(() => {});
+        } catch (e) {}
     }
 
     function close()

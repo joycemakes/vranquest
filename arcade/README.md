@@ -1,5 +1,38 @@
 # web/engine/arcade: web mini-games over the engine picture
 
+## dev30, 2 December 2026 evening: the reworked pages (read this first; the older notes below are partly superseded)
+
+Synced from `Desktop\Vranak\minigames\` as its HANDOVER.md "Builder merge" and "Beam target and finale desk" say:
+`beam.html`, `bear.html`, `paws.html` (only change: `vendor/LittleJSArcade/dist/` -> `dist/`), `arcade.js`,
+`arcade.css`, `golf.js` (Mini Golf), `joust.js` (Jouster), `catch.js` (Boomer), `round-assist.js` (third failure
+passes), `desk.html`, `desk.css`, `desk.js` (the finale desk), 20 pictures in `art/*.webp`, 11 in `art/desk/`, and
+`font/vpx-arcade.ttf`. The pages no longer use `templates/`, `vrqFont.js` or `font/vpx.*` (kept for `games/` and
+`standin.html`); they are silent by themselves (`arcade.js` switches LittleJS sound off; the desk has no sound at all).
+The `dist/` files are the same LittleJS Arcade build (MIT, Frank Force; `LICENSE-*.txt` here) as the vendor copy.
+
+| Engine marker | Page | Query the bridge sends | Results -> key |
+|---|---|---|---|
+| `VRKARCADE aim passport N` | beam.html | `hole=surrey&target=prime-minister&skill=N` | clean good, delivered fair, garbled miss |
+| `VRKARCADE aim jeff N` | beam.html | `hole=quebec&target=horns` | as above |
+| `VRKARCADE aim editor N` | beam.html | `hole=toronto&target=editor` | as above |
+| `VRKARCADE aim pm N` (the chamber) | beam.html | `hole=ottawa&target=wizard` | as above |
+| `VRKARCADE aim OTTAWA N` (Part 2, the Letter) | beam.html | `hole=ottawa&target=planes` | as above |
+| `VRKARCADE aim <other> N` | beam.html | `hole=<other>&target=<other>` (planes, camera, demon, searchlight, jake...) | as above |
+| `VRKARCADE paws - N` | paws.html | `skill=N` | win good, lose miss |
+| `VRKARCADE bear - N` | bear.html | `skill=N` | win good, lose miss |
+| `VRKARCADE desk - N` | desk.html | `skill=N` (unused) | good good, bad miss |
+
+| `VRKARCADE form quebec N` (Quebec ticket 4,000,216; mod by builder 12) | form.html | `hole=quebec&target=horns` (both ignored) | good filed, miss resigned (extra guards) |
+| `VRKARCADE ski scandinavia N` (MAP03 after Jake's farewell; builder 12) | ski.html | `hole=scandinavia&target=scandinavia` (ignored) | good, fair (third catch helped) |
+
+dev30, 23:2x: form.html/js/css, ski.html/js, ski-art.js, art/ski-*.png (13) and the updated bear.html, paws.html,
+catch.js, joust.js (third consecutive loss passes, "Third try. You pass.") came from the ChatGPT handoff
+(`chatgpt_next\VRANQUEST_Claude_Handoff.zip`, inner Quebec_and_Scandinavia.zip). The bridge's overlay watchdog is
+305 s for form and 185 s for ski (the mod's waits are 300 s and 180 s).
+
+A page that is missing (HEAD 404 or 5xx) is closed at once and answered: paws/bear good, everything else fair (the
+desk never says fair itself, so the finale can tell "no page"). The `auto=` test switch is not supported by the new pages.
+
 Built by dev10 (the arcade bridge), 1 December 2026. The mini-games are the mini-game team's pages from
 `Desktop\Vranak\minigames\` (`beam.html`, `bear.html`), copied here by `dev10\tools\sync_minigames.py`.
 
