@@ -1,0 +1,4 @@
+# never publish secrets or working files
+*API_KEY*
+*.key
+voice_run/
