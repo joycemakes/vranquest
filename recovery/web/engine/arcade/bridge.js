@@ -81,6 +81,7 @@
     function onPrint(text)
     {
         if (typeof text !== 'string' || text.indexOf('VR') < 0) return;
+        if (window.VrkSecretVision) window.VrkSecretVision.onPrint(text);
         // the engine's console lines carry terminal colour and cursor codes (ESC[...m, ESC 7, ESC 8): take them out
         const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
         if (/VRKENDING (?:finalquote|blackout) /.test(clean) && endingControls.length === 0)

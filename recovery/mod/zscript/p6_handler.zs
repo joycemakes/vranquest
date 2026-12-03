@@ -811,8 +811,7 @@ class VrkP6Handler : EventHandler
 		boss = VrkP6Boss(Actor.Spawn(bc, at));
 		if (boss != null)
 		{
-			boss.A_SetHealth(max(1,boss.health*3/4));
-			boss.maxHp = boss.health;
+			boss.shorterEncounter = true;
 			boss.SetZ(boss.floorz);
 			boss.fight = a.id;
 			boss.target = Hero();

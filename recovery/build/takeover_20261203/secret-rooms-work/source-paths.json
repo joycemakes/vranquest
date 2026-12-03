@@ -1,0 +1,21 @@
+[
+  "mod/mapinfo.secret_rewards",
+  "mod/maps/MAP02.wad",
+  "mod/maps/MAP03.wad",
+  "mod/maps/MAP05.wad",
+  "mod/sprites/MOONA0.png",
+  "mod/sprites/MRBLA0.png",
+  "mod/sprites/PRSMA0.png",
+  "mod/sprites/THCLA0.png",
+  "mod/zscript.zs",
+  "mod/zscript/vrk_secret_rewards.zs",
+  "tools/build_map_home.py",
+  "tools/build_map_pq.py",
+  "tools/build_map_scandi.py",
+  "tools/build_pk3.py",
+  "tools/build_secret_icons.py",
+  "tools/secret_room_layout.py",
+  "web/engine/arcade/bridge.js",
+  "web/engine/index.html",
+  "web/engine/secret-vision.js"
+]

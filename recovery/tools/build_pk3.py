@@ -1470,6 +1470,7 @@ def main():
     import build_enemy_tactics; build_enemy_tactics.build(sys.modules[__name__])
     import build_vent_routes; build_vent_routes.build(sys.modules[__name__])
     import build_utility_items; build_utility_items.build(sys.modules[__name__])
+    import build_secret_icons; build_secret_icons.build(sys.modules[__name__])
     import build_pm_bout_art; build_pm_bout_art.build(sys.modules[__name__])
     HR.finish()                                                                     # dev26: build/hires_src/manifest.json (only with --hires-src)
     names = lump_names()

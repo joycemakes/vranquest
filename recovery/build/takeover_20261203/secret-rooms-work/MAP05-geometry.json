@@ -1,0 +1,117 @@
+{
+  "map": "MAP05",
+  "passed": true,
+  "counts": {
+    "vertices": 154,
+    "linedefs": 191,
+    "sidedefs": 244,
+    "sectors": 42,
+    "things": 128
+  },
+  "existing_sectors_preserved": 28,
+  "existing_things_preserved": 124,
+  "rooms": [
+    {
+      "index": 2,
+      "map": "MAP05",
+      "name": "LOST_PROPERTY",
+      "title": "Unclaimed effects",
+      "source": "LOBBY",
+      "door": [
+        -32,
+        1216,
+        0,
+        1312
+      ],
+      "entry": [
+        -96,
+        1216,
+        -32,
+        1312
+      ],
+      "room": [
+        -480,
+        1072,
+        -96,
+        1456
+      ],
+      "reward": [
+        -288,
+        1264
+      ],
+      "clue": [
+        40,
+        1264
+      ],
+      "angle": 180,
+      "wall": "PQSHELF",
+      "floor": "PQWOODF",
+      "ceiling": "PQCEIL",
+      "face": "PQLOBBY",
+      "plinth": "PQWOODF",
+      "light": 128,
+      "colour": 16766363,
+      "reward_class": "VrkPocketThunderclap",
+      "reward_marker": 1703,
+      "clue_marker": 1713,
+      "pedestal_z": 16,
+      "door_widths": [
+        96.0,
+        96.0
+      ],
+      "secret_count": 1
+    },
+    {
+      "index": 3,
+      "map": "MAP05",
+      "name": "QUIET_BOOTH",
+      "title": "The quiet hearing room",
+      "source": "F1_ROOM",
+      "door": [
+        4408,
+        640,
+        4440,
+        736
+      ],
+      "entry": [
+        4440,
+        640,
+        4504,
+        736
+      ],
+      "room": [
+        4504,
+        496,
+        4888,
+        880
+      ],
+      "reward": [
+        4696,
+        688
+      ],
+      "clue": [
+        4368,
+        688
+      ],
+      "angle": 0,
+      "wall": "PQGLASS",
+      "floor": "PQOFFLR",
+      "ceiling": "PQCEIL",
+      "face": "PQCUBE",
+      "plinth": "PQWOODF",
+      "light": 144,
+      "colour": 12124128,
+      "reward_class": "VrkMercyBell",
+      "reward_marker": 1704,
+      "clue_marker": 1714,
+      "pedestal_z": 16,
+      "door_widths": [
+        96.0,
+        96.0
+      ],
+      "secret_count": 1
+    }
+  ],
+  "sha256": "fb001828a86febed5ad40dcb8cbbdfe05e49090db700ab0672aa0185bfcf2d6b",
+  "warnings": []
+}

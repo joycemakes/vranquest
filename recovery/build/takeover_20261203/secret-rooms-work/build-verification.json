@@ -1,0 +1,17 @@
+{
+  "size": 35170067,
+  "sha256": "0c388f98d15c08dcc4f22b04bf643fdd6aaead8d6114eda5ee436ca0ba4a505d",
+  "changed": [
+    "mapinfo.secret_rewards",
+    "maps/MAP02.wad",
+    "maps/MAP03.wad",
+    "maps/MAP05.wad",
+    "sprites/MOONA0.png",
+    "sprites/MRBLA0.png",
+    "sprites/PRSMA0.png",
+    "sprites/THCLA0.png",
+    "zscript.zs",
+    "zscript/vrk_secret_rewards.zs"
+  ],
+  "unlistedMembersPreserved": true
+}

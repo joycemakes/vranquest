@@ -34,6 +34,7 @@
   "mod/zscript/ktv_tv.zs",
   "mod/zscript/p3_chapter.zs",
   "mod/zscript/p6_actors.zs",
+  "mod/zscript/p6_foes.zs",
   "mod/zscript/p6_handler.zs",
   "mod/zscript/p6_scenes.zs",
   "mod/zscript/vrk_arcade.zs",

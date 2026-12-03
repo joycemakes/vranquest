@@ -1,0 +1,202 @@
+[
+  {
+    "index": 0,
+    "map": "MAP02",
+    "name": "LISTENING_ROOM",
+    "title": "The listening room",
+    "source": "GARAGE",
+    "door": [
+      1616,
+      720,
+      1648,
+      816
+    ],
+    "entry": [
+      1648,
+      720,
+      1712,
+      816
+    ],
+    "room": [
+      1712,
+      640,
+      2096,
+      1024
+    ],
+    "reward": [
+      1904,
+      832
+    ],
+    "clue": [
+      1576,
+      768
+    ],
+    "angle": 0,
+    "wall": "P4SONW",
+    "floor": "VHFLOOR",
+    "ceiling": "VHCEIL",
+    "face": "P4GARWL",
+    "plinth": "VWOODF",
+    "light": 152,
+    "colour": 14070015,
+    "reward_class": "VrkPrismSpectacles",
+    "reward_marker": 1701,
+    "clue_marker": 1711,
+    "pedestal_z": 16,
+    "door_widths": [
+      96.0,
+      96.0
+    ],
+    "secret_count": 1
+  },
+  {
+    "index": 1,
+    "map": "MAP03",
+    "name": "CABIN_DEN",
+    "title": "The hidden boot room",
+    "source": "INSIDE",
+    "door": [
+      256,
+      -3600,
+      288,
+      -3504
+    ],
+    "entry": [
+      288,
+      -3600,
+      352,
+      -3504
+    ],
+    "room": [
+      352,
+      -3728,
+      736,
+      -3344
+    ],
+    "reward": [
+      544,
+      -3536
+    ],
+    "clue": [
+      216,
+      -3552
+    ],
+    "angle": 0,
+    "wall": "P3ROCK",
+    "floor": "P3WOODF",
+    "ceiling": "P3CEIL",
+    "face": "P3CABIN",
+    "plinth": "P3ICE",
+    "light": 144,
+    "colour": 11589887,
+    "reward_class": "VrkMoonstepBoots",
+    "reward_marker": 1702,
+    "clue_marker": 1712,
+    "pedestal_z": 16,
+    "door_widths": [
+      96.0,
+      96.0
+    ],
+    "secret_count": 1
+  },
+  {
+    "index": 2,
+    "map": "MAP05",
+    "name": "LOST_PROPERTY",
+    "title": "Unclaimed effects",
+    "source": "LOBBY",
+    "door": [
+      -32,
+      1216,
+      0,
+      1312
+    ],
+    "entry": [
+      -96,
+      1216,
+      -32,
+      1312
+    ],
+    "room": [
+      -480,
+      1072,
+      -96,
+      1456
+    ],
+    "reward": [
+      -288,
+      1264
+    ],
+    "clue": [
+      40,
+      1264
+    ],
+    "angle": 180,
+    "wall": "PQSHELF",
+    "floor": "PQWOODF",
+    "ceiling": "PQCEIL",
+    "face": "PQLOBBY",
+    "plinth": "PQWOODF",
+    "light": 128,
+    "colour": 16766363,
+    "reward_class": "VrkPocketThunderclap",
+    "reward_marker": 1703,
+    "clue_marker": 1713,
+    "pedestal_z": 16,
+    "door_widths": [
+      96.0,
+      96.0
+    ],
+    "secret_count": 1
+  },
+  {
+    "index": 3,
+    "map": "MAP05",
+    "name": "QUIET_BOOTH",
+    "title": "The quiet hearing room",
+    "source": "F1_ROOM",
+    "door": [
+      4408,
+      640,
+      4440,
+      736
+    ],
+    "entry": [
+      4440,
+      640,
+      4504,
+      736
+    ],
+    "room": [
+      4504,
+      496,
+      4888,
+      880
+    ],
+    "reward": [
+      4696,
+      688
+    ],
+    "clue": [
+      4368,
+      688
+    ],
+    "angle": 0,
+    "wall": "PQGLASS",
+    "floor": "PQOFFLR",
+    "ceiling": "PQCEIL",
+    "face": "PQCUBE",
+    "plinth": "PQWOODF",
+    "light": 144,
+    "colour": 12124128,
+    "reward_class": "VrkMercyBell",
+    "reward_marker": 1704,
+    "clue_marker": 1714,
+    "pedestal_z": 16,
+    "door_widths": [
+      96.0,
+      96.0
+    ],
+    "secret_count": 1
+  }
+]

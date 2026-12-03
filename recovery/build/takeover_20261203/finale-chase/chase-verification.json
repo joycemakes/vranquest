@@ -1,7 +1,7 @@
 {
   "vranak_chase.pk3": {
-    "size": 35158786,
-    "sha256": "f4bd8c52606b5ad9c92d07014d268d837f6e7addc71b280a84a4604882ec0605",
+    "size": 35159147,
+    "sha256": "5d0c4a347806d682b9c750626f37dec992d4cf24c816f4fc8722b9c6f69c9fc9",
     "changes": [
       "keyconf.arc",
       "language.dp",
@@ -38,6 +38,7 @@
       "zscript/ktv_tv.zs",
       "zscript/p3_chapter.zs",
       "zscript/p6_actors.zs",
+      "zscript/p6_foes.zs",
       "zscript/p6_handler.zs",
       "zscript/p6_scenes.zs",
       "zscript/vrk_arcade.zs",

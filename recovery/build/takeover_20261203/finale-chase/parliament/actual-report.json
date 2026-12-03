@@ -1,0 +1,93 @@
+{
+  "candidate": "vranak_parliamentqa",
+  "profile": "C:\\Users\\User\\Desktop\\Vranak\\build\\takeover_20261203\\finale-chase\\parliament\\test-profile-xPlZsb",
+  "essential": true,
+  "completed": true,
+  "initial": {
+    "crowdTotal": 10,
+    "aliveCap": 8,
+    "bossHp": 1200,
+    "placements": [
+      {
+        "id": 1,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 208,
+        "y": 520,
+        "z": 48
+      },
+      {
+        "id": 2,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 816,
+        "y": 640,
+        "z": 48
+      },
+      {
+        "id": 3,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 208,
+        "y": 1000,
+        "z": 48
+      },
+      {
+        "id": 4,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 816,
+        "y": 1000,
+        "z": 48
+      },
+      {
+        "id": 5,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 260,
+        "y": 1520,
+        "z": 176
+      },
+      {
+        "id": 6,
+        "phase": 0,
+        "age": 0,
+        "kills": 0,
+        "x": 740,
+        "y": 1520,
+        "z": 176
+      }
+    ]
+  },
+  "actualE": {
+    "warning": true,
+    "kills": 4,
+    "arenaBefore": 0,
+    "arenaAfter": 4,
+    "bossUnaffected": true
+  },
+  "actualWardCasts": [
+    {
+      "wards": 2,
+      "charges": 2
+    },
+    {
+      "wards": 1,
+      "charges": 1
+    },
+    {
+      "wards": 0,
+      "charges": 0
+    }
+  ],
+  "normalWizardCompletion": {
+    "stage": 27,
+    "hp": -100,
+    "scene": "p6_after"
+  }
+}

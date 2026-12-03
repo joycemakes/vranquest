@@ -1,0 +1,67 @@
+{
+  "map": "MAP03",
+  "passed": true,
+  "counts": {
+    "vertices": 270,
+    "linedefs": 414,
+    "sidedefs": 763,
+    "sectors": 146,
+    "things": 537
+  },
+  "existing_sectors_preserved": 139,
+  "existing_things_preserved": 535,
+  "rooms": [
+    {
+      "index": 1,
+      "map": "MAP03",
+      "name": "CABIN_DEN",
+      "title": "The hidden boot room",
+      "source": "INSIDE",
+      "door": [
+        256,
+        -3600,
+        288,
+        -3504
+      ],
+      "entry": [
+        288,
+        -3600,
+        352,
+        -3504
+      ],
+      "room": [
+        352,
+        -3728,
+        736,
+        -3344
+      ],
+      "reward": [
+        544,
+        -3536
+      ],
+      "clue": [
+        216,
+        -3552
+      ],
+      "angle": 0,
+      "wall": "P3ROCK",
+      "floor": "P3WOODF",
+      "ceiling": "P3CEIL",
+      "face": "P3CABIN",
+      "plinth": "P3ICE",
+      "light": 144,
+      "colour": 11589887,
+      "reward_class": "VrkMoonstepBoots",
+      "reward_marker": 1702,
+      "clue_marker": 1712,
+      "pedestal_z": 16,
+      "door_widths": [
+        96.0,
+        96.0
+      ],
+      "secret_count": 1
+    }
+  ],
+  "sha256": "9bf3c50c04951b3a3e631d0a33864a6ce7ceadc29ea18798e67a70316e4fbb99",
+  "warnings": []
+}

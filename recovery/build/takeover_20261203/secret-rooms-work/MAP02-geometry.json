@@ -1,0 +1,67 @@
+{
+  "map": "MAP02",
+  "passed": true,
+  "counts": {
+    "vertices": 141,
+    "linedefs": 181,
+    "sidedefs": 229,
+    "sectors": 39,
+    "things": 70
+  },
+  "existing_sectors_preserved": 32,
+  "existing_things_preserved": 68,
+  "rooms": [
+    {
+      "index": 0,
+      "map": "MAP02",
+      "name": "LISTENING_ROOM",
+      "title": "The listening room",
+      "source": "GARAGE",
+      "door": [
+        1616,
+        720,
+        1648,
+        816
+      ],
+      "entry": [
+        1648,
+        720,
+        1712,
+        816
+      ],
+      "room": [
+        1712,
+        640,
+        2096,
+        1024
+      ],
+      "reward": [
+        1904,
+        832
+      ],
+      "clue": [
+        1576,
+        768
+      ],
+      "angle": 0,
+      "wall": "P4SONW",
+      "floor": "VHFLOOR",
+      "ceiling": "VHCEIL",
+      "face": "P4GARWL",
+      "plinth": "VWOODF",
+      "light": 152,
+      "colour": 14070015,
+      "reward_class": "VrkPrismSpectacles",
+      "reward_marker": 1701,
+      "clue_marker": 1711,
+      "pedestal_z": 16,
+      "door_widths": [
+        96.0,
+        96.0
+      ],
+      "secret_count": 1
+    }
+  ],
+  "sha256": "41a944cb8765716669bf9ac178fba532791b791f4c0f322ba15dd3cc5eb56931",
+  "warnings": []
+}

@@ -1,0 +1,24 @@
+READY: four optional secret rooms, isolated from production.
+
+Copy maps/MAP02.wad, maps/MAP03.wad and maps/MAP05.wad to the corresponding mod/maps paths when integrating this batch. The current builders generated exact matches to the production maps before modification. Baseline WAD hashes and TEXTMAPs are under baseline/. All original sector records and actor/thing records are preserved exactly; only new geometry and eight existing VrkSpot markers were added.
+
+For reproducible source integration, copy secret_room_layout.py to tools/secret_room_layout.py and apply builder-integration.patch to the three current map builders. MAP03's source patch removes its optional room before generating MAP11, so the duel map remains unchanged. The *_secret.py copies in this folder are reviewable isolated builder copies, with direct main execution disabled to prevent writing production accidentally. build_candidates.py regenerates this isolated batch.
+
+Rooms and reward contract:
+- MAP02, the listening room behind the garage's east wall. Door spans x1616..1648, y720..816. Reward VrkPrismSpectacles at (1904,832,16), marker args0=1701. Clue at (1576,768,0), facing east, marker args0=1711, args1=0. Violet light, patterned house walls and a timber pedestal.
+- MAP03, the hidden boot room behind the cabin interior's east wall. Door spans x256..288, y-3600..-3504. Reward VrkMoonstepBoots at (544,-3536,16), marker args0=1702. Clue at (216,-3552,0), facing east, marker args0=1712, args1=1. Cold blue stone, timber floor and an icy pedestal.
+- MAP05, unclaimed effects behind the waiting lobby's west wall. Door spans x-32..0, y1216..1312. Reward VrkPocketThunderclap at (-288,1264,16), marker args0=1703. Clue at (40,1264,0), facing west, marker args0=1713, args1=2. Dim amber shelves and dark wood.
+- MAP05, the quiet hearing room off the Inspections floor's east wall. Door spans x4408..4440, y640..736. Reward VrkMercyBell at (4696,688,16), marker args0=1704. Clue at (4368,688,0), facing east, marker args0=1714, args1=3. Pale green glass walls and a lit timber pedestal.
+
+Each room is 384 by 384 units, with a 64 by 64 pedestal 16 units high, reached through a 96-unit-wide door and a short entrance hall. Each hall carries exactly one secret sector flag. Doors use the existing wall texture as their face and open repeatedly from both sides. No door is tied to a campaign lock. Every room has only its intended entrance, so there is no bypass around a progression gate. The approach clues are spawned by chase_art's marker-aware reward module.
+
+Marker contract confirmed by chase_art: VrkSpot args0=1701..1704 spawns the corresponding permanent reward on marker.floorz. VrkSpot args0=1711..1714 spawns the clue, with args1=0..3 selecting the text. No new DoomEdNums are needed for map geometry. Integrate both the room and reward batches together.
+
+Checks completed: exact generated baseline versus production on all three maps, no polygon overlap or crossing, existing sectors/things preserved, re-parsed UDMF validity, texture existence, things inside sectors and clear of walls, textured height changes, two usable repeatable door faces, source-room-to-entry connection, reachable pedestal and one secret flag per room. No browser or extended runtime test was performed, as requested.
+
+Candidate hashes:
+MAP02.wad 41a944cb8765716669bf9ac178fba532791b791f4c0f322ba15dd3cc5eb56931
+MAP03.wad 9bf3c50c04951b3a3e631d0a33864a6ce7ceadc29ea18798e67a70316e4fbb99
+MAP05.wad fb001828a86febed5ad40dcb8cbbdfe05e49090db700ab0672aa0185bfcf2d6b
+
+Production files were not edited by this agent. Detailed coordinates and checks: rooms.json and MAP02/MAP03/MAP05-geometry.json.
