@@ -300,3 +300,6 @@ Candidate core SHA-256 b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a
 
 
 Release 9153bde9dc2a9361f2e1ebe2276a22863e8ab624 is pushed and remote-verified on main. The net script diff is only the compatible core lookup, preserving the original UTF-8 messages. Exact production keys match the prior release with hires both enabled and disabled. Pages deployment and public hashes are the remaining publication check.
+
+
+Publication complete: Pages run 47228140349 succeeded for 9153bde9dc2a9361f2e1ebe2276a22863e8ab624. Both public files match their committed SHA-256 hashes. The local default core matches the live release. The working tree is clean. The requested asset, Punany voice and staff-icon batch is complete, including old-save compatibility. No further work remains for this batch. The separate analytics question was answered from filtered live timings: Deng had 74 seconds of window time and skitz 16 seconds, with no loaded map recorded; active-window percentage includes loading and menus. No analytics changes were needed.

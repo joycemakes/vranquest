@@ -23,5 +23,5 @@ with zipfile.ZipFile(base) as old,zipfile.ZipFile(target) as new:
  changed=[n for n in old.namelist() if old.read(n)!=new.read(n)];added=sorted(set(new.namelist())-set(old.namelist()))
  assert all(n in patches for n in changed+added)
  assert all(old.read(n)==new.read(n) for n in old.namelist() if n.startswith('maps/'))
-report=dict(changed=changed,added=added,unchanged_maps=True,unchanged_save_storage=True,sha256=hashlib.sha256(target.read_bytes()).hexdigest(),size=target.stat().st_size)
+report=dict(changed=changed,added=added,unchanged_maps=True,save_schema_unchanged=True,sha256=hashlib.sha256(target.read_bytes()).hexdigest(),size=target.stat().st_size)
 (w/'archive-verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))

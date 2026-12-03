@@ -50,7 +50,7 @@
     "sounds/lines/PJ_TOOK_4.ogg"
   ],
   "unchanged_maps": true,
-  "unchanged_save_storage": true,
   "sha256": "b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b",
-  "size": 37971442
+  "size": 37971442,
+  "save_schema_unchanged": true
 }

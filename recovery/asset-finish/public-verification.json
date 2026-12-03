@@ -1,0 +1,14 @@
+[
+  {
+    "path": "script.js",
+    "match": true,
+    "bytes": 94064,
+    "sha256": "779ed47e17b60456eaf17da3abc61768a26f37f5745801949d64c505bfc9c4ba"
+  },
+  {
+    "path": "wad/vranak.pk3",
+    "match": true,
+    "bytes": 37971442,
+    "sha256": "b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b"
+  }
+]
