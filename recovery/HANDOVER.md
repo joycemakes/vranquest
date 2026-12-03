@@ -109,4 +109,4 @@ The screen now says CHOOSE YOUR FATE above the five existing in-joke names: Just
 
 The focused muted browser check passed native compilation, mouse hover animation, A/D selection, wraparound and all three confirmation keys. Screenshots were inspected at 1280x720 and 800x600. The initial check exposed the engine's click-only hover setting; handling mouse movement in this menu resolved it and the repeated check passed. Only zscript/vrk_menu.zs changes in the current live core archive. Every other archive member and every other menu class is verified unchanged. Candidate SHA-256: 078c953f8d3e5e8b288e134dec4e72ce2cee0ab2ef6dc87af38eba13824a5402.
 
-Next step: publish the tested core archive to main, wait for Pages and verify the public archive hash.
+Main commit b576285a6a14f122da5df83ed251cef2a4443903 is pushed and remote-verified. Pages workflow 47193432080 completed successfully. The full public core archive matches the release SHA-256 above. The animated portrait menu is live on vranquest.com. No unfinished work remains for this update.
