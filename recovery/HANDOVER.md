@@ -140,3 +140,18 @@ The update is live. Main commit ea49b3edc6988eb62782d593486b3d7202ef8e50 is push
 The direct Sites homepage now serves the same password-protected report interface as vranquest.com/visitors. It uses the existing server-side VISITOR_PASSWORD secret and adds the direct Site origin to the permitted login origins. Both report APIs now require a password-issued report token for every caller, including the signed-in owner. The old account-authenticated server-rendered visitor page has been replaced with a data-free fallback. The collector and game heartbeat endpoints keep their existing behaviour.
 
 TypeScript and API tests passed. Checks include correct and incorrect passwords, direct-origin login, signed-token scope/expiry and rejection of account identity headers without a report token. Existing returning-player and SQL tests still pass. Sites version 4 is live from source 7f62a771bc75c60b946f4c9e804693efcfeb7b76, deployment appgdep_6b11ebdbb6748191b818770e2429601c. The direct homepage displayed its password form and a real browser login with the existing password loaded the new report. Logout cleared access and data. Both live report endpoints returned 401 without a token. No game or GitHub Pages release changes were needed and no unfinished work remains.
+
+
+## Asset and Punany voice update, 3 December 2026 23:31 UTC
+
+Baseline main ea49b3edc6988eb62782d593486b3d7202ef8e50 was fetched and still matched local HEAD before publication. User requested a twenty-minute missing-picture and Punany audio pass, then required save preservation and the bear-training staff in the middle hotbar socket.
+
+Generated one transparent gold/green oak-staff icon using the built-in image tool with the existing HUD and oak-staff art as references. Installed as graphics/HZOAK.png. The custom HUD renders it directly for VrkPJStaff, including old saved weapon instances with no icon. A presentation-only socket swap puts the staff in the centre while retaining saved inventory order and its displayed number binding. No saved fields, actor classes, maps, weapon balance or progression changed.
+
+Restored 42 missing Jake/Punany voice entries across training, shared barks and the duel: 14 existing recordings reused, 27 unique new recordings and one duplicate reuse. The established Jake ElevenLabs voice was used, costing 615 credits. Every OGG decoded successfully; all captions and sound definitions resolve. The voice manifest is in recovery/asset-finish/voice-manifest.json. No account files or credentials are included.
+
+The full picture-reference sweep found no additional unresolved map surfaces, cutscene stills, dynamic face variants, map symbols or sprite-frame references. Existing placeholder comments were stale.
+
+Save preservation: the web loader previously separated storage by exact archive size/hash, so an artwork update would hide old saves. This specific compatible core signature 37971442:a5bacf8b is mapped to the existing 35171601:7fa800e7 storage signature in script.js. Keep this alias chain when making future compatible releases. Do not change the baseline key or bulk-import older geometry saves. An actual save made with the previous archive was restored from IndexedDB under the same key and loaded in the new engine. The staff was then visually checked during Beam the bears and appears in the centre. All map lumps remain byte-identical.
+
+Candidate core SHA-256 b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b, 37971442 bytes. Focused engine compilation, old-save restoration/loading and staff rendering passed. No full campaign replay was performed. Next step: publish wad/vranak.pk3 and script.js to main, then verify Pages and the public file hashes.

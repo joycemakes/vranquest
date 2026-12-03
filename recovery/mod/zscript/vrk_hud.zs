@@ -1058,6 +1058,7 @@ class VrkHudHandler : EventHandler
 
 	static ui void DrawWeaponIcon(Weapon w, double x, double y, double s, double a)
 	{
+		if (w is "VrkPJStaff") { Tex("HZOAK", x, y, s, s, a); return; }
 		Tex("HZIEMP", x, y, s, s, a);
 		TextureID t = w.Icon;
 		if (!t.IsValid()) return;
@@ -1205,6 +1206,15 @@ class VrkHud ui
 		return w != null ? st.IndexOf(w.GetClassName()) : -1;
 	}
 
+	// Presentation only: keep the saved list and number bindings intact.
+	static int StaffSocket(VrkHudState st, int i)
+	{
+		int staff = st.IndexOf("VrkPJStaff");
+		if (staff < 0 || staff >= 9) return i;
+		if (i == staff) return 4;
+		return i == 4 ? staff : i;
+	}
+
 	static void DrawStrip(Actor p, double x0, double y0, double u, double ds, Font tf)
 	{
 		let st = VrkHudHandler.St(p);
@@ -1216,15 +1226,15 @@ class VrkHud ui
 		double hd = clamp(hh.stripDisp, 0, n - 1);
 		int h0 = int(floor(hd)), h1 = min(h0 + 1, n - 1);
 		double ax, ay, as, bx, by, bs;
-		StripSocket(h0, ax, ay, as);
-		StripSocket(h1, bx, by, bs);
+		StripSocket(StaffSocket(st, h0), ax, ay, as);
+		StripSocket(StaffSocket(st, h1), bx, by, bs);
 		double ht = hd - h0;
 		VrkHudHandler.Tex("HZIEMP", x0 + (ax + (bx - ax) * ht) * u, y0 + (ay + (by - ay) * ht) * u, (as + (bs - as) * ht) * 1.18 * u, (as + (bs - as) * ht) * 1.18 * u, 0.55, 0, 0, Color(255, 255, 210, 90));
 		int inHand = VrkHudHandlerHand(p, st);
 		for (int i = 0; i < n; i++)
 		{
 			double cx, cy, sz;
-			StripSocket(i, cx, cy, sz);
+			StripSocket(StaffSocket(st, i), cx, cy, sz);
 			sz *= i == inHand ? 1.0 : 0.88;
 			Class<Inventory> c = (Class<Inventory>)(st.order[i]);
 			let w = Weapon(c != null ? p.FindInventory(c) : null);

@@ -1,0 +1,10 @@
+{
+  "restored_voice_entries": 42,
+  "all_audio_mappings_resolve": true,
+  "all_ogg_files_decode": true,
+  "new_unique_recordings": 27,
+  "reused_recordings": 14,
+  "reused_new_duplicate": 1,
+  "elevenlabs_credits": 615,
+  "missing_picture_reference_audit": "No additional missing map, static still, dynamic face or sprite-frame references"
+}
