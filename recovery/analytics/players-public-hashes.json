@@ -1,0 +1,43 @@
+{
+  "commit": "ea49b3edc6988eb62782d593486b3d7202ef8e50",
+  "index.html": {
+    "matches": true,
+    "sha256": "bc3b201ae681ed44d94689b848fcd551e966110dc9f1b6798ad0305dbad16f5a",
+    "bytes": 17152
+  },
+  "visitors.js": {
+    "matches": true,
+    "sha256": "5ded9d0ff1be303322e0f63bdb14bbe3c98540066de171d51996e501b2bff754",
+    "bytes": 6407
+  },
+  "player-analytics.js": {
+    "matches": true,
+    "sha256": "28a5b5ac5a8467066ad6f366bb70286edf5382f21e59cf1d17d9c663dd87f00d",
+    "bytes": 3945
+  },
+  "script.js": {
+    "matches": true,
+    "sha256": "6503ef29e1de9ce0d91523168c62af82f64af97986d2fd956b71ec285efd2ca2",
+    "bytes": 93768
+  },
+  "visitors/index.html": {
+    "matches": true,
+    "sha256": "4725253af6df2f78fa6dfd54f7f8915d8d714217574527044805703e8248f835",
+    "bytes": 5478
+  },
+  "visitors/visitors.js": {
+    "matches": true,
+    "sha256": "b29bd68ed09f1609ea306558724b4fa74b94ff03cd0a7cdb98717879194bc29d",
+    "bytes": 13955
+  },
+  "visitors/visitors.css": {
+    "matches": true,
+    "sha256": "07e24a675f747746914fd51ca1cd80ecec00da6950390f2b885a83cf21edb9de",
+    "bytes": 7272
+  },
+  "wad/vranak.pk3": {
+    "matches": true,
+    "sha256": "9f6cdcf934daeebf248aa76cb2ca979053fa5286f99c1a304611d9590480d0a8",
+    "bytes": 35171601
+  }
+}

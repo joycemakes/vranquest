@@ -133,4 +133,4 @@ TypeScript and production builds passed. Existing API/security checks and real S
 
 Sites version 3 is deployed successfully: source 3d82d228e43e009b132b2115c41c1135c052eb93, deployment appgdep_6b11e86badfc81919deb6c718ab8978e, project appgprj_6b11c06601c48191bd9be93601321905. Live checks confirmed stored timings, two visits merging under one browser ID, duplicate protection, password report access and rejection of unauthorised reads. Two labelled Analytics deployment check visits were created with no level completions or score.
 
-Next step: publish the game collector, private report and tested core archive to main, verify Pages and public hashes, then confirm live report login.
+The update is live. Main commit ea49b3edc6988eb62782d593486b3d7202ef8e50 is pushed and remote-verified. Pages workflow 47214881930 completed successfully. All eight public release files, including the full core archive, match their committed hashes. A real browser login at https://vranquest.com/visitors/ displayed the populated new report; logout cleared the report and access token. No unfinished work remains for this analytics update.
