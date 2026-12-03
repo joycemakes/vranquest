@@ -1,0 +1,30 @@
+{
+  "index.html": {
+    "matches": true,
+    "sha256": "c95a572d28b1e15af2ba007c29afd0adc5a69d284f2371d33644dfcc0c2003d9"
+  },
+  "script.js": {
+    "matches": true,
+    "sha256": "57864c4f415542dfa91f4d03f30777e8356997e7aad294885ac08100a65f07ff"
+  },
+  "visitors.js": {
+    "matches": true,
+    "sha256": "0f2649356263a26cbd856b245696b06e6c28d3d0aaea1bc5d4be93459f074755"
+  },
+  "visitor-entry.css": {
+    "matches": true,
+    "sha256": "4926672593383c73e5a28f9662bd6a3d27e312b1ccfd9a27f7395ed9e1fc1752"
+  },
+  "visitors/index.html": {
+    "matches": true,
+    "sha256": "d2fc4d3f5eb3fa61b944b5ed92ad0de5508f8066c527ee3c734a83f25f53d60b"
+  },
+  "visitors/visitors.css": {
+    "matches": true,
+    "sha256": "abf3f239f39c0289ad06d2b4b4363b322cb37b03863200727e57cb4121411a6c"
+  },
+  "visitors/visitors.js": {
+    "matches": true,
+    "sha256": "9841b6be8dc5e927ff324a2f7086b9e14b9fb590cd2771de66eb66b256ed7c67"
+  }
+}
