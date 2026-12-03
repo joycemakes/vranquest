@@ -8,9 +8,17 @@ const replay=document.getElementById('replay');
 let artReady=false;
 skiArt.ready.then(()=>{
     artReady=true;start.disabled=false;
+    say('A/D to steer. Space to jump. Push off now or the run starts in 5 seconds.',5);
+    setTimeout(begin,5000);
 }).catch(()=>{
-    hint.textContent='The slope artwork could not load. Reload the chase to try again.';
-    replay.hidden=false;replay.textContent='Reload';
+    if(parent!==window){
+        assisted=true;
+        finish();
+        hint.textContent='The slope could not load. The bus takes you to the next stop.';
+    }else{
+        hint.textContent='The slope artwork could not load. Reload the chase to try again.';
+        replay.hidden=false;replay.textContent='Reload';
+    }
 });
 replay.onclick=()=>window.location.reload();
 const finishLine=480, halfWidth=19, step=1/60, keys=new Set();
