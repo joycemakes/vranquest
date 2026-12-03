@@ -266,6 +266,28 @@ class VrkJakePhoneSystem : EventHandler
         for (int i = 0; i < 3; i++) if (pointerX >= left + i * (width + gap) && pointerX <= left + i * (width + gap) + width) return i;
         return -1;
     }
+    override bool UiProcess(UiEvent e)
+    {
+        if (!choosing) return false;
+        if (e.Type == UiEvent.Type_MouseMove || e.Type == UiEvent.Type_LButtonDown)
+        {
+            pointerX = e.MouseX; pointerY = e.MouseY;
+            int hover = HoverCard(); if (hover >= 0) selected = hover;
+            if (e.Type == UiEvent.Type_LButtonDown && hover < 0 && pointerX >= Screen.GetWidth() * .35 && pointerX <= Screen.GetWidth() * .65 && pointerY >= Screen.GetHeight() * .79 && pointerY <= Screen.GetHeight() * .87)
+                EventHandler.SendNetworkEvent("vrkphone_confirm", selected);
+        }
+        else if (e.Type == UiEvent.Type_RButtonDown) EventHandler.SendNetworkEvent("vrkphone_cancel");
+        else if (e.Type == UiEvent.Type_WheelUp) selected = (selected + 2) % 3;
+        else if (e.Type == UiEvent.Type_WheelDown) selected = (selected + 1) % 3;
+        else if (e.Type == UiEvent.Type_KeyDown)
+        {
+            if (e.KeyChar == 27) EventHandler.SendNetworkEvent("vrkphone_cancel");
+            else if (e.KeyChar == 13) EventHandler.SendNetworkEvent("vrkphone_confirm", selected);
+            else if (e.KeyChar == UiEvent.Key_Left || e.KeyChar == UiEvent.Key_Up) selected = (selected + 2) % 3;
+            else if (e.KeyChar == UiEvent.Key_Right || e.KeyChar == UiEvent.Key_Down) selected = (selected + 1) % 3;
+        }
+        return true;
+    }
     override bool InputProcess(InputEvent e)
     {
         if (!choosing) return false;
@@ -343,6 +365,7 @@ class VrkJakePhoneSystem : EventHandler
     }
     override void WorldTick()
     {
+        IsUiProcessor = choosing; RequireMouse = choosing;
         if (messageTics > 0) messageTics--;
         let common = VrkHandler.Get();
         if (choosing && common != null && (!common.SceneOpen() || common.scId != 'bout_phone')) { choosing = false; Tell("Call cancelled. The phone is still available."); }

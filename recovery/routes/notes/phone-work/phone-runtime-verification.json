@@ -1,0 +1,33 @@
+{
+  "candidate": "vranak_routesfinal",
+  "core_sha256": "efe48eb5a2cc0807bc9d5277494d1ac4e0b9a4943cb3744002ea6cf0a77d9ef2",
+  "compile": "pass",
+  "runtime_errors": false,
+  "jake_max_contribution": 280,
+  "jake_lifetime_end": [
+    "RKJAKE finished age=700 contribution=280 remaining=120"
+  ],
+  "rikki_max_contribution": 180,
+  "per_ally_budget": 400,
+  "consumptions": [
+    "RKPHONE consumed attempt=1 ally=0",
+    "RKPHONE consumed attempt=1 ally=1"
+  ],
+  "rikki_reached_physical_terminal": true,
+  "ui_verified": [
+    "1152x720 cards",
+    "800x600 cards",
+    "arrow highlight",
+    "smiling portrait swap",
+    "glow and moving lines",
+    "Escape keeps phone and closes cards",
+    "portrait click highlights before Enter confirmation"
+  ],
+  "remaining": [
+    "Lexie fullfight delegated minigame agent",
+    "mouse wheel not separately exercised",
+    "save/load used-phone persistence not exercised"
+  ],
+  "proof_prefix": "phone-final5",
+  "previous_ui_prefix": "phone-final4"
+}

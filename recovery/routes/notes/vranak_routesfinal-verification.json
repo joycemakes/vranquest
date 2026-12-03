@@ -1,7 +1,7 @@
 {
   "vranak_routesfinal.pk3": {
-    "size": 34202046,
-    "sha256": "9b49d1d12fc4cbf0adf0bcb1bc44629fd8b22e32f5d9d12f359fbd37dc52af90",
+    "size": 34338890,
+    "sha256": "6a8be124ef87de7059ff220220761a70caeba4908c2fdfe8f310349be11ca518",
     "changes": [
       "OPEN_MUSIC_CREDITS.txt",
       "cvarinfo.atmosphere",
@@ -13,6 +13,7 @@
       "keyconf.dp",
       "keyconf.fin",
       "keyconf.hot",
+      "keyconf.txt",
       "keyconf.utility",
       "language.dp",
       "language.hot",
@@ -40,7 +41,11 @@
       "menudef.atmosphere",
       "music/VRBOSS.ogg",
       "music/VREND.ogg",
+      "sndinfo.phone",
       "sndinfo.talk",
+      "sounds/lines/PHONE_LEXIE_1.ogg",
+      "sounds/lines/PHONE_LEXIE_2.ogg",
+      "sounds/lines/PHONE_LEXIE_3.ogg",
       "sounds/lines/TALK_CACHE2.ogg",
       "sounds/lines/TALK_CLEAR.ogg",
       "sounds/lines/TALK_ESCORT_CONFIRM2.ogg",
@@ -110,8 +115,8 @@
     ]
   },
   "vranak_routesfinal_art.pk3": {
-    "size": 57177809,
-    "sha256": "923794fe4990a3e3b750d19f96643044263e4d6e61d3ca4ab909119514e2e7d3",
+    "size": 57084587,
+    "sha256": "823a6f691eb70e9636d2adb563fceb14b80c8eb8f796689ec66bfe95797645fa",
     "changes": [
       "sprites/BKPSA0.png",
       "sprites/DCRDA0.png",
@@ -153,8 +158,8 @@
     ]
   },
   "vranak_routesfinal_gfx.pk3": {
-    "size": 68305679,
-    "sha256": "c1a8d2be0bbd0ad366699e2b83188a0948db0628671d2b0058bec05819ea435f",
+    "size": 68283729,
+    "sha256": "baa0a9bbf57392704d8fb2912628b4bdd1cd82e20c0f80880c3f770b12cea601",
     "changes": [
       "graphics/ALLYJ0.png",
       "graphics/ALLYJ1.png",
@@ -185,8 +190,8 @@
     ]
   },
   "vranak_routesfinal_hires.pk3": {
-    "size": 49530029,
-    "sha256": "46fdaa97761ba7ec60ea13a208eed9431bcbeec6150d2e00f1a10ea4b18c75a1",
+    "size": 49358932,
+    "sha256": "79b3e1bb32e6347eb64550b82b2acfc4ec10f2a4b095b170672685fa1b22863e",
     "changes": [
       "hires/ALLYJ0.webp",
       "hires/ALLYJ1.webp",

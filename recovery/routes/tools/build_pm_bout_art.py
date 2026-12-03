@@ -30,7 +30,7 @@ def frames(root, scale=1):
             assert im.width <= canvas.width and im.height <= canvas.height, (raw,i,im.size)
             canvas.alpha_composite(im,((canvas.width-im.width)//2,canvas.height-im.height))
             yield 'sprites',prefix+chr(65+i)+'0',canvas,(64,120)
-    civilian = cells(root,'PM_CIVILIAN',4,2)
+    civilian = cells(root,'PM_CIVILIAN_CLEAN',4,2)
     ref = civilian[0].getchannel('A').getbbox()
     ratio = 112*scale/(ref[3]-ref[1])
     for i, im in enumerate(civilian):
@@ -40,7 +40,7 @@ def frames(root, scale=1):
         assert im.width <= canvas.width and im.height <= canvas.height, ('civilian',i,im.size)
         canvas.alpha_composite(im,((canvas.width-im.width)//2,canvas.height-im.height))
         yield 'sprites','PMCV'+chr(65+i)+'0',canvas,(64,120)
-    for raw,prefix in [('PM_SCRUFF','PMSCRF'),('PM_SCRUFF_CIVILIAN','PMSCRC')]:
+    for raw,prefix in [('PM_SCRUFF_CLEAN','PMSCRF'),('PM_SCRUFF_CIVILIAN','PMSCRC')]:
         for i,im in enumerate(cells(root,raw,2,2)):
             yield 'graphics',prefix+str(i),im.resize((round(320*scale),round(200*scale)),Image.Resampling.LANCZOS),None
     for i,im in enumerate(cells(root,'PM_LANDED_ALIVE',2,2)):

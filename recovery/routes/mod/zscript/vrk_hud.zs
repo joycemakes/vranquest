@@ -148,6 +148,7 @@ class VrkHudHandler : EventHandler
 	ui bool qDown, closing, lastWasFull;
 	ui double px, py;        // the pointer (mouse movement while the ring is held)
 	ui int tutShownStep;
+    ui bool arsenalTipSent;
 
 	override void OnRegister() { SetOrder(1000); }      // drawn after every other handler, so the ring is on top
 
@@ -712,7 +713,7 @@ class VrkHudHandler : EventHandler
 	{
         let phoneMenu = VrkJakePhoneSystem(EventHandler.Find("VrkJakePhoneSystem"));
         if (phoneMenu != null && phoneMenu.choosing) return false;
-        // The illustrated first-level I prompt opens the same readable brochure.
+        // I also opens the brochure in the cinema when no scene is running.
         if (Cinema() && players[consoleplayer].mo != null && gamestate == GS_LEVEL && e.Type == InputEvent.Type_KeyDown
             && (e.KeyScan == 0x17 || Bindings.GetBinding(e.KeyScan) ~== "vrk_arsenal"))
         {
@@ -852,6 +853,12 @@ class VrkHudHandler : EventHandler
 		int now = MSTime();
 		let vh = VrkHandler.Get();
 		bool scene = vh != null && vh.SceneOpen();
+        if (!arsenalTipSent && level.MapName == "MAP02" && level.maptime > 350 && !scene && menuactive == Menu.Off &&
+            players[consoleplayer].mo != null && players[consoleplayer].mo.health > 0 && players[consoleplayer].ReadyWeapon != null)
+        {
+            Console.PrintfEx(PRINT_NONOTIFY,"VRKCONTROL arsenal-ready MAP02");
+            arsenalTipSent = true;
+        }
 		if (overCls.Length() > 0 && mode != 3 && !scene)
 		{
 			mode = 3; closing = false; openMs = now; px = 0; py = 0; disp = HandIndex(st);

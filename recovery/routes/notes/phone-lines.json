@@ -1,0 +1,25 @@
+{
+  "lines": [
+    {
+      "id": "PHONE_LEXIE_1",
+      "key": "PHONE_LEXIE_1",
+      "speaker": "LEXIE",
+      "text": "Justin, this is the part where I drag your name through the mud. You picked a fight with Vranak, and now the whole country is listening.",
+      "when": "Single-use ally phone podcast scene"
+    },
+    {
+      "id": "PHONE_LEXIE_2",
+      "key": "PHONE_LEXIE_2",
+      "speaker": "LEXIE",
+      "text": "You're out as Prime Minister. No office, no title. Just Justin in his everyday clothes.",
+      "when": "Single-use ally phone podcast scene"
+    },
+    {
+      "id": "PHONE_LEXIE_3",
+      "key": "PHONE_LEXIE_3",
+      "speaker": "LEXIE",
+      "text": "Vranak, the fight is still yours.",
+      "when": "Single-use ally phone podcast scene"
+    }
+  ]
+}

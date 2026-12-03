@@ -1,0 +1,23 @@
+{
+  "PHONE_LEXIE_1": {
+    "sha256": "301fc2ca56449eeb3589a632a56441976edff0c486ae2db7c3d9cf406390c0d0",
+    "expected": "Justin, this is the part where I drag your name through the mud. You picked a fight with Vranak, and now the whole country is listening.",
+    "recognised": "Justin, this is the part where I drag your name through the mud. You picked a fight with Franak, and now the whole country is listening.",
+    "word_similarity": 0.962,
+    "seconds": 6.35
+  },
+  "PHONE_LEXIE_2": {
+    "sha256": "3e753374478a4487ee9851b5546a4537fae9bd6da331a89a49774912f9c1ad4b",
+    "expected": "You're out as Prime Minister. No office, no title. Just Justin in his everyday clothes.",
+    "recognised": "You're out as prime minister, no office, no title, just Justin in his everyday clothes.",
+    "word_similarity": 1.0,
+    "seconds": 4.44
+  },
+  "PHONE_LEXIE_3": {
+    "sha256": "0cd843bc6c68b5831992ee5fa2ce352b1a1607380e5ad01318dfcefcbc85beb3",
+    "expected": "Vranak, the fight is still yours.",
+    "recognised": "Vernak, the fight is still yours.",
+    "word_similarity": 0.833,
+    "seconds": 1.85
+  }
+}

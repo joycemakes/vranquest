@@ -881,7 +881,7 @@ class MyClass {
     setupControlPrompts() {
         this.controlCards = [
             {id: 'use', keys: ['KeyE'], ms: 10000, alt: 'Press E to use objects and talk.'},
-            {id: 'arsenal', keys: ['KeyI'], ms: 10000, alt: 'Press I to open the Arsenal and read how to play.'},
+            {id: 'arsenal', map: 'MAP02', seenKey: 'arsenal-map02', keys: ['KeyI'], ms: 10000, alt: 'Press I to open the Arsenal and read how to play.'},
             {id: 'view', keys: ['KeyV'], ms: 10000, alt: 'Press V to switch to third-person view.'},
             {id: 'move', keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], ms: 8000, alt: 'WASD moves. The mouse looks around.'},
             {id: 'jump', keys: ['Space'], ms: 8000, alt: 'Press Space to jump.'},
@@ -914,7 +914,7 @@ class MyClass {
             if (e.repeat || e.target !== this.canvas) return;
             if (this.controlCurrent && this.controlCurrent.keys.includes(e.code)) this.finishControlPrompt();
             if (e.code === 'Escape' || e.code === 'Backquote') this.controlMenuPaused = !this.controlMenuPaused;
-            else if (['KeyI', 'KeyJ', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.code)) this.controlMenuPaused = true;
+            else if (['KeyP', 'KeyI', 'KeyJ', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.code)) this.controlMenuPaused = true;
         }, true);
         this.canvas.addEventListener('mousedown', e => {
             if (e.button === 0 && this.controlCurrent && this.controlCurrent.id === 'punch') this.finishControlPrompt();
@@ -925,11 +925,20 @@ class MyClass {
     observeControlPrompts(text) {
         if (typeof text !== 'string') return;
         const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
+        if (clean.includes('VRKCONTROL arsenal-ready MAP02')) {
+            const card = this.controlCards.find(card => card.id === 'arsenal');
+            if (this.controlMap === 'MAP02' && !this.controlReview && !this.controlSeen.has(card.seenKey) &&
+                this.controlCurrent?.id !== card.id && !this.controlQueue.some(item => item.id === card.id)) {
+                this.controlQueue.push(card);
+                this.controlNextAt = performance.now() + 1500;
+            }
+            return;
+        }
         const map = /(?:^|\n)(MAP\d{2})\s+-\s/.exec(clean);
         if (!map) return;
         this.controlMap = map[1]; this.controlMenuPaused = false;
         if (this.controlMap === 'MAP01' && !this.controlCurrent && !this.controlQueue.length) {
-            this.controlQueue = this.controlCards.filter(card => !card.manual && !this.controlSeen.has(card.id));
+            this.controlQueue = this.controlCards.filter(card => !card.manual && !card.map && !this.controlSeen.has(card.id));
             this.controlNextAt = performance.now() + 1800;
         } else if (this.controlMap !== 'MAP01' && !this.controlReview) {
             this.controlQueue = []; this.controlCurrent = null;
@@ -939,7 +948,7 @@ class MyClass {
 
     finishControlPrompt() {
         if (this.controlCurrent) {
-            this.controlSeen.add(this.controlCurrent.id);
+            this.controlSeen.add(this.controlCurrent.seenKey || this.controlCurrent.id);
             try { sessionStorage.setItem('vrk:control-tips:v1', JSON.stringify([...this.controlSeen])); } catch (e) {}
         }
         this.controlCurrent = null; this.controlNextAt = performance.now() + 3000;

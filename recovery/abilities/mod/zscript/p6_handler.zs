@@ -1193,6 +1193,15 @@ class VrkP6Handler : EventHandler
             for (int i=0;i<pmGuards.Size();i++) if (pmGuards[i]!=null) pmGuards[i].Destroy();
             pmGuards.Clear();
 		}
+        if (stage == S_PMCARRY && pm != null)
+        {
+            pmCarried=false; pmUseDown=false; pm.bNoGravity=false; pm.bInvisible=false; pm.vel=(0,0,0);
+            if (pm.pos.x>1600)
+            {
+                pm.SetOrigin((1552,1312,0),false); pm.SetZ(pm.floorz); pm.ClearInterpolation();
+            }
+            pm.SetStateLabel("Landed"); PMStandDown();
+        }
 	}
 
 	// =====================================================================================================
@@ -1329,14 +1338,24 @@ class VrkP6Handler : EventHandler
     {
         stage = S_PMCARRY; pmCarried = false; pmUseDown = false;
         PMStandDown();
-        if (pm != null) { pm.bShootable=false; pm.bSolid=false; pm.bFriendly=true; pm.target=null; }
+        if (pm != null) { pm.bShootable=false; pm.bSolid=false; pm.bFriendly=true; pm.bInvisible=false; pm.target=null; }
         SaveCP();
         Console.PrintfEx(PRINT_NONOTIFY,"VRKPM carry ready");
     }
     void DropPM()
     {
         pmCarried = false;
-        if (pm != null) { pm.bNoGravity=false; pm.vel=(0,0,0); pm.SetStateLabel("Down"); }
+        if (pm != null)
+        {
+            pm.bNoGravity=false; pm.bInvisible=false; pm.vel=(0,0,0); pm.SetStateLabel("Down");
+            if (pm.pos.x>1600)
+            {
+                // Letting go over the open window is still a physical fall, never an unreachable quest body.
+                pm.vel=(2,0,1); pm.SetStateLabel("Thrown");
+                stage=S_PMTHROW; pmThrowTics=0; pmLandedAt=0;
+                Console.PrintfEx(PRINT_NONOTIFY,"VRKPM released over window");
+            }
+        }
     }
     void PMEndingTick(PlayerPawn p)
     {
@@ -1347,14 +1366,16 @@ class VrkP6Handler : EventHandler
         {
             if (!pmCarried)
             {
-                if (pressed && p.Distance2D(pm)<96 && p.CheckSight(pm))
+                if (pressed && p.Distance2D(pm)<96 && p.CheckSight(pm,SF_IGNOREVISIBILITY))
                 {
                     pmCarried=true; pm.bNoGravity=true; pm.bSolid=false; pm.vel=(0,0,0);
+                    pm.bInvisible = p.player.camera == p;
                     pm.SetStateLabel("Carried");
                     Console.PrintfEx(PRINT_NONOTIFY,"VRKPM scruff grabbed");
                 }
                 return;
             }
+            pm.bInvisible = p.player.camera == p;
             Vector2 ahead = p.pos.xy+(cos(p.angle),sin(p.angle))*42;
             Vector2 step = ahead-pm.pos.xy;
             if (step.Length()>128) { DropPM(); return; }
@@ -1370,10 +1391,10 @@ class VrkP6Handler : EventHandler
             if (pressed)
             {
                 Vector2 window=(1576,1312);
-                if ((p.pos.xy-window).Length()<72 && abs(Actor.DeltaAngle(p.angle,0))<30
-                    && pm.pos.x>=1540 && pm.pos.y>=1266 && pm.pos.y<=1358 && p.CheckSight(pm))
+                if (p.pos.x>=1570 && (p.pos.xy-window).Length()<72 && abs(Actor.DeltaAngle(p.angle,0))<30
+                    && pm.pos.x>=1540 && pm.pos.y>=1266 && pm.pos.y<=1358 && p.CheckSight(pm,SF_IGNOREVISIBILITY))
                 {
-                    pmCarried=false; pm.bNoGravity=false; pm.vel=(4,0,5);
+                    pmCarried=false; pm.bNoGravity=false; pm.bInvisible=false; pm.vel=(6,0,5);
                     pm.SetStateLabel("Thrown"); stage=S_PMTHROW; pmThrowTics=0; pmLandedAt=0;
                     Console.PrintfEx(PRINT_NONOTIFY,"VRKPM window throw x=%.1f y=%.1f z=%.1f",pm.pos.x,pm.pos.y,pm.pos.z);
                 }
@@ -1385,7 +1406,7 @@ class VrkP6Handler : EventHandler
             pmThrowTics++;
             p.angle=p.AngleTo(pm);
             p.pitch=clamp(atan2(p.pos.z+p.player.viewheight-pm.pos.z-16,max(1,p.Distance2D(pm))),-20,75);
-            if (pmLandedAt==0 && pm.pos.x>1640 && pm.pos.z<=pm.floorz+2)
+            if (pmLandedAt==0 && pm.pos.x>1616 && pm.floorz < -128 && pm.pos.z<=pm.floorz+2)
             {
                 pm.vel=(0,0,0); pm.SetStateLabel("Landed"); pmLandedAt=pmThrowTics;
                 Console.PrintfEx(PRINT_NONOTIFY,"VRKPM landed alive hp=%d x=%.1f y=%.1f z=%.1f",pm.health,pm.pos.x,pm.pos.y,pm.pos.z);
@@ -1761,7 +1782,13 @@ class VrkP6Handler : EventHandler
             double mw = sw*0.54, mx = sw*0.405, my = sh*0.11, ms = mw/320.0;
             int scale = max(1,int(sh/600.0)); double line = f.GetHeight()*scale;
             VrkUiPic.Draw("PMMETER",mx,my,mw,48*ms,0.98);
-            BigText(pm.bruised ? "PRIME MINISTER - BRUISED" : "PRIME MINISTER",mx+mw/2,my-line*1.5,scale,Color(255,240,208,112));
+            String title = pm.authorityRemoved ? "JUSTIN - NO LONGER PRIME MINISTER" : (pm.bruised ? "BRUISED" : "");
+            if (title.Length()>0) BigText(title,mx+mw/2,my-line*1.5,scale,Color(255,240,208,112));
+            if (pm.authorityRemoved)
+            {
+                Screen.Dim(0x21150C,1.0,int(mx+80*ms),int(my+10*ms),int(160*ms),int(13*ms));
+                BigText("JUSTIN",mx+mw/2,my+16.5*ms-line/2,scale,Color(255,240,208,112));
+            }
             double tx = mx+48*ms, ty = my+27*ms, tw = 224*ms, th = 6*ms;
             Screen.Dim(0x201818,0.95,int(tx),int(ty),int(tw),int(th));
             Screen.Dim(pm.bruised ? 0xB74B3D : 0xC59B45,1.0,int(tx),int(ty),int(tw*clamp(pm.roundHp/double(max(1,pm.maxRoundHp)),0.0,1.0)),int(th));
@@ -1773,7 +1800,7 @@ class VrkP6Handler : EventHandler
         {
             String instruction = pmCarried ? "BRING HIM TO THE WINDOW. E: THROW / RELEASE" : "E NEAR JUSTIN: GRAB HIS SCRUFF";
             BigText(instruction,sw*0.5,sh*0.21,max(1,int(sh/600.0)),Color(255,240,208,112));
-            if (pmCarried && pm != null)
+            if (pmCarried && pm != null && players[consoleplayer].camera == players[consoleplayer].mo)
             {
                 String pic=(pm.authorityRemoved ? "PMSCRC" : "PMSCRF") .. ((level.maptime/6)%4);
                 VrkUiPic.Draw(pic,sw*0.22,sh*0.36,sw*0.56,sh*0.5,1.0);

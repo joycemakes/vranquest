@@ -136,7 +136,7 @@ class VrkP6Scripts play
         else if (id == 'p6_boutko') { s.Push("card P6_CARD_CARRY"); }
         else if (id == 'p6_windowwin')
         {
-            s.Push("still PMVICTRY"); s.Push("wait 70"); s.Push("card P6_CARD_BOUTWIN");
+            s.Push("still PMVICTRY"); s.Push("wait 210"); s.Push("card P6_CARD_BOUTWIN");
             s.Push("card P6_CREDITS1"); s.Push("card P6_CREDITS2"); s.Push("card P6_CREDITS3"); s.Push("card P6_CREDITS4"); s.Push("card P6_CREDITS5");
         }
 		// ---- the roof: the last choice

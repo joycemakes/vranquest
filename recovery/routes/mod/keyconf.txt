@@ -1,0 +1,7 @@
+alias vrk_view "netevent vrk_view"
+
+addkeysection "VRANQUEST" vranquest_keys
+addmenukey "Change view (first person, over the shoulder, top-down)" vrk_view
+defaultbind v vrk_view
+addmenukey "Pause menu" menu_main
+defaultbind p menu_main
