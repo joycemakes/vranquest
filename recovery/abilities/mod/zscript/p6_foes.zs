@@ -178,6 +178,7 @@ class VrkP6Foe : VrkCrowd
 
 	void A_P6Bleed()
 	{
+		if (bNoBlood) return;
 		for (int i = 0; i < 4; i++)
 		{
 			let b = Spawn("VrkP6BloodBit", pos + (frandom(-8, 8), frandom(-8, 8), height * frandom(0.4, 0.8)));
@@ -187,6 +188,7 @@ class VrkP6Foe : VrkCrowd
 
 	void A_P6Pool()
 	{
+		if (bNoBlood) return;
 		Spawn("VrkP6BloodPool", (pos.xy, floorz));
 	}
 
@@ -307,12 +309,18 @@ class VrkP6Staffer : VrkP6Foe
 		P6SF B 10 A_Look;
 		Loop;
 	See:
-		P6SF AABB 2 A_P6Chase;
+		P6SF AABB 2 { if (!VrkEnemyTactics.Step(self,2)) A_P6Chase(); }
 		Loop;
 	Melee:
 		P6SF C 7 A_FaceTarget;
 		P6SF C 4 A_P6Hit(5, 8);
 		P6SF A 12;   // BAL (dev25) 3: was A 6
+		Goto See;
+	TacticsJump:
+		P6SF C 28 A_FaceTarget;
+		P6SF C 1 { VrkEnemyTactics.Jump(self); }
+		P6SF A 28;
+		P6SF B 12;
 		Goto See;
 	Pain:
 		P6SF D 3;

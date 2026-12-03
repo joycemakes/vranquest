@@ -88,3 +88,8 @@ version "4.14"
 #include "zscript/vrk_tk_test.zs"
 
 #include "zscript/vrk_enemy_supply.zs"
+
+#include "zscript/vrk_enemy_tactics.zs"
+
+#include "zscript/vrk_finishers.zs"
+#include "zscript/vrk_achievements.zs"

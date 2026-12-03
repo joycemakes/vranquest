@@ -1,0 +1,150 @@
+// VRANQUEST - Episode One: Now Showing
+
+GameInfo
+{
+	PlayerClasses = "Vran"
+	StatusBarClass = "VrkStatusBar"
+	AddEventHandlers = "VrkHandler", "VrkStaticHandler"
+	TitleMusic = "VRTITLE"
+	TitlePage = "VTITLE"
+	TitleTime = 30
+	CreditPage = "VCREDIT"
+	InfoPage = "VCREDIT"
+	PageTime = 10
+	AdvisoryTime = 0
+	BorderFlat = "VCARPET"
+	PauseSign = "VPAUSE"
+	FinalePage = "VCREDIT"
+	FinaleFlat = "VCARPET"
+	DimColor = "18 0 4"
+	DimAmount = 0.55
+	QuitMessages = "$VRK_QUIT1", "$VRK_QUIT2", "$VRK_QUIT3"
+	HelpMenuClass = "VrkHelpMenu"
+	StatScreen_Single = "VrkTallyScreen"
+	StatScreen_MapNameFont = "vpx"
+	StatScreen_FinishedFont = "vpx", "gold"
+	StatScreen_EnteringFont = "vpx", "gold"
+	StatScreen_ContentFont = "vpx", "gold"
+	MenuFontColor_Title = "GOLD"
+	MenuFontColor_Label = "WHITE"
+	MenuFontColor_Value = "GOLD"
+	MenuFontColor_Action = "GRAY"
+	MenuFontColor_Header = "GOLD"
+	MenuFontColor_Highlight = "YELLOW"
+	MenuFontColor_Selection = "ORANGE"
+	PickupColor = "ff c8 60"
+}
+
+ClearSkills
+Skill film
+{
+	Name = "Just Here for the Film"
+	Key = "j"
+	DamageFactor = 0.4
+	SpawnFilter = Baby
+	ACSReturn = 0
+}
+Skill light
+{
+	Name = "Light Chewing"
+	Key = "l"
+	DamageFactor = 0.55
+	SpawnFilter = Easy
+	ACSReturn = 1
+}
+Skill audible
+{
+	Name = "Audible Chewing"
+	Key = "a"
+	DamageFactor = 0.7
+	SpawnFilter = Normal
+	ACSReturn = 2
+	DefaultSkill
+}
+Skill structural
+{
+	Name = "Structural Burrito"
+	Key = "s"
+	// BAL (dev25) 10: DamageFactor was 1.25
+	DamageFactor = 1.0
+	SpawnFilter = Hard
+	ACSReturn = 3
+}
+Skill immortal
+{
+	Name = "Immortal or Bust"
+	Key = "i"
+	// BAL (dev25) 10: DamageFactor was 1.5
+	DamageFactor = 1.25
+	HealthFactor = 0.5
+	Aggressiveness = 0.3
+	SpawnFilter = Nightmare
+	ACSReturn = 4
+	MustConfirm = "Nobody lives forever. Yet. Sure?"
+}
+
+ClearEpisodes
+Episode MAP01
+{
+	Name = "Episode One: Now Showing"
+	Key = "e"
+}
+
+Map MAP01 lookup "VRK_MAPNAME"
+{
+	LevelNum = 1
+	Next = "EndTitle"
+	Cluster = 2
+	Sky1 = "VSKY", 0
+	Music = "VRMAP01"
+	ExitPic = "VTALLY"
+	EnterPic = "VTALLY"
+	InterMusic = "VREND"
+	NoCrouch
+	AllowJump
+}
+
+Cluster 1
+{
+}
+
+// Editor numbers used by tools/build_map.py (it reads this block).
+DoomEdNums
+{
+	31010 = VrkMarge
+	31011 = VrkDev
+	31013 = VrkProjector
+	31015 = VrkAudrey
+	31020 = VrkBurritoHalf
+	31021 = VrkBurrito
+	31022 = VrkBurritoGiant
+	31023 = VrkNigiri
+	31024 = VrkSushiRoll
+	31025 = VrkSushiBoat
+	31030 = VrkCupPickup
+	31031 = VrkTubPickup
+	31032 = VrkSignPickup
+	31033 = VrkScoop
+	31040 = VrkLad
+	31041 = VrkBigFella
+	31042 = VrkHandbag
+	31043 = VrkAttendant
+	31050 = VrkJeerLad
+	31051 = VrkAlleyLad
+	31060 = VrkSeats
+	31061 = VrkPopMachine
+	31062 = VrkRope
+	31063 = VrkStandee
+	31064 = VrkBin
+	31065 = VrkArcade
+	31066 = VrkLamp
+	31067 = VrkGlowSeats
+	31068 = VrkBusStop
+	31070 = VrkSpot
+	31071 = VrkExitGlow
+	31072 = VrkProp
+	31073 = VrkStageDrinks
+	31090 = VrkRainSpawner
+}
+
+GameInfo { AddEventHandlers = "VrkConduct" }

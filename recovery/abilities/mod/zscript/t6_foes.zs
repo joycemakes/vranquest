@@ -88,7 +88,7 @@ class VrkT6Intern : VrkT6Foe
 		T6IN B 10 A_Look;
 		Loop;
 	See:
-		T6IN AABB 2 A_Chase;
+		T6IN AABB 2 { if (!VrkEnemyTactics.Step(self,1)) A_Chase(); }
 		Loop;
 	Melee:
 		T6IN C 10 A_FaceTarget;
@@ -121,7 +121,7 @@ class VrkT6SubEditor : VrkT6Foe
 		T6SE B 10 A_Look;
 		Loop;
 	See:
-		T6SE AABB 3 A_Chase;
+		T6SE AABB 3 { if (!VrkEnemyTactics.Step(self,3)) A_Chase(); }
 		Loop;
 	Missile:
 		T6SE C 14 A_FaceTarget;
@@ -132,6 +132,16 @@ class VrkT6SubEditor : VrkT6Foe
 		T6SE C 12 A_FaceTarget;
 		T6SE C 6 A_DPHit(3, 6);
 		T6SE A 16;
+		Goto See;
+	TacticsThrow:
+		T6SE C 28 A_FaceTarget;
+		T6SE C 1 { VrkEnemyTactics.Parcel(self,true); }
+		T6SE A 21;
+		Goto See;
+	TacticsPlant:
+		T6SE C 28 A_FaceTarget;
+		T6SE C 1 { VrkEnemyTactics.Parcel(self,false); }
+		T6SE A 21;
 		Goto See;
 	Pain:
 		T6SE D 3;

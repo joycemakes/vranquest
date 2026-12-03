@@ -15,3 +15,7 @@ server string vrk_reached = "";
 
 
 server noarchive int vrk_idle_test = 0;
+
+server string vrk_achievements = "";
+server noarchive int vrk_awards_blocked = 0;
+server string vrk_conduct_seen = "";

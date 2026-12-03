@@ -82,7 +82,12 @@ class VrkTKGrip : Actor
         int damage = clamp(int(speed * (2 + rank)), 0, 160);
         if (a != null && damage > 0 && speed >= 5)
         {
-            if (other != null && Eligible(other)) other.DamageMobj(a, p, damage, 'VrkWord', DMG_THRUSTLESS);
+            if (other != null && Eligible(other))
+            {
+                int beforeHP = other.health;
+                other.DamageMobj(a, p, damage, 'VrkWord', DMG_THRUSTLESS);
+                if (other.health < beforeHP) VrkConduct.RecordBodyCollision(p, other);
+            }
             // Ordinary damage preserves the final wizard's staged defeat contract.
             a.DamageMobj(p, p, damage, 'VrkWord', DMG_THRUSTLESS);
             Console.PrintfEx(PRINT_NONOTIFY, "VRKTK impact %s damage %d other %s", a.GetClassName(), damage, other ? other.GetClassName() : 'world');

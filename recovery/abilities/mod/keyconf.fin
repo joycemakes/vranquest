@@ -1,0 +1,4 @@
+alias vrk_finish "netevent vrk_finish"
+addkeysection "VRANQUEST finishing actions" vranquest_finishers
+addmenukey "Finish a nearby knocked-down enemy" vrk_finish
+defaultbind k vrk_finish

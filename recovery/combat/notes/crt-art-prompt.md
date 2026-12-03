@@ -1,0 +1,5 @@
+# Wall-mounted CRT artwork
+
+Generated with the built-in image tool, saved as art/raw/CRT_WALL_BRACKET.png. Original retained.
+
+A single older 1980s CRT television mounted on a sturdy articulated wall gimbal bracket, isolated transparent-background game sprite for VRANQUEST. Compact chunky charcoal-grey casing, deep curved glass 4:3 screen, two small rotary knobs and speaker grille, viewed from the front with slight three-quarter angle and tilted downward as if installed high in a room corner. Visible strong black steel swivel arm, support tray and wall mounting plate behind and above it, clearly designed to hang safely from the wall. Screen shows a subdued blue news-broadcast glow with a tiny indistinct adult presenter, no readable text. Detailed hand-painted pixel-art shading, bold clean silhouette, classic 1990s shooter prop aesthetic. Entire TV and whole bracket contained inside image with safe margin. No room, no floor, no wall background, no pedestal, no modern flat panel. Transparent surroundings.

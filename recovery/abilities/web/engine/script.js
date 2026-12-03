@@ -599,7 +599,7 @@ class MyClass {
         args = args.concat(['+vid_fullscreen', '0']);
 
         // VRANAK: the Chapters page's saved progress (see print())
-        for (let k of ['vrk_done', 'vrk_reached', 'vrk_diary']) {   // DIARY (dev20, merged by dev25): the diary handed back too
+        for (let k of ['vrk_done', 'vrk_reached', 'vrk_diary', 'vrk_achievements', 'vrk_conduct_seen']) {   // DIARY (dev20, merged by dev25): the diary handed back too
             let v = null;
             try { v = localStorage.getItem('vranak:' + k); } catch (e) { v = null; }
             if (v && /^[A-Za-z0-9_,]+$/.test(v)) args = args.concat(['+set', k, v]);
@@ -887,6 +887,7 @@ class MyClass {
             {id: 'jump', keys: ['Space'], ms: 8000, alt: 'Press Space to jump.'},
             {id: 'punch', keys: [], ms: 8000, alt: 'Click to punch. Hold for a heavier swing.'},
             {id: 'ring', keys: ['KeyQ'], ms: 10000, alt: 'Hold Q to choose a weapon or spell. Release Q to select.'},
+            {id: 'finish', keys: ['KeyK'], ms: 10000, manual: true, alt: 'Press K to finish a nearby knocked-down enemy. Raises Brutality and Sadism; lowers Mercy.'},
             {id: 'breathe', keys: ['KeyR'], ms: 10000, manual: true, alt: 'Hold R and stand still to breathe and recover Focus.'}
         ];
         this.controlSeen = new Set();
