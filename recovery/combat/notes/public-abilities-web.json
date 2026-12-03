@@ -1,0 +1,22 @@
+[
+  {
+    "path": "index.html",
+    "matches": true
+  },
+  {
+    "path": "script.js",
+    "matches": true
+  },
+  {
+    "path": "settings.js",
+    "matches": true
+  },
+  {
+    "path": "prompts/jump.png",
+    "matches": true
+  },
+  {
+    "path": "prompts/breathe.png",
+    "matches": true
+  }
+]

@@ -1,0 +1,371 @@
+
+======== live  (C:\Users\User\Desktop\Vranak\mod)
+WHILE     d17_pipes.zs:126 while (it.Next())
+WHILE     d17_pipes.zs:233 while ((pp = VrkD17Pipe(it.Next())) != null) { double d = pp.Distance2D(p); if (d < best) { best = d; near = pp; } }
+WHILE     d17_pipes.zs:258 while ((pp = VrkD17Pipe(it.Next())) != null) { double d = pp.Distance2D(p); if (d < best) { best = d; near = pp; } }
+WHILE     d33_notices.zs:186 while (guard < 1024 && it.Next())
+WHILE     d33_notices.zs:219 while (guard < 512 && it.Next())
+WHILE     d33_notices.zs:237 while (guard < 512 && it.Next())
+WHILE     d34_test.zs:65 while (n < 512 && (f = VrkFlvThing(it.Next())) != null)
+WHILE     ktv_tv.zs:215 while ((a = Actor(it.Next())) != null) if (a.GetClassName() == 'VrkPQClerk' || a.GetClassName() == 'VrkPQJeff') return true;
+WHILE     ktv_tv.zs:290 while ((a = Actor(it.Next())) != null) if (a.args[0] == VrkP5Handler.SP_BAR) return a;
+WHILE     p4_handler.zs:454 while ((g = VrkP4Guest(it.Next())) != null)
+WHILE     p4_handler.zs:470 while ((c = VrkP4Person(it.Next())) != null) if (c != who && c.health > 0 && who != null && c.Distance2D(who) < bd) { bd = c.Distance2D(who); near = c; }
+WHILE     pj_chapter.zs:89 while (n < 20 && HasLine(cat .. "_" .. (n + 1))) n++;	// b11 (CODE_REVIEW B16): Jake's DU_TALK has 17
+WHILE     pq_handler.zs:157 while ((a = Actor(it.Next())) != null)
+WHILE     pq_handler.zs:235 while (scScan < upto && scScan < mySteps.Size())
+WHILE     pq_handler.zs:555 while ((a = Actor(it.Next())) != null) if (a.health > 0) { a.target = Hero(); a.SetStateLabel("See"); }	// b11 (CODE_REVIEW B1)
+WHILE     pq_handler.zs:743 while (it.Next() != null && n < 80) n++;
+WHILE     pq_handler.zs:786 while ((a = Actor(it.Next())) != null) gone.Push(a);
+WHILE     pq_handler.zs:960 while ((a = Actor(it.Next())) != null) if (a.args[0] == to) return a;
+WHILE     pq_handler.zs:1014 while (k < 512 && (fire = Actor(spills.Next())) != null) { k++; fire.Destroy(); }
+WHILE     pq_handler.zs:1034 while ((a = Actor(it.Next())) != null) if (a.health > 0) n++;
+WHILE     pq_handler.zs:1042 while ((a = Actor(it.Next())) != null) gone.Push(a);
+WHILE     pq_handler.zs:1257 while (k < 8 && (pn = Actor(it.Next())) != null) { if (k == want) break; k++; }
+WHILE     pq_handler.zs:1259 while (m < 512 && sp.Next() != null) { m++; fires++; }
+WHILE     pq_handler.zs:1262 while (m < 512 && sp.Next() != null) { m++; after++; }
+WHILE     pq_handler.zs:1313 while (it.Next()) { if (VrkSpells.IsFoe(it.thing) && p.CheckSight(it.thing)) { seen = true; break; } }
+WHILE     pq_handler.zs:1381 while ((a = Actor(ti.Next())) != null && n < 20000) { n++; if (a.bIsMonster && a.health > 0) alive++; }
+WHILE     t6_tower.zs:149 while (k < 32 && (w = Inventory(it.Next())) != null) { k++; if (w.Owner == null) lying = true; }
+WHILE     t6_tower.zs:372 while ((a = Actor(it.Next())) != null) gone.Push(a);
+WHILE     t6_tower.zs:528 while ((k = VrkP5Keypad(it.Next())) != null) if (k.args[3] == n) return k;
+WHILE     t6_tower.zs:536 while ((a = Actor(it.Next())) != null) if (a.args[0] == dest) return a;
+WHILE     t6_tower.zs:544 while ((a = Inventory(it.Next())) != null) if (a.Owner == null && a.args[0] == n - 1) return a;
+WHILE     t6_tower.zs:568 while ((c = VrkT6Intern(it.Next())) != null) if (c.health > 0 && !c.goingHome) all.Push(c);
+WHILE     t6_tower.zs:579 while (it.Next())
+WHILE     t6_tower.zs:680 while (it.Next()) { if (VrkSpells.IsFoe(it.thing) && p.CheckSight(it.thing)) { seen = true; break; } }
+WHILE     vrk_b22.zs:147 while (it.Next())
+WHILE     vrk_b22.zs:309 while ((a = Actor(it.Next())) != null)
+WHILE     vrk_b22.zs:327 while ((c = VrkCrowd(it.Next())) != null)
+WHILE     vrk_b22.zs:339 while ((a = Actor(it2.Next())) != null && seen < 4000)
+WHILE     vrk_b22.zs:483 while ((k = VrkP5Keypad(it.Next())) != null)
+WHILE     vrk_b22.zs:554 while ((o = Actor(it.Next())) != null) if (o != arrow) others++;
+WHILE     vrk_dp.zs:312 while (n < 400 && it.Next()) { n++; if (SupplyBoss(it.thing, p)) { boss = true; break; } }
+WHILE     vrk_dp.zs:347 while (k < 64 && (o = Inventory(ti.Next())) != null) { k++; if (o.Owner == null && !o.bDestroyed) { w = o; break; } }
+WHILE     vrk_dp.zs:426 while (k < 256 && (o = Inventory(it.Next())) != null)
+WHILE     vrk_flavour.zs:305 while (n < 256 && (t = VrkFlvThing(it.Next())) != null) { t.SetLit(false); things.Push(t); n++; }   // dev34: no clip plays after a load
+WHILE     vrk_flavour.zs:362 while (guard < 60000 && (a = Actor(it.Next())) != null)
+WHILE     vrk_flavour.zs:494 while (n < 64 && (kp = VrkP5Keypad(ki.Next())) != null)
+LANG?     vrk_ext.zs:750 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:750 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_hud.zs:1128 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:217 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:1094 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:232 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:236 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:811 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:191 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1544 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 4, WHILE 46
+
+======== dev19  (C:\Users\User\Desktop\Vranak\dev19\mod)
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_hud.zs:1111 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:171 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:925 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1535 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 9, LANG? 4
+
+======== dev20  (C:\Users\User\Desktop\Vranak\dev20\mod)
+LANG      vrk_diary.zs:93 "$PQ_STK_NUMBER" has no LANGUAGE entry
+LANG      vrk_diary.zs:94 "$PQ_STK_JEFF" has no LANGUAGE entry
+LANG      vrk_diary.zs:95 "$PQ_STK_TOL" has no LANGUAGE entry
+LANG      vrk_diary.zs:96 "$PQ_STK_COUNTER" has no LANGUAGE entry
+LANG      vrk_diary.zs:97 "$PQ_STK_APPROVED" has no LANGUAGE entry
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_hud.zs:1111 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:171 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:925 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:811 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1536 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 9, LANG 5, LANG? 4
+
+======== dev21  (C:\Users\User\Desktop\Vranak\dev21\mod)
+WHILE     p4_handler.zs:413 while ((g = VrkP4Guest(it.Next())) != null)
+WHILE     p4_handler.zs:429 while ((c = VrkP4Person(it.Next())) != null) if (c != who && c.health > 0 && who != null && c.Distance2D(who) < bd) { bd = c.Distance2D(who); near = c; }
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:217 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:1058 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:223 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:227 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1535 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 3, WHILE 2
+
+======== dev22  (C:\Users\User\Desktop\Vranak\dev22\mod)
+WHILE     vrk_b22.zs:147 while (it.Next())
+WHILE     vrk_b22.zs:309 while ((a = Actor(it.Next())) != null)
+WHILE     vrk_b22.zs:327 while ((c = VrkCrowd(it.Next())) != null)
+WHILE     vrk_b22.zs:339 while ((a = Actor(it2.Next())) != null && seen < 4000)
+WHILE     vrk_b22.zs:478 while ((k = VrkP5Keypad(it.Next())) != null)
+WHILE     vrk_b22.zs:549 while ((o = Actor(it.Next())) != null) if (o != arrow) others++;
+LANG?     vrk_ext.zs:748 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:748 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:196 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:954 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:231 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:235 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1537 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 3, WHILE 6
+
+======== dev23  (C:\Users\User\Desktop\Vranak\dev23\mod)
+WHILE     ktv_tv.zs:135 while ((a = Actor(it.Next())) != null) sets.Push(a);
+WHILE     ktv_tv.zs:167 while ((a = Actor(it.Next())) != null) if (a.GetClassName() == 'VrkPQClerk' || a.GetClassName() == 'VrkPQJeff') return true;
+WHILE     ktv_tv.zs:239 while ((a = Actor(it.Next())) != null) if (a.args[0] == VrkP5Handler.SP_BAR) return a;
+WHILE     pq_handler.zs:143 while ((a = Actor(it.Next())) != null)
+WHILE     pq_handler.zs:221 while (scScan < upto && scScan < mySteps.Size())
+WHILE     pq_handler.zs:520 while ((a = Actor(it.Next())) != null) { a.target = Hero(); a.SetStateLabel("See"); }
+WHILE     pq_handler.zs:706 while (it.Next() != null && n < 80) n++;
+WHILE     pq_handler.zs:749 while ((a = Actor(it.Next())) != null) gone.Push(a);
+WHILE     pq_handler.zs:923 while ((a = Actor(it.Next())) != null) if (a.args[0] == to) return a;
+WHILE     pq_handler.zs:985 while ((a = Actor(it.Next())) != null) if (a.health > 0) n++;
+WHILE     pq_handler.zs:993 while ((a = Actor(it.Next())) != null) gone.Push(a);
+WHILE     pq_handler.zs:1247 while (it.Next()) { if (VrkSpells.IsFoe(it.thing) && p.CheckSight(it.thing)) { seen = true; break; } }
+WHILE     pq_handler.zs:1315 while ((a = Actor(ti.Next())) != null && n < 20000) { n++; if (a.bIsMonster && a.health > 0) alive++; }
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:196 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:954 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:223 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:227 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1535 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 3, WHILE 13
+
+======== dev3  (C:\Users\User\Desktop\Vranak\dev3\mod)
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:196 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:954 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:223 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:227 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1535 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 3
+
+======== dev24  (C:\Users\User\Desktop\Vranak\dev24\mod)
+LANG?     vrk_ext.zs:616 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:616 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:196 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:954 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:223 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:227 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:809 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:189 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1535 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 3
+
+======== dev25  (C:\Users\User\Desktop\Vranak\dev25\mod)
+WHILE     ktv_tv.zs:135 while ((a = Actor(it.Next())) != null) sets.Push(a);
+WHILE     pj_chapter.zs:89 while (n < 12 && HasLine(cat .. "_" .. (n + 1))) n++;
+WHILE     pq_handler.zs:520 while ((a = Actor(it.Next())) != null) { a.target = Hero(); a.SetStateLabel("See"); }
+WHILE     vrk_flavour.zs:233 while (n < 256 && (t = VrkFlvThing(it.Next())) != null) { things.Push(t); n++; }
+WHILE     vrk_handler.zs:2577 while ((c = VrkCrowd(it.Next())) != null) if (c.target == p) { c.target = null; c.attackTics = 0; }
+WHILE     vrk_spells.zs:1356 while (it.Next())
+LANG?     vrk_ext.zs:748 "M_VCUR2" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_ext.zs:748 "M_VCUR1" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_hud.zs:1126 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+LANG?     vrk_statusbar.zs:16 "HUDFONT_DOOM" looks like a text key but no LANGUAGE entry or voice-list ID has it (or a picture name: ignore)
+INFO-SPRITE oa_actors.zs:125 GetSpriteIndex(lk[look]) built at run time: every name it can make must be used by a state
+INFO-SPRITE oa_actors.zs:491 GetSpriteIndex(sheets[clamp(args[0], 0, 5) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:217 GetSpriteIndex(bases[kind]) built at run time: every name it can make must be used by a state
+INFO-SPRITE p4_actors.zs:1062 GetSpriteIndex(a name no state uses is -1, which aborted the web
+// build on a save or a third-person draw: LIVE_BUILDER_NOTES.md, the second abort cause) built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:279 GetSpriteIndex(kind >= 2 ? "P5AM" : "P5WZ") built at run time: every name it can make must be used by a state
+INFO-SPRITE p5_wizard.zs:280 GetSpriteIndex(kind >= 2 ? "P5WZ" : "P5AM") built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:231 GetSpriteIndex(looks[i]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_b7.zs:235 GetSpriteIndex(looks[pick]) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_items.zs:811 GetSpriteIndex(sheets[clamp(args[0], 0, 2) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:191 GetSpriteIndex(want) built at run time: every name it can make must be used by a state
+INFO-SPRITE vrk_spells.zs:1540 GetSpriteIndex(a name no state uses returns -1, and a sprite of -1 on the
+// player aborted the web build: LIVE_BUILDER_NOTES, the second abort cause) built at run time: every name it can make must be used by a state
+counts: INFO-SPRITE 11, LANG? 4, WHILE 6
+
+======== across lanes (each lane's new things against its base; live = since b10)
+X-SOUND   vrk/line/vrk_b9_audangry1: same in dev22, dev23 (harmless if merged once)
+X-SOUND   vrk/line/vrk_b9_audangry2: same in dev22, dev23 (harmless if merged once)
+X-SOUND   vrk/line/vrk_b9_audangry3: same in dev22, dev23 (harmless if merged once)
+X-FUNC    p6_scenes.zs VrkP6Scripts.Get: changed by dev22, dev24
+X-FUNC    vrk_handler.zs VrkHandler.DrawScene: changed by dev22, dev24
+X-FUNC    vrk_handler.zs VrkHandler.RunStep: changed by dev22, dev24
+X-FUNC    vrk_home.zs VrkHomeChapter.SceneEvent: changed by dev20, dev21
+LIVE-MOVED live zscript/cs24_motion.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'if ((still.Left(3) != "C24" && still.Left(3) != "C31") || who == "VRAN" || who.Length() == 0) return (-1, -1);'
+LIVE-MOVED live zscript/cs31_shots.zs changed after dev25's copy; 21 live line(s) not in dev25's, e.g. 'class Cs31Shots'
+LIVE-MOVED live zscript/d33_notices.zs changed after dev25's copy; 408 live line(s) not in dev25's, e.g. 'class D33Post : Actor'
+LIVE-MOVED live zscript/d34_test.zs changed after dev25's copy; 113 live line(s) not in dev25's, e.g. 'class D34Test : EventHandler'
+LIVE-MOVED live zscript/hot_allies.zs changed after dev25's copy; 531 live line(s) not in dev25's, e.g. 'class VrkHotAlly : VrkOACompanion'
+LIVE-MOVED live zscript/hot_hotline.zs changed after dev25's copy; 666 live line(s) not in dev25's, e.g. 'class VrkHotHandler : EventHandler'
+LIVE-MOVED live zscript/hot_page.zs changed after dev25's copy; 59 live line(s) not in dev25's, e.g. 'class VrkHotPage ui'
+LIVE-MOVED live zscript/ktv_tv.zs changed after dev25's copy; 66 live line(s) not in dev25's, e.g. 'const NCH = 17;'
+LIVE-MOVED live zscript/oa_actors.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'if ((isFrozen() || VrkTKGrip.Held(self))) return;'
+LIVE-MOVED live zscript/oa_companions.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. '{ let dyLv = VrkOALevel.Get(); if (dyLv != null && dyLv.arenaOn && dyLv.stage == VrkOALevel.ST_F2) VrkDiary.Sp'
+LIVE-MOVED live zscript/oa_guide.zs changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'VrkDiary.Award("MAP09", "notes");      // DIARY (b11): he is taking notes (spoiled if Vran asked about him)'
+LIVE-MOVED live zscript/oa_handler.zs changed after dev25's copy; 5 live line(s) not in dev25's, e.g. 'double w = floor(sw * 0.21), hh = floor(w * 0.56);'
+LIVE-MOVED live zscript/oa_level.zs changed after dev25's copy; 7 live line(s) not in dev25's, e.g. 'let me = players[0].mo;'
+LIVE-MOVED live zscript/p3_actors.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'Radius 44;'
+LIVE-MOVED live zscript/p3_chapter.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'VrkDiary.Watch("demon");      // DIARY (b11): into the old pines; a knock-out from here spoils it'
+LIVE-MOVED live zscript/p3_duel.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'pack.Add("VrkP3Wolf:4").Add("VrkP3WildDog:3,VrkP3Hunter:2").Add("VrkP3Hunter:3,VrkP3Wolf:2").Add("VrkP3Wolf:2,'
+LIVE-MOVED live zscript/p3_wild.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'if (self is "VrkP3Bigfoot") VrkDiary.Award("MAP03", "bigfoot");      // DIARY (b11)'
+LIVE-MOVED live zscript/p4_actors.zs changed after dev25's copy; 19 live line(s) not in dev25's, e.g. 'if (!bDestroyed && !isFrozen() && reload > 0) reload--;'
+LIVE-MOVED live zscript/p4_handler.zs changed after dev25's copy; 20 live line(s) not in dev25's, e.g. 's.Push("shot C31NW1"); s.Push("frames 7 C31NW1 C31NW2"); s.Push("boil 2"); s.Push("pan 74 0.5 0.5 1.0 0.5 0.48'
+LIVE-MOVED live zscript/p5_actors.zs changed after dev25's copy; 135 live line(s) not in dev25's, e.g. 'int mode;             // 0 waiting, 1 hiding, 2 out declaiming, 3 reeling (the Letter), 4 down, 5 in the open,'
+LIVE-MOVED live zscript/p5_handler.zs changed after dev25's copy; 70 live line(s) not in dev25's, e.g. "VrkT6Tower t6;                   // T6 (dev29): Toronto's crowds, the two mid-bosses and the Editor's fight (t"
+LIVE-MOVED live zscript/p5_scenes.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'else if (id == \'p5_manifest\') s.Push("P5_TIP_MANIFEST_RING");   // b12 (TEXT_CLARITY a): was the clip "Five. H'
+LIVE-MOVED live zscript/p6_foes.zs changed after dev25's copy; 40 live line(s) not in dev25's, e.g. "if (m == 'VrkStorm' || m == 'VrkSpark' || m == 'VrkSparkArc') return 'Electric';\t// b11 (CODE_REVIEW B14)"
+LIVE-MOVED live zscript/p6_handler.zs changed after dev25's copy; 21 live line(s) not in dev25's, e.g. 'if (!f.TestMobjLocation() || TexMan.GetName(f.floorpic) == "P6SPIKES") { f.ClearCounters(); f.Destroy(); retur'
+LIVE-MOVED live zscript/p6_scenes.zs changed after dev25's copy; 11 live line(s) not in dev25's, e.g. 's.Push("shot C31PR1"); s.Push("frames 0 C31PR1"); s.Push("boil 2"); s.Push("pan 50 0.5 0.5 1.04 0.5 0.5 1.0");'
+LIVE-MOVED live zscript/pj_chapter.zs changed after dev25's copy; 3 live line(s) not in dev25's, e.g. 'while (n < 20 && HasLine(cat .. "_" .. (n + 1))) n++;\t// b11 (CODE_REVIEW B16): Jake\'s DU_TALK has 17'
+LIVE-MOVED live zscript/pj_jake.zs changed after dev25's copy; 14 live line(s) not in dev25's, e.g. 'const BS_GRAB = 11;        // dev32: arms out, flashing white: he steps in, grabs the gun and twists it away'
+LIVE-MOVED live zscript/po_actors.zs changed after dev25's copy; 5 live line(s) not in dev25's, e.g. 'POPR A -1;'
+LIVE-MOVED live zscript/po_chapter.zs changed after dev25's copy; 6 live line(s) not in dev25's, e.g. "VrkHorde dyHallHorde; int dyNailAt;      // DIARY (b11): the hall's horde and the nail gun's kills when it beg"
+LIVE-MOVED live zscript/pq_actors.zs changed after dev25's copy; 124 live line(s) not in dev25's, e.g. 'PQTR AABB 2 { if (!VrkEnemyTactics.Step(self,2)) A_Chase(); }'
+LIVE-MOVED live zscript/pq_bosses.zs changed after dev25's copy; 38 live line(s) not in dev25's, e.g. 'VrkDisarmMove dv;'
+LIVE-MOVED live zscript/pq_handler.zs changed after dev25's copy; 58 live line(s) not in dev25's, e.g. 'bool testUsed;'
+LIVE-MOVED live zscript/t6_bosses.zs changed after dev25's copy; 172 live line(s) not in dev25's, e.g. 'class VrkT6Boss : VrkT6Foe'
+LIVE-MOVED live zscript/t6_foes.zs changed after dev25's copy; 392 live line(s) not in dev25's, e.g. 'class VrkT6Foe : VrkFoe'
+LIVE-MOVED live zscript/t6_tower.zs changed after dev25's copy; 585 live line(s) not in dev25's, e.g. 'class VrkT6Tower play'
+LIVE-MOVED live zscript/vrk_achievements.zs changed after dev25's copy; 216 live line(s) not in dev25's, e.g. 'class VrkConductMark : Inventory'
+LIVE-MOVED live zscript/vrk_arcade.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'if (tics > (game == "form" ? 35 * 300 : game == "ski" ? 35 * 180 : TIMEOUT))   // b12 QS'
+LIVE-MOVED live zscript/vrk_arsenal.zs changed after dev25's copy; 53 live line(s) not in dev25's, e.g. 'override bool SpecialDropAction(Actor dropper)'
+LIVE-MOVED live zscript/vrk_audrey.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'if (G_SkillPropertyInt(SKILLP_ACSReturn) == 0)'
+LIVE-MOVED live zscript/vrk_b22.zs changed after dev25's copy; 5 live line(s) not in dev25's, e.g. "victim.DamageMobj(p, p, d, 'VrkSparkArc', DMG_THRUSTLESS);\t// b11 (CODE_REVIEW B14): not a spark drill hit"
+LIVE-MOVED live zscript/vrk_b7.zs changed after dev25's copy; 3 live line(s) not in dev25's, e.g. 'for (int i = 0; i < cls.Size(); i++) horde.Add(cls[i], restarts >= 2 ? max(1, cnt[i] * 2 / 3) : cnt[i]);   // '
+LIVE-MOVED live zscript/vrk_basement.zs changed after dev25's copy; 8 live line(s) not in dev25's, e.g. 'String how = StringTable.Localize(spell == 0 ? "$DP_DRILL_KEY_SPARK" : (spell == 5 ? "$DP_DRILL_KEY_TK" : "$DP'
+LIVE-MOVED live zscript/vrk_brochure.zs changed after dev25's copy; 53 live line(s) not in dev25's, e.g. 'double tabX[4], tabY, tabW, tabH;      // DIARY (dev20): a third tab'
+LIVE-MOVED live zscript/vrk_crowd.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'if (bDestroyed || (isFrozen() || VrkTKGrip.Held(self))) return;'
+LIVE-MOVED live zscript/vrk_diary.zs changed after dev25's copy; 20 live line(s) not in dev25's, e.g. 'bool keepSweat;\t// b11 (CODE_REVIEW B11): the level was entered by a load or as the same run: the sweat stays'
+LIVE-MOVED live zscript/vrk_disarm.zs changed after dev25's copy; 653 live line(s) not in dev25's, e.g. 'class VrkDisarm play'
+LIVE-MOVED live zscript/vrk_dp.zs changed after dev25's copy; 105 live line(s) not in dev25's, e.g. 'if (tic % 35 == 17) SupplyTick(PlayerPawn(p));         // WPN (b11): a boss fight is never short of a gun'
+LIVE-MOVED live zscript/vrk_enemy_supply.zs changed after dev25's copy; 15 live line(s) not in dev25's, e.g. 'class VrkEnemySupply play'
+LIVE-MOVED live zscript/vrk_enemy_tactics.zs changed after dev25's copy; 205 live line(s) not in dev25's, e.g. 'class VrkEnemyTacticsState : Inventory'
+LIVE-MOVED live zscript/vrk_ext.zs changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'b22Started = false;\t// b11 (CODE_REVIEW B15): a later Request in this level may open the map again'
+LIVE-MOVED live zscript/vrk_finishers.zs changed after dev25's copy; 158 live line(s) not in dev25's, e.g. 'class VrkFinishers : EventHandler'
+LIVE-MOVED live zscript/vrk_flavour.zs changed after dev25's copy; 65 live line(s) not in dev25's, e.g. 'int flvLook;         // dev34: what it is drawn as (VrkFlavour.LOOK_*; 0 the old paper or stand-in radio)'
+LIVE-MOVED live zscript/vrk_handler.zs changed after dev25's copy; 29 live line(s) not in dev25's, e.g. 'if (VrkTKGrip.StaleVoice(key)) return;'
+LIVE-MOVED live zscript/vrk_home.zs changed after dev25's copy; 9 live line(s) not in dev25's, e.g. 'VrkDiary.Spoil("fob");      // DIARY (b11): rule 3, auto-pocketed'
+LIVE-MOVED live zscript/vrk_home_actors.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'if (health <= 0) VrkDiary.Spoil("fob");      // DIARY (b11): the Uncle killed'
+LIVE-MOVED live zscript/vrk_home_scenes.zs changed after dev25's copy; 9 live line(s) not in dev25's, e.g. 's.Push("shot C31BLW1"); s.Push("frames 9 C31BLW1 C31BLW2"); s.Push("boil 2"); s.Push("pan 30 0.5 0.5 1.0 0.55 '
+LIVE-MOVED live zscript/vrk_horde.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'LADS AABB 3 { if (!VrkEnemyTactics.Step(self,1)) A_Chase(); }'
+LIVE-MOVED live zscript/vrk_hud.zs changed after dev25's copy; 5 live line(s) not in dev25's, e.g. 'if (p == null) return;'
+LIVE-MOVED live zscript/vrk_idle.zs changed after dev25's copy; 113 live line(s) not in dev25's, e.g. 'class VrkIdleHands : EventHandler'
+LIVE-MOVED live zscript/vrk_menu.zs changed after dev25's copy; 84 live line(s) not in dev25's, e.g. 'String interior = maps[i] == "MAP05" ? "MAP06" : (maps[i] == "MAP07" ? "MAP08" : "");'
+LIVE-MOVED live zscript/vrk_rare.zs changed after dev25's copy; 152 live line(s) not in dev25's, e.g. 'class PowerVrkRareLift : Powerup'
+LIVE-MOVED live zscript/vrk_scene.zs changed after dev25's copy; 61 live line(s) not in dev25's, e.g. 's.Push("shot C31WHA1"); s.Push("frames 6 C31WHA1 C31WHA2 C31WHA3"); s.Push("boil 3"); s.Push("pan 90 0.5 0.5 1'
+LIVE-MOVED live zscript/vrk_spells.zs changed after dev25's copy; 41 live line(s) not in dev25's, e.g. 'override String BareSprite() const { return "DPLH"; }'
+LIVE-MOVED live zscript/vrk_tally.zs changed after dev25's copy; 48 live line(s) not in dev25's, e.g. 'class VrkTallyScreen : RavenStatusScreen'
+LIVE-MOVED live zscript/vrk_telekinesis.zs changed after dev25's copy; 169 live line(s) not in dev25's, e.g. 'class VrkTKGrip : Actor'
+LIVE-MOVED live zscript/vrk_tk_test.zs changed after dev25's copy; 89 live line(s) not in dev25's, e.g. 'class VrkTKTest : EventHandler'
+LIVE-MOVED live zscript/vrk_weapons.zs changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'if (victim is "VrkDutyManager" && damage > 0) VrkDiary.Spoil("nosign");      // DIARY (b11): the sign hit the '
+LIVE-MOVED live cvarinfo.d33 changed after dev25's copy; 3 live line(s) not in dev25's, e.g. 'server noarchive int d33_fix = 1;    // 0: find and report only, move nothing (the before pictures)'
+LIVE-MOVED live cvarinfo.d34 changed after dev25's copy; 6 live line(s) not in dev25's, e.g. 'server noarchive int d34_test = 0;'
+LIVE-MOVED live cvarinfo.dv32 changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server noarchive int dv32_test = 0;'
+LIVE-MOVED live cvarinfo.fin changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server int fin_test = 0;'
+LIVE-MOVED live cvarinfo.hot changed after dev25's copy; 6 live line(s) not in dev25's, e.g. 'server string vrkhot_jeff = "";'
+LIVE-MOVED live cvarinfo.p6 changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server noarchive int p6_deskweb = 1;'
+LIVE-MOVED live cvarinfo.pq changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server noarchive int pq_sprinkle = 0;   // b12: 1 = the harness opens a sprinkler panel every 20 s in the wait'
+LIVE-MOVED live cvarinfo.t6 changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server noarchive int t6_auto = 0;      // 1: the test route walks him between the fights (zscript/t6_tower.zs '
+LIVE-MOVED live cvarinfo.tk changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'server int tk_test = 0;'
+LIVE-MOVED live cvarinfo.txt changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'server noarchive int vrk_idle_test = 0;'
+LIVE-MOVED live keyconf.dp changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'addmenukey "Force Lightning" dp_spell2'
+LIVE-MOVED live keyconf.dy changed after dev25's copy; 3 live line(s) not in dev25's, e.g. 'alias vrk_diarykey "netevent vrkdiary_nop"'
+LIVE-MOVED live keyconf.fin changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'alias vrk_finish "netevent vrk_finish"'
+LIVE-MOVED live language.b7 changed after dev25's copy; 3 live line(s) not in dev25's, e.g. 'B7_OBJ_RIOT = "The queue is rioting. Knock them down to get through the hall (%d left).";'
+LIVE-MOVED live language.dp changed after dev25's copy; 14 live line(s) not in dev25's, e.g. 'DP_SPELL_BEAM = "Force Lightning";'
+LIVE-MOVED live language.dv32 changed after dev25's copy; 12 live line(s) not in dev25's, e.g. '[enu default]'
+LIVE-MOVED live language.hot changed after dev25's copy; 126 live line(s) not in dev25's, e.g. '[enu default]'
+LIVE-MOVED live language.hud changed after dev25's copy; 46 live line(s) not in dev25's, e.g. 'HUD_TUT_1 = "Hold Q: the ring. Point, let go of Q.";'
+LIVE-MOVED live language.ktv changed after dev25's copy; 9 live line(s) not in dev25's, e.g. 'KTV_CH_HOPKINS = "CH 16  ANTHONY HOPKINS AT HOME";'
+LIVE-MOVED live language.oa changed after dev25's copy; 11 live line(s) not in dev25's, e.g. 'OA_LEX_FRIEND2 = "LEXIE: We\'re going in together.";'
+LIVE-MOVED live language.p2 changed after dev25's copy; 9 live line(s) not in dev25's, e.g. 'VRK2_LOCK_QUEBEC = "Jeff, keeper of the train horns. After the Duel with Jake.";'
+LIVE-MOVED live language.p3 changed after dev25's copy; 12 live line(s) not in dev25's, e.g. 'P3_CARD_MAP = "Next: home, to the Peninsula. The Valley and the Mountains are on the map now, but nothing is b'
+LIVE-MOVED live language.p4 changed after dev25's copy; 9 live line(s) not in dev25's, e.g. 'P4_OBJ_FRIDGE = "Get to the fridge in the kitchen (E).";'
+LIVE-MOVED live language.p5 changed after dev25's copy; 10 live line(s) not in dev25's, e.g. 'P5_LEXIE_FRIEND = "LEXIE: We\'re going in together.";'
+LIVE-MOVED live language.p6 changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'P6_CARD_CORRECT = "HIS STAFF WAS BROKEN. HE TRIED TO UNMAKE ME.\\n\\nTHE CORRECTION: HOLD Q, POINT AT IT, LET GO'
+LIVE-MOVED live language.pj changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'PJ_CUE_CHOP = "CLICK: CHOP";'
+LIVE-MOVED live language.po changed after dev25's copy; 2 live line(s) not in dev25's, e.g. 'PO_OBJ_AUTH = "Find out who the authority is: press E on the plaque, the leaflets and the photograph behind th'
+LIVE-MOVED live language.pq changed after dev25's copy; 12 live line(s) not in dev25's, e.g. 'PQ_OBJ_DESK = "Take a number from Jeff or the machine. File the form.";'
+LIVE-MOVED live language.t6 changed after dev25's copy; 69 live line(s) not in dev25's, e.g. '[enu default]'
+LIVE-MOVED live language.txt changed after dev25's copy; 12 live line(s) not in dev25's, e.g. 'VRK_OBJ_MEET = "Audrey is waiting under the marquee. Walk up to her and press E.";'
+LIVE-MOVED live mapinfo.d33 changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.d34 changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.dv32 changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.fin changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.idle changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.rare changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.tactics changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.tk changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live mapinfo.txt changed after dev25's copy; 6 live line(s) not in dev25's, e.g. 'StatScreen_Single = "VrkTallyScreen"'
+LIVE-MOVED live mapinfo.zhot changed after dev25's copy; 4 live line(s) not in dev25's, e.g. 'GameInfo'
+LIVE-MOVED live menudef.txt changed after dev25's copy; 1 live line(s) not in dev25's, e.g. 'Class "VrkPhraseMenu"'
+LIVE-MOVED live zscript.zs changed after dev25's copy; 19 live line(s) not in dev25's, e.g. '#include "zscript/cs31_shots.zs"'
+
+CHANGED since the last run: live//cvarinfo.fin, live//cvarinfo.txt, live//keyconf.fin, live//mapinfo.fin, live//mapinfo.tactics, live//mapinfo.txt, live//zscript.zs, live/zscript/p6_foes.zs, live/zscript/pq_actors.zs, live/zscript/t6_foes.zs, live/zscript/vrk_achievements.zs, live/zscript/vrk_brochure.zs, live/zscript/vrk_enemy_supply.zs, live/zscript/vrk_enemy_tactics.zs, live/zscript/vrk_finishers.zs, live/zscript/vrk_horde.zs, live/zscript/vrk_menu.zs, live/zscript/vrk_rare.zs, live/zscript/vrk_tally.zs, live/zscript/vrk_telekinesis.zs
+
+abort-class hits in the lanes shown: 0

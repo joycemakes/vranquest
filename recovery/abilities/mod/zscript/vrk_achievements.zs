@@ -10,7 +10,7 @@ class VrkConduct : StaticEventHandler
     int runFinishes, runHits, tic, popup, popupTics, chapterFinishers;
     String ledger;
     bool loaded, blocked, visitedHere;
-    String doneAtStart;
+    String doneAtStart, previousMap;
     Array<int> notices;
     Array<Actor> watched, resolved;
     Array<int> watchHP, watchAge;
@@ -62,17 +62,25 @@ class VrkConduct : StaticEventHandler
         Load();
         if (level.MapName ~== "DPARENA") blocked = true;
         if (blocked) return false;
-        static const String tests[] = {"vrk_awards_blocked", "vrk_c_god", "vrk_scene", "vrk_step", "vrk_autoadv", "vrk_idle_test", "tk_test", "fin_test", "dp_test", "dp_bot", "dp_giveall", "dp_freefocus", "dp_rank", "hud_give", "hud_rank", "hud_seen", "p6_scene", "p6_auto", "pq_scene", "pq_step", "p5_scene", "p5_auto", "oa_scene", "oa_auto", "dy_test", "dy_purity"};
+        static const String tests[] = {"vrk_awards_blocked", "p4_scene", "po_scene", "pq_fast", "b7_auto", "vrk_c_god", "vrk_scene", "vrk_step", "vrk_autoadv", "vrk_idle_test", "tk_test", "fin_test", "dp_test", "dp_bot", "dp_giveall", "dp_freefocus", "dp_rank", "hud_give", "hud_rank", "hud_seen", "p6_scene", "p6_auto", "pq_scene", "pq_step", "p5_scene", "p5_auto", "oa_scene", "oa_auto", "dy_test", "dy_purity"};
         for (int i = 0; i < tests.Size(); i++) if (CV(tests[i]) > 0) { blocked = true; break; }
         if (p != null && p.player != null && (p.player.cheats & (CF_GODMODE | CF_NOCLIP))) blocked = true;
         return !blocked && p != null && p.player != null && p.health > 0;
     }
-    bool Claim(Actor a)
+    clearscope String ClaimKey(Actor a, String outcome)
     {
-        String key = String.Format("%s_%s_%d_%d_%d", level.MapName, a.GetClassName(), int(a.SpawnPoint.x), int(a.SpawnPoint.y), int(a.SpawnPoint.z));
+        String key = String.Format("%s_%s_%s_%d_%d_%d", outcome, level.MapName, a.GetClassName(), int(a.SpawnPoint.x), int(a.SpawnPoint.y), int(a.SpawnPoint.z));
         key.Replace("-", "m");
-        String needle = "," .. key .. ",";
-        if (("," .. ledger .. ",").IndexOf(needle) >= 0) return false;
+        return key;
+    }
+    clearscope bool Claimed(Actor a, String outcome)
+    {
+        return ("," .. ledger .. ",").IndexOf("," .. ClaimKey(a, outcome) .. ",") >= 0;
+    }
+    bool Claim(Actor a, String outcome)
+    {
+        String key = ClaimKey(a, outcome);
+        if (Claimed(a, outcome)) return false;
         ledger = ledger.Length() > 0 ? ledger .. "," .. key : key;
         let c = CVar.FindCVar("vrk_conduct_seen"); if (c != null) c.SetString(ledger);
         Console.PrintfEx(PRINT_NONOTIFY, "VRKPERSIST vrk_conduct_seen=%s", ledger);
@@ -91,10 +99,10 @@ class VrkConduct : StaticEventHandler
         h.runFinishes++;
         int map = level.MapName.Mid(3).ToInt() - 1; if (map >= 0 && map < 12) h.chapterFinishers |= 1 << map;
         h.Save();
-        if (h.resolved.Find(victim) < h.resolved.Size()) return;
-        if (!h.Claim(victim)) return;
+        bool wasSpared = h.Claimed(victim, "S");
+        if (!h.Claim(victim, "F")) return;
         h.resolved.Push(victim);
-        h.brutality = min(100, h.brutality + 3); h.sadism = min(100, h.sadism + 2); h.mercy = max(0, h.mercy - 2);
+        h.brutality = min(100, h.brutality + 3); h.sadism = min(100, h.sadism + 2); h.mercy = max(0, h.mercy - 2 - (wasSpared ? 3 : 0));
         h.finFamilies |= 1 << family; h.finishes++;
         h.Award(7); if (h.finFamilies == 15) h.Award(8); if (h.finishes >= 10) h.Award(11);
         h.Save();
@@ -106,14 +114,35 @@ class VrkConduct : StaticEventHandler
     }
     override void WorldLoaded(WorldEvent e)
     {
-        Load(); tic = 0; visitedHere = false; watched.Clear(); watchHP.Clear(); watchAge.Clear(); resolved.Clear();
+        Load(); if (!e.IsSaveGame && previousMap.Length() > 0) CheckCompletion(previousMap);
+        previousMap = level.MapName; tic = 0; visitedHere = false; watched.Clear(); watchHP.Clear(); watchAge.Clear(); resolved.Clear();
         if (!e.IsSaveGame) { runFinishes = 0; runHits = 0; }
         let c = CVar.FindCVar("vrk_done"); doneAtStart = c != null ? c.GetString() : "";
+    }
+    void CheckCompletion(String map)
+    {
+        if (!Allowed(players[0].mo)) return;
+        let c = CVar.FindCVar("vrk_done"); String done = c != null ? c.GetString() : "";
+        if (done == doneAtStart || done.IndexOf(map) < 0 || doneAtStart.IndexOf(map) >= 0) return;
+        Award(0);
+        int mapIndex = map.Mid(3).ToInt() - 1;
+        if (mapIndex >= 0 && mapIndex < 12 && runHits > 0 && runFinishes == 0 && !(chapterFinishers & (1 << mapIndex)))
+        { Award(10); mercy = min(100, mercy + 5); Save(); }
+        doneAtStart = done;
+    }
+    override void WorldUnloaded(WorldEvent e) { CheckCompletion(level.MapName); }
+    static bool Recovered(Actor a)
+    {
+        let c = VrkCrowd(a);
+        return c != null && c.health > 0 && !c.bDormant && !VrkTKGrip.Held(c)
+            && c.flatTics <= 0 && abs(c.pos.z - c.floorz) <= 8
+            && !c.InStateSequence(c.CurState, c.FindState("Flat"))
+            && !c.InStateSequence(c.CurState, c.FindState("GetUp"));
     }
     override void WorldThingDamaged(WorldEvent e)
     {
         let p = e.DamageSource;
-        if (e.DamageType == 'VrkFinisher' || e.Damage <= 0 || e.Thing == null || !VrkSpells.IsFoe(e.Thing) || !Allowed(p)) return;
+        if (e.DamageType == 'VrkFinisher' || e.Damage <= 0 || e.Thing == null || e.Thing.player != null || !e.Thing.bIsMonster || e.Thing.bFriendly || e.Thing is "VrkDummy" || !Allowed(p)) return;
         runHits++;
         int oldPowers = powers;
         int spell = VrkDPHandler.SpellForType(e.DamageType);
@@ -139,9 +168,9 @@ class VrkConduct : StaticEventHandler
         {
             Actor a = watched[i]; watchAge[i] += 7;
             bool remove = a == null || a.health <= 0 || a.health < watchHP[i] || resolved.Find(a) < resolved.Size();
-            if (!remove && !VrkFinishers.IsDown(a))
+            if (!remove && Recovered(a))
             {
-                if (watchAge[i] >= 35 && Claim(a))
+                if (watchAge[i] >= 35 && Claim(a, "S"))
                 {
                     resolved.Push(a); a.GiveInventory("VrkConductMark", 1); spared++; mercy = min(100, mercy + 3);
                     if (spared >= 3) Award(9); Save();
@@ -166,15 +195,7 @@ class VrkConduct : StaticEventHandler
             if (map >= 0 && map < 12) { visited |= 1 << map; visitedHere = true; if (Bits(visited) >= 3) Award(1); if (visited == 4095) Award(2); Save(); }
         }
         if (tic % 7 == 0) MercyTick(p);
-        if (tic % 35 == 0)
-        {
-            let c = CVar.FindCVar("vrk_done"); String done = c != null ? c.GetString() : "";
-            if (done != doneAtStart && done.IndexOf(level.MapName) >= 0 && doneAtStart.IndexOf(level.MapName) < 0)
-            {
-                Award(0); if (runHits > 0 && runFinishes == 0 && !(chapterFinishers & (1 << (level.MapName.Mid(3).ToInt() - 1)))) { Award(10); mercy = min(100, mercy + 5); Save(); }
-                doneAtStart = done;
-            }
-        }
+        if (tic % 35 == 0) CheckCompletion(level.MapName);
     }
     override bool InputProcess(InputEvent e)
     {
@@ -183,6 +204,23 @@ class VrkConduct : StaticEventHandler
     }
     override void NetworkProcess(ConsoleEvent e)
     {
+        if (e.Name == "vrkach_recovery_probe" && CV("tk_test") > 0)
+        {
+            blocked = true;
+            let p = players[0].mo; if (p == null) return;
+            let a = VrkCrowd(Actor.Spawn("VrkLad", p.pos + (128, 0, 0)));
+            if (a == null) return;
+            a.KnockFlat(350);
+            bool flat = Recovered(a);
+            a.bDormant = true; a.SetZ(a.floorz + 64);
+            bool suspended = Recovered(a);
+            a.bDormant = false; a.SetZ(a.floorz); a.flatTics = 0; a.SetStateLabel("GetUp");
+            bool rising = Recovered(a);
+            a.SetStateLabel("See");
+            bool standing = Recovered(a);
+            Console.PrintfEx(PRINT_NONOTIFY, "VRKACH recovery probe flat=%d suspended=%d rising=%d standing=%d", flat, suspended, rising, standing);
+            a.Destroy();
+        }
         if (e.Name == "vrkach_debug") blocked = true;
     }
     override void RenderOverlay(RenderEvent e)

@@ -1,0 +1,22 @@
+{
+  "candidate": "vranak_combat",
+  "sha256": "82acd0a6b6206156e3baf028381abca5382274a75a93f91550aedf152e0452dc",
+  "duration_seconds": 141,
+  "exit_code": 0,
+  "families": [
+    "fists",
+    "blade",
+    "gun butt",
+    "staff"
+  ],
+  "checks": [
+    "real K triggers one action per family",
+    "one impact and landed1 completion per family",
+    "second K on corpse ignored",
+    "movement input after completion",
+    "no compile or VM errors",
+    "drawn transparent family graphics visually inspected"
+  ],
+  "logs": "finishers-check-engine.log",
+  "note": "Weapon-grant fixture barks explain dialogue overlap; not a second K binding. Runtime used root-integrated actor-to-hero type-shadow correction."
+}

@@ -183,6 +183,18 @@ class VrkEnemyParcel : Actor
 class VrkEnemyTacticsTest : EventHandler
 {
     Actor fixture;
+    VrkEnemyParcel aimCharge;
+    int aimTics;
+    override void WorldTick()
+    {
+        if (aimTics <= 0 || !(level.MapName ~== "DPARENA")) return;
+        aimTics--;
+        let p=players[0].mo;
+        if (p == null || p.player == null || aimCharge == null || aimCharge.bDestroyed) { aimTics=0; return; }
+        p.angle=p.AngleTo(aimCharge);
+        p.pitch=atan2(p.pos.z+p.player.viewheight-(aimCharge.pos.z+6),max(1.0,p.Distance2D(aimCharge)));
+        p.vel=(0,0,0);
+    }
     override void NetworkProcess(ConsoleEvent e)
     {
         if (e.Name != "vrktactics_test" || e.Player != 0 || !(level.MapName ~== "DPARENA")) return;
@@ -194,7 +206,7 @@ class VrkEnemyTacticsTest : EventHandler
         let arena=h != null && h.ext != null ? VrkDPArenaChapter(h.ext.chapter) : null;
         if (arena != null && arena.horde != null) { arena.horde.StopAll(); arena.horde=null; }
         if (fixture != null) fixture.Destroy();
-        int kind=clamp(e.Args[0],1,4);
+        int kind=clamp(e.Args[0],1,5);
         Class<Actor> cls=kind==1 ? "VrkT6Intern" : (kind==2 ? "VrkPQTranslator" : "VrkT6SubEditor");
         let a=Actor.Spawn(cls,p.pos+(cos(p.angle)*220,sin(p.angle)*220,0));
         if (a == null) return;
@@ -202,10 +214,22 @@ class VrkEnemyTacticsTest : EventHandler
         if (!a.TestMobjLocation()) { a.Destroy(); Console.PrintfEx(PRINT_NONOTIFY,"VRKTACTIC fixture blocked: choose clear floor"); return; }
         fixture=a;
         a.target=p;
-        a.SetStateLabel("See");
+        if (kind==5)
+        {
+            a.bDormant=true;
+            aimCharge=VrkEnemyParcel(Actor.Spawn("VrkEnemyParcel",p.pos+(cos(p.angle)*96,sin(p.angle)*96,4)));
+            if (aimCharge == null) return;
+            aimCharge.SetZ(aimCharge.floorz+4);
+            aimCharge.target=a; aimCharge.fuse=175; aimTics=175;
+            p.GiveInventory("VrkPistol",1); p.GiveInventory("VrkBullets",20);
+            p.A_SelectWeapon("VrkPistol",SWF_SELECTPRIORITY);
+            Console.PrintfEx(PRINT_NONOTIFY,"VRKTACTIC fixture kind=5: aim held on charge, fire normally");
+            return;
+        }
         let s=VrkEnemyTacticsState.Of(a);
         s.nextAt=0;
         if (kind==4) s.turn=1;
+        a.SetStateLabel("See");
         Console.PrintfEx(PRINT_NONOTIFY,"VRKTACTIC fixture kind=%d",kind);
     }
 }

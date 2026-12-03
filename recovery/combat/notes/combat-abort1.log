@@ -1,0 +1,47 @@
+NEW-WHILE d17_pipes.zs: while (it.Next())
+NEW-WHILE d17_pipes.zs: while ((pp = VrkD17Pipe(it.Next())) != null) { double d = pp.Distance2D(p); if (d < best) { best = d; near = pp; } }
+NEW-WHILE d17_pipes.zs: while ((pp = VrkD17Pipe(it.Next())) != null) { double d = pp.Distance2D(p); if (d < best) { best = d; near = pp; } }
+NEW-WHILE d33_notices.zs: while (guard < 1024 && it.Next())
+NEW-WHILE d33_notices.zs: while (guard < 512 && it.Next())
+NEW-WHILE d33_notices.zs: while (guard < 512 && it.Next())
+NEW-WHILE d34_test.zs: while (n < 512 && (f = VrkFlvThing(it.Next())) != null)
+NEW-WHILE ktv_tv.zs: while ((a = Actor(it.Next())) != null) if (a.GetClassName() == 'VrkPQClerk' || a.GetClassName() == 'VrkPQJeff') return true;
+NEW-WHILE ktv_tv.zs: while ((a = Actor(it.Next())) != null) if (a.args[0] == VrkP5Handler.SP_BAR) return a;
+NEW-WHILE p4_handler.zs: while ((g = VrkP4Guest(it.Next())) != null)
+NEW-WHILE p4_handler.zs: while ((c = VrkP4Person(it.Next())) != null) if (c != who && c.health > 0 && who != null && c.Distance2D(who) < bd) { bd = c.Distance2D(who); near = c; }
+NEW-WHILE pj_chapter.zs: while (n < 20 && HasLine(cat .. "_" .. (n + 1))) n++;	// b11 (CODE_REVIEW B16): Jake's DU_TALK has 17
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null)
+NEW-WHILE pq_handler.zs: while (scScan < upto && scScan < mySteps.Size())
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null) if (a.health > 0) { a.target = Hero(); a.SetStateLabel("See"); }	// b11 (CODE_REVIEW B1)
+NEW-WHILE pq_handler.zs: while (it.Next() != null && n < 80) n++;
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null) gone.Push(a);
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null) if (a.args[0] == to) return a;
+NEW-WHILE pq_handler.zs: while (k < 512 && (fire = Actor(spills.Next())) != null) { k++; fire.Destroy(); }
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null) if (a.health > 0) n++;
+NEW-WHILE pq_handler.zs: while ((a = Actor(it.Next())) != null) gone.Push(a);
+NEW-WHILE pq_handler.zs: while (k < 8 && (pn = Actor(it.Next())) != null) { if (k == want) break; k++; }
+NEW-WHILE pq_handler.zs: while (m < 512 && sp.Next() != null) { m++; fires++; }
+NEW-WHILE pq_handler.zs: while (m < 512 && sp.Next() != null) { m++; after++; }
+NEW-WHILE pq_handler.zs: while (it.Next()) { if (VrkSpells.IsFoe(it.thing) && p.CheckSight(it.thing)) { seen = true; break; } }
+NEW-WHILE pq_handler.zs: while ((a = Actor(ti.Next())) != null && n < 20000) { n++; if (a.bIsMonster && a.health > 0) alive++; }
+NEW-WHILE t6_tower.zs: while (k < 32 && (w = Inventory(it.Next())) != null) { k++; if (w.Owner == null) lying = true; }
+NEW-WHILE t6_tower.zs: while ((a = Actor(it.Next())) != null) gone.Push(a);
+NEW-WHILE t6_tower.zs: while ((k = VrkP5Keypad(it.Next())) != null) if (k.args[3] == n) return k;
+NEW-WHILE t6_tower.zs: while ((a = Actor(it.Next())) != null) if (a.args[0] == dest) return a;
+NEW-WHILE t6_tower.zs: while ((a = Inventory(it.Next())) != null) if (a.Owner == null && a.args[0] == n - 1) return a;
+NEW-WHILE t6_tower.zs: while ((c = VrkT6Intern(it.Next())) != null) if (c.health > 0 && !c.goingHome) all.Push(c);
+NEW-WHILE t6_tower.zs: while (it.Next())
+NEW-WHILE t6_tower.zs: while (it.Next()) { if (VrkSpells.IsFoe(it.thing) && p.CheckSight(it.thing)) { seen = true; break; } }
+NEW-WHILE vrk_b22.zs: while (it.Next())
+NEW-WHILE vrk_b22.zs: while ((a = Actor(it.Next())) != null)
+NEW-WHILE vrk_b22.zs: while ((c = VrkCrowd(it.Next())) != null)
+NEW-WHILE vrk_b22.zs: while ((a = Actor(it2.Next())) != null && seen < 4000)
+NEW-WHILE vrk_b22.zs: while ((k = VrkP5Keypad(it.Next())) != null)
+NEW-WHILE vrk_b22.zs: while ((o = Actor(it.Next())) != null) if (o != arrow) others++;
+NEW-WHILE vrk_dp.zs: while (n < 400 && it.Next()) { n++; if (SupplyBoss(it.thing, p)) { boss = true; break; } }
+NEW-WHILE vrk_dp.zs: while (k < 64 && (o = Inventory(ti.Next())) != null) { k++; if (o.Owner == null && !o.bDestroyed) { w = o; break; } }
+NEW-WHILE vrk_dp.zs: while (k < 256 && (o = Inventory(it.Next())) != null)
+NEW-WHILE vrk_flavour.zs: while (n < 256 && (t = VrkFlvThing(it.Next())) != null) { t.SetLit(false); things.Push(t); n++; }   // dev34: no clip plays after a load
+NEW-WHILE vrk_flavour.zs: while (guard < 60000 && (a = Actor(it.Next())) != null)
+NEW-WHILE vrk_flavour.zs: while (n < 64 && (kp = VrkP5Keypad(ki.Next())) != null)
+while loops: 200; abort-cause hits: 0
