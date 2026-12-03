@@ -1,0 +1,25 @@
+{
+  "commit": "b09d6ee60c71ca099115cf1e29efbbfca7eb78c1",
+  "files": [
+    {
+      "path": "index.html",
+      "matches": true
+    },
+    {
+      "path": "script.js",
+      "matches": true
+    },
+    {
+      "path": "settings.js",
+      "matches": true
+    },
+    {
+      "path": "prompts/finish.png",
+      "matches": true
+    },
+    {
+      "path": "OPEN_MUSIC_CREDITS.txt",
+      "matches": true
+    }
+  ]
+}

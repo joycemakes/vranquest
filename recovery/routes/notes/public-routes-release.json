@@ -1,0 +1,12 @@
+{
+  "repository": "joycemakes/vranquest",
+  "main": "b09d6ee60c71ca099115cf1e29efbbfca7eb78c1",
+  "remote_main_verified": true,
+  "pages_run": 47092620635,
+  "pages_conclusion": "success",
+  "public_archives": "public-routes-hashes.txt",
+  "public_web_files": "public-routes-web.json",
+  "manifest": "routes-manifest.txt",
+  "all_four_public_archives_match": true,
+  "public_smoke": "passed: typed cheats, 12 saved chapter unlocks, reload, natural MAP02 arrival, visible Arsenal card, actual I and P"
+}
