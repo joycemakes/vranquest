@@ -1,0 +1,16 @@
+{
+  "anonymous": 401,
+  "forgedIdentity": 401,
+  "badPassword": 401,
+  "login": 200,
+  "collect": 200,
+  "receiptCannotRead": 401,
+  "name": 204,
+  "hasIp": true,
+  "country": "GB",
+  "city": "",
+  "region": "",
+  "browser": "Other",
+  "edgeIpMatches": true,
+  "apiCache": "no-store"
+}

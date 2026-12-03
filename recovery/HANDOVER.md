@@ -67,3 +67,18 @@ Focused verification passed real lane change, jump, slide and pause inputs. Rend
 Added the requested one-word mindbeams cheat as a case-insensitive alias for the existing level unlock in VrkPhraseMenu. It sets vrk_reached to all twelve maps, retains vranworld and uses the existing cheat achievement policy. The typed UI check confirmed all twelve maps persisted to browser storage while vrk_done remained empty. No full replay was needed. Exactly zscript/vrk_menu.zs changed within the core archive; every other member is byte-identical to the published baseline. Main commit da79acaf88643c17ed98b71cacd18be2a73a750b is pushed and remote-verified. Pages deployment succeeded and the public core archive matches the release SHA-256. Mindbeams is live; this request is complete.
 
 The user also requested suggestions for funny one-word variants. Suggestions were provided, but none of those additional variants were requested for implementation.
+
+
+## Visitor list and arcade entry
+
+The user requested a simple visitor IP list, then a password-protected /visitors page and player names entered before starting. Play-time tracking was explicitly removed from scope. The new entry prompt uses the existing Vran portrait and pixel font, with a brass cabinet frame, letter counter, blinking player number and a four-note synthesised arcade enrolment sound. Enter validates the name, plays the sound and animation, then releases the existing game launch. Network errors never prevent play.
+
+Seven web release paths are changed: index.html, script.js, visitors.js, visitor-entry.css and the three files under visitors/. The game archives remain untouched. The shared password and signing key are stored only in Sites runtime secrets. No visitor records or passwords are committed to GitHub. The existing GitHub repository was checked and is public.
+
+The collector and report API are deployed on Sites project appgprj_6b11c06601c48191bd9be93601321905 at https://vranquest-analytics.chrisgroz.chatgpt.site. Source commit c79f9dccf40758d47a5912ee2028af89ceac1cdd, version 2, deployment appgdep_6b11c4ed66e08191b927b6f51aea503b succeeded. Public endpoints accept collection and password login; every report read checks a signed report token or the authenticated owner. A signed visit receipt can attach a name but cannot read reports. Password login is limited to eight attempts per IP per 15 minutes. Report tokens last two hours and logout removes the current tab token.
+
+D1 holds the name, edge-observed IP, visit time, approximate country/city/region and a coarse browser/device label. Reports show up to 500 visits from 90 days. Edge IP matched the external test address. Sites did not forward location metadata, so version 2 falls back to the HTTPS ipwho.is free lookup and reuses results for seven days. Only IP addresses go to that provider. Missing or limited lookup results remain unknown.
+
+Focused checks passed TypeScript, the production build, token signatures and expiry, name-to-visit binding, role separation, origin and rate restrictions. Live unauthorised reads, forged identity headers and a wrong password were rejected. Correct login, collection and name association passed. Desktop and 480-pixel mobile layouts were inspected. Actual Enter input, the digit counter and four rising notes passed in the existing muted WebView test harness. No campaign replay or game-archive rebuild was performed.
+
+Next unfinished step: verify the version 2 location result, publish the seven front-end files on main, verify Pages and complete a live visitor-page login check.

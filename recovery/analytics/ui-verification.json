@@ -1,0 +1,13 @@
+{
+  "desktop": true,
+  "mobileFits": true,
+  "enterStarts": true,
+  "counter": "06",
+  "arcadeTones": [
+    523.25,
+    783.989990234375,
+    1046.5,
+    1567.97998046875
+  ],
+  "audioMutedByHarness": true
+}
