@@ -289,17 +289,27 @@
         color: #fff;
     }
 
-    /* ---- VRANQUEST: a black page with only the game and one line of controls ---------------- */
+    /* VRANQUEST fills the available browser viewport. */
     html, body { background: #000 !important; color: #b9a77a; }
     #appTitle, #playPanel, #saveStatus, #githubLink, .github-link, .loader-grid, #btnPlay, #btnSettings,
     #btnCloudLogin, #btnCloudLogout, #output { display: none !important; }
-    #maindiv { padding-top: 8px; }
+    #maindiv { padding: 0 !important; }
     #status { color: #b9a77a !important; font-family: Georgia, serif; font-size: 14px; }
     #progressOuter { background: #1a1208; }
     #myProgress { background-color: #b8862f !important; }
-    #canvasDiv { margin-top: 8px !important; }
+    #canvasDiv { margin: 0 !important; position: relative; }
     html, body { overflow: hidden; }
-    .vrk-controls { color: #9c8a60; font: 13px/1.4 Georgia, serif; text-align: center; position: fixed; left: 0; right: 0; bottom: 4px; padding: 0 16px; }
+
+    @font-face { font-family: VrkPixel; src: url('arcade/font/vpx-arcade.ttf') format('truetype'); font-display: swap; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body.vrk-playing #canvasDiv { position: fixed; inset: 0; }
+    #canvasDiv:fullscreen, #canvasDiv:-webkit-full-screen { display: block; }
+    .vrk-fullscreen { position: absolute; z-index: 30; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); border: 1px solid #9b8045; border-radius: 3px; padding: 6px 10px; background: #17140fdd; color: #f5ce6f; font: 20px/1.1 VrkPixel, monospace; cursor: pointer; }
+    .vrk-fullscreen:hover, .vrk-fullscreen:focus-visible { background: #34291c; outline: 2px solid #f5ce6f; }
+    .vrk-fullscreen-hint { position: absolute; z-index: 29; left: 50%; top: 12%; transform: translateX(-50%); width: min(420px, 62vw); line-height: 1; }
+    .vrk-fullscreen-hint[hidden] { display: none; }
+    .vrk-fullscreen-hint img { display: block; width: 100%; height: auto; max-height: 35vh; object-fit: contain; }
+    .vrk-fullscreen-hint button { position: absolute; top: 0; right: 0; width: 28px; height: 28px; padding: 0; border: 1px solid #f5ce6f; border-radius: 50%; background: #17140f; color: #fff3d6; font: 22px/24px sans-serif; cursor: pointer; }
 </style>
 
 <body>
@@ -376,7 +386,6 @@
                 <button class="btn btn-secondary mt-2 mb-2" id="btnNewGame">New Game</button>
                 <button class="btn btn-secondary mt-2 mb-2" id="btnZoomOut" title="Make the game window smaller">Zoom Out</button>
                 <button class="btn btn-secondary mt-2 mb-2" id="btnZoomIn" title="Make the game window larger">Zoom In</button>
-                <button class="btn btn-primary mt-2 mb-2" id="btnFullScreen">Full Screen</button>
             </div>
         </div>
 
@@ -384,11 +393,15 @@
 
         <div id="canvasDiv" class="mt-4" style="display: none;">
             <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+            <button id="btnFullScreen" class="vrk-fullscreen" type="button" title="Full screen (Shift + F11)" aria-keyshortcuts="Shift+F11" aria-pressed="false">Full screen</button>
+            <aside id="fullscreenHint" class="vrk-fullscreen-hint" hidden aria-label="Fullscreen tip">
+                <img src="fullscreen-hint.png" alt="Press Shift + F11 to go full screen">
+                <button id="dismissFullscreenHint" type="button" aria-label="Dismiss fullscreen tip" title="Dismiss">×</button>
+            </aside>
         </div>
 
         <pre id="output"></pre>
 
-        <div class="vrk-controls">WASD move &middot; mouse look &middot; click punch (hold for a heavier swing) &middot; hold Q the weapon ring, tap Q swap back &middot; wheel or 1 to 9 choose &middot; I the Arsenal &middot; Space jump &middot; E use and talk &middot; V view &middot; F1 controls and credits</div>
 
         <div class="d-flex justify-content-center card-title mt-4">
             <a href="https://github.com/nbarkhina/ZDoomWeb" target="_blank" class="github-link" id="githubLink">

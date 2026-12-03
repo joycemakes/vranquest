@@ -48,7 +48,8 @@ class MyClass {
 
         document.getElementById('btnPlay').addEventListener('click', () => this.playGame());
         document.getElementById('btnSettings').addEventListener('click', () => this.openSettings());
-        document.getElementById('btnFullScreen').addEventListener('click', () => this.fullscreen());
+        document.getElementById('btnFullScreen').addEventListener('click', () => this.toggleFullscreen());
+        this.setupFullscreenControls();
         document.getElementById('btnNewGame').addEventListener('click', () => location.reload());
         document.getElementById('btnZoomOut').addEventListener('click', () => this.zoomOut());
         document.getElementById('btnZoomIn').addEventListener('click', () => this.zoomIn());
@@ -86,6 +87,7 @@ class MyClass {
         // GZDoom is very chatty at boot; keep it in the console only so we don't
         // thrash the DOM (DOM logging was a real perf problem during gameplay).
         console.log(text);
+        this.observeFullscreenHint(text);
         // VRANAK crash recorder: keeps the last lines the engine printed and saves them when something fatal shows up
         try { if (window.vrkCrashNote) window.vrkCrashNote(text); } catch (e) { /* never let the recorder break the game */ }
         // VRANQUEST arcade bridge (dev10): marker lines open a mini-game over the canvas
@@ -489,7 +491,7 @@ class MyClass {
     // this exact buffer to MEMFS with canOwn=true (zero-copy), so the resident
     // cost stays ~1x too.
     async loadFile(url, dest) {
-        let response = await fetch(url);
+        let response = await fetch(url, { cache: 'no-cache' });
         
         const contentLength = response.headers.get('Content-Length');
         const reader = response.body.getReader();
@@ -668,6 +670,7 @@ class MyClass {
         {
             document.getElementById('playPanel').style.display = '';
         }
+        document.body.classList.add('vrk-playing');
         document.getElementById('canvasDiv').style.display = '';
         this.applyCanvasSize();   // size the box before the wasm creates its SDL window
         this.setStatus('');
@@ -873,28 +876,86 @@ class MyClass {
         }
     }
 
-    fullscreen() {
-        let el = document.getElementById('canvasDiv');
-        if (el.requestFullscreen) el.requestFullscreen();
-        else if (el.webkitRequestFullScreen) el.webkitRequestFullScreen();
-        else if (el.mozRequestFullScreen) el.mozRequestFullScreen();
+    setupFullscreenControls() {
+        // SDL listens on the page too. Keep toolbar gestures from requesting
+        // pointer lock and consuming the activation needed by fullscreen.
+        for (const id of ['btnFullScreen', 'dismissFullscreenHint']) {
+            const control = document.getElementById(id);
+            for (const event of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click'])
+                control.addEventListener(event, e => e.stopPropagation());
+        }
+        this.fullscreenHintSeen = false;
+        try { this.fullscreenHintSeen = sessionStorage.getItem('vrk:fullscreen-tip:v1') === '1'; } catch (e) {}
+        this.fullscreenShortcutDown = false;
+        document.getElementById('dismissFullscreenHint').addEventListener('click', () => {
+            this.hideFullscreenHint();
+            this.canvas.focus();
+        });
+        // Capture the whole chord before SDL, including its matching key release.
+        window.addEventListener('keydown', (e) => {
+            if (e.code !== 'F11' || !e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || !this.started) return;
+            e.preventDefault(); e.stopImmediatePropagation();
+            if (!e.repeat) { this.fullscreenShortcutDown = true; this.toggleFullscreen(); }
+        }, true);
+        window.addEventListener('keyup', (e) => {
+            if (e.code !== 'F11' || !this.fullscreenShortcutDown) return;
+            e.preventDefault(); e.stopImmediatePropagation(); this.fullscreenShortcutDown = false;
+        }, true);
+        window.addEventListener('blur', () => { this.fullscreenShortcutDown = false; });
+    }
+
+    observeFullscreenHint(text) {
+        if (typeof text !== 'string') return;
+        const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
+        const match = /(?:^|\n)(MAP\d{2})\s+-\s/.exec(clean);
+        if (!match) return;
+        this.fullscreenHintMap = match[1];
+        if (match[1] !== 'MAP01') { this.hideFullscreenHint(); return; }
+        if (this.fullscreenHintSeen || this.isFullscreen()) return;
+        this.fullscreenHintSeen = true;
+        try { sessionStorage.setItem('vrk:fullscreen-tip:v1', '1'); } catch (e) {}
+        this.fullscreenHintStart = setTimeout(() => {
+            if (this.fullscreenHintMap !== 'MAP01' || this.isFullscreen()) return;
+            const hint = document.getElementById('fullscreenHint');
+            hint.hidden = false;
+            this.fullscreenHintTimer = setTimeout(() => this.hideFullscreenHint(), 12000);
+        }, 1500);
+    }
+
+    hideFullscreenHint() {
+        clearTimeout(this.fullscreenHintStart);
+        clearTimeout(this.fullscreenHintTimer);
+        const hint = document.getElementById('fullscreenHint');
+        if (hint) hint.hidden = true;
+    }
+
+    fullscreenFailure() {
+        const button = document.getElementById('btnFullScreen');
+        button.title = 'Your browser could not enter full screen. Try its full screen command.';
         this.canvas.focus();
     }
 
-    // Toggle real browser full screen. Called by the engine's SDL gamepad
-    // handler (via EM_ASM) when the right thumbstick button (R3) is clicked, so
-    // the controller can enter/exit full screen like the on-page button.
-    // requestFullscreen() needs a user activation; Chromium grants one from the
-    // gamepad button press, and the C++ side calls this in that same frame.
+    fullscreen() {
+        const el = document.getElementById('canvasDiv');
+        const request = el.requestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen;
+        if (!request) { this.fullscreenFailure(); return; }
+        try {
+            const pending = request.call(el);
+            if (pending && pending.catch) pending.catch(() => this.fullscreenFailure());
+        } catch (e) { this.fullscreenFailure(); }
+        this.canvas.focus();
+    }
+
+    // Also used by the existing R3 gamepad hook.
     toggleFullscreen() {
         if (this.isFullscreen()) {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+            const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen;
+            try {
+                const pending = exit && exit.call(document);
+                if (pending && pending.catch) pending.catch(() => this.fullscreenFailure());
+            } catch (e) { this.fullscreenFailure(); }
             this.canvas.focus();
-        } else {
-            this.fullscreen();
-        }
+        } else this.fullscreen();
     }
 
     // ---- canvas zoom / sizing ------------------------------------------------
@@ -944,26 +1005,10 @@ class MyClass {
 
         if (this.autoStart) {
             if (!this.isFullscreen()) {
-                let rect = div.getBoundingClientRect();
-                // Distance from the top of the document to the box. Everything
-                // above the box has a fixed height, so this is stable regardless
-                // of the box's own height or the current scroll position.
-                let top = rect.top + (window.scrollY || 0);
-
-                let parent = div.parentElement;
-                let availW = window.innerWidth;
-                if (parent) {
-                    let pcs = getComputedStyle(parent);
-                    availW = parent.clientWidth -
-                        parseFloat(pcs.paddingLeft || 0) - parseFloat(pcs.paddingRight || 0);
-                }
-                let availH = window.innerHeight - top - 50;
-                if (!(availH > 0)) availH = window.innerHeight;   // safety net
-
                 div.style.maxWidth = 'none';
-                div.style.aspectRatio = 'auto';   // our explicit height wins
-                div.style.width = Math.floor(availW) + 'px';
-                div.style.height = Math.floor(availH) + 'px';
+                div.style.aspectRatio = 'auto';
+                div.style.width = Math.max(1, Math.floor(window.innerWidth)) + 'px';
+                div.style.height = Math.max(1, Math.floor(window.innerHeight)) + 'px';
             }
             this.syncEngineSize();
             return;
@@ -994,6 +1039,12 @@ class MyClass {
     // "tiny / blank canvas after fullscreen" bug. On enter, the :fullscreen CSS
     // sizes the box; we just resync the engine.
     onFullscreenChange() {
+        const active = this.isFullscreen();
+        const button = document.getElementById('btnFullScreen');
+        button.textContent = active ? 'Exit full screen' : 'Full screen';
+        button.setAttribute('aria-pressed', String(active));
+        button.title = (active ? 'Exit full screen' : 'Full screen') + ' (Shift + F11)';
+        if (active) this.hideFullscreenHint();
         this.applyCanvasSize();
         this.canvas.focus();
     }
