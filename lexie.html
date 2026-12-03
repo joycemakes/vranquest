@@ -31,7 +31,7 @@
   <p class="lead">The podcaster who had Vran on her show, and his ally. This page shows how she is drawn in the game and where you meet her. Her level, On Air, is a first build: it is being rebuilt with a trivia quiz and an escort mission, so expect rough edges.</p>
   <label class="snd"><input type="checkbox" id="snd"> Play with sound</label>
   <div class="play" id="play"></div>
-  <p class="note">The studio links jump straight to a point in the level using the test switches, so some scenes play themselves for a few seconds.</p>
+  <p class="note">On Air opens as you progress through the campaign.</p>
 
   <h2>Her design</h2>
   <div class="hero">
@@ -71,24 +71,26 @@
     <figure><img src="gallery/lexie/LEXIE_TOP.jpg" alt="Lexie seen from above"><figcaption>From above, for the top-down view.</figcaption></figure>
   </div>
 </main>
+<script src="campaign.js"></script>
 <script>
-const LINKS = [
-  ['Play On Air from the start', 'MAP09', '', true],
-  ['Jump to the studio', 'MAP09', '%20%2Bwait%2020%20%2Bset%20oa_scene%2014', false],
-  ['Jump to "Is this a date?"', 'MAP09', '%20%2Bwait%2020%20%2Bset%20oa_scene%2017', false],
-  ['All levels', '', '', false],
-];
 const snd = document.getElementById('snd');
 try { snd.checked = localStorage.getItem('vrk_levels_sound') === '1'; } catch (e) {}
 function draw() {
   const box = document.getElementById('play'); box.textContent = '';
-  for (const [label, map, extra, main] of LINKS) {
-    const a = document.createElement('a'); a.className = 'btn' + (main ? '' : ' alt'); a.textContent = label;
-    if (!map) a.href = './levels.html';
-    else a.href = './?' + (snd.checked ? 'sound=1&' : '') + 'mod=wad/vranak_onair.pk3&args=%2Bmap%20' + map + extra;
-    box.append(a);
-  }
+  const a = document.createElement('a');
+  a.className = 'btn';
+  const open = VrkCampaign.canPlay('MAP09');
+  a.textContent = open ? 'Play On Air' : 'Play VRANQUEST';
+  const q = new URLSearchParams();
+  if (open) q.set('chapter', 'MAP09');
+  if (snd.checked) q.set('sound', '1');
+  a.href = './?' + q;
+  const chapters = document.createElement('a');
+  chapters.className = 'btn alt'; chapters.href = './levels.html'; chapters.textContent = 'Chapters';
+  box.append(a, chapters);
 }
+window.addEventListener('pageshow', draw);
+window.addEventListener('storage', draw);
 snd.addEventListener('change', () => { try { localStorage.setItem('vrk_levels_sound', snd.checked ? '1' : '0'); } catch (e) {} draw(); });
 draw();
 </script>

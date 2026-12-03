@@ -15,8 +15,8 @@ var GZDOOMSETTINGS = {
     // ?hires=1 / ?hires=0 switch the sharper pictures on or off; with no ?build, the live game.
     MODURLS: (function () {
         var q = new URLSearchParams(location.search);
-        if (q.get("mod")) return q.get("mod");
-        var b = (q.get("build") || "vranak").replace(/[^A-Za-z0-9_\-]/g, "");
+        if (VrkCampaign.localTest && q.get("mod")) return q.get("mod");
+        var b = ((VrkCampaign.localTest && q.get("build")) || "vranak").replace(/[^A-Za-z0-9_\-]/g, "");
         var hires = window.VRK_HIRES_ON = q.get("hires") ? q.get("hires") == "1" : window.VRK_HIRES_DEFAULT;
         return "wad/" + b + ".pk3,wad/" + b + "_art.pk3,wad/" + b + "_gfx.pk3" + (hires ? ",wad/" + b + "_hires.pk3" : "");
     })()

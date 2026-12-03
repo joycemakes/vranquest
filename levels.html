@@ -29,20 +29,22 @@
 <body>
 <main>
   <h1>VRANQUEST</h1>
-  <p class="lead">Every level, in story order. All nine are in the main game now and lead into each other. Those marked first version are rough: expect stand-in pictures. Progress and Chapters are kept on this computer.</p>
+  <p class="lead">Choose a chapter you have reached. Progress is saved in this browser.</p>
   <label class="snd"><input type="checkbox" id="snd"> Play with sound</label>
   <ol id="list"></ol>
   <footer>Controls: WASD move, mouse look, click punch (hold for a haymaker), 2 3 4 throw, Space jump, E use and talk, V view. Press Escape for the menu; Chapters is on the starting menu.</footer>
 </main>
+<script src="campaign.js"></script>
 <script>
 const LEVELS = [
   { n:'1', t:'Now Showing', w:'The Luminarium cinema, with Audrey.', s:'In the main game.', mod:'', map:'' , whole:true },
   { n:'2', t:'The Blue Light', w:'Home on the Peninsula: the note, the fob, the first Letter.', s:'In the main game.', mod:'', map:'MAP02' },
-  { n:'3', t:'On Air', w:'Lexie’s podcast at the Foundry, with Rikki.', s:'In the main game (first version). Being rebuilt with the quiz and the escort mission.', mod:'', map:'MAP09' },
+  { n:'3', t:'On Air', w:"Lexie's podcast at the Foundry, with Rikki.", s:'In the main game (first version). Being rebuilt with the quiz and the escort mission.', mod:'', map:'MAP09' },
   { n:'4', t:'The Passport Office', w:'Surrey Central: two stars, one Letter.', s:'In the main game.', mod:'', map:'MAP10' },
-  { n:'5', t:'Undisclosed Location: Scandinavia', w:'Jake’s training.', s:'In the main game (first version).', mod:'', map:'MAP03' },
+  { n:'5', t:'Undisclosed Location: Scandinavia', w:"Jake's training.", s:'In the main game (first version).', mod:'', map:'MAP03' },
   { n:'6', t:'The Gathering', w:'Home again: the family gathering, the knife, the garage, the Landlord.', s:'In the main game.', mod:'', map:'MAP04' },
-  { n:'7', t:'The Duel', w:'Jake’s forest at night: the duel.', s:'In the main game (first version).', mod:'', map:'MAP11' },
+  { n:'6b', t:'The Basement', w:"Vran's underground retreat.", s:'', map:'MAP12' },
+  { n:'7', t:'The Duel', w:"Jake's forest at night: the duel.", s:'In the main game (first version).', mod:'', map:'MAP11' },
   { n:'8', t:'Truth to Power', w:'The coal train and Quebec, then Toronto.', s:'In the main game.', mod:'', map:'MAP05', extra:[['Toronto','MAP06']] },
   { n:'9', t:'Adviser to the Prime Minister', w:'Ottawa: the Hill, then the chamber.', s:'In the main game.', mod:'', map:'MAP07', extra:[['The chamber','MAP08']] },
 ];
@@ -51,9 +53,8 @@ try { snd.checked = localStorage.getItem('vrk_levels_sound') === '1'; } catch (e
 function url(l, map) {
   const q = [];
   if (snd.checked) q.push('sound=1');
-  if (l.mod) q.push('mod=wad/' + l.mod);
   const m = map || l.map;
-  if (m) q.push('args=%2Bmap%20' + m);
+  if (m) q.push('chapter=' + m);
   return './' + (q.length ? '?' + q.join('&') : '');
 }
 function draw() {
@@ -66,11 +67,14 @@ function draw() {
     const s = document.createElement('div'); s.className = 's'; s.textContent = l.s;
     const go = document.createElement('div'); go.className = 'go';
     const a = document.createElement('a'); a.className = 'btn'; a.href = url(l); a.textContent = l.whole ? 'Play from the start' : 'Play';
-    go.append(a);
-    for (const [name, map] of (l.extra || [])) { const b = document.createElement('a'); b.className = 'btn alt'; b.href = url(l, map); b.textContent = name; go.append(b); }
+    if (VrkCampaign.canPlay(l.map || 'MAP01')) go.append(a);
+    else go.textContent = 'Locked';
+    for (const [name, map] of (l.extra || [])) { if (!VrkCampaign.canPlay(map)) continue; const b = document.createElement('a'); b.className = 'btn alt'; b.href = url(l, map); b.textContent = name; go.append(b); }
     li.append(t, w, s, go); ol.append(li);
   }
 }
+window.addEventListener('pageshow', draw);
+window.addEventListener('storage', draw);
 snd.addEventListener('change', () => { try { localStorage.setItem('vrk_levels_sound', snd.checked ? '1' : '0'); } catch (e) {} draw(); });
 draw();
 </script>

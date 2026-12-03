@@ -601,9 +601,16 @@ class MyClass {
             if (v && /^[A-Za-z0-9_,]+$/.test(v)) args = args.concat(['+set', k, v]);
         }
 
-        // dev convenience: ?args=+map MAP07  -> appended to the command line
-        let extra = new URLSearchParams(location.search).get('args');
-        if (extra) args = args.concat(extra.trim().split(/\s+/));
+        const query = new URLSearchParams(location.search);
+        const extra = query.get('args') || '';
+        if (VrkCampaign.localTest && extra) {
+            args.push(...extra.trim().split(/\s+/));
+        } else {
+            // Older chapter bookmarks and graphics recovery links used +map MAPxx.
+            const legacy = /^\+map (MAP\d{2})$/.exec(extra);
+            const chapter = query.get('chapter') || (legacy && legacy[1]);
+            if (VrkCampaign.canPlay(chapter)) args.push('+map', chapter);
+        }
         // VRANAK: on this PC's test server the game starts silent (no sound, no music) unless the address has
         // ?sound=1. The published site is unaffected.
         if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
