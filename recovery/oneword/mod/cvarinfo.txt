@@ -1,0 +1,15 @@
+// Test harness only (set from the address, e.g. +set vrk_scene 6): nothing happens while these are 0.
+server noarchive int vrk_scene = 0;
+server noarchive int vrk_step = 0;
+server noarchive int vrk_autoadv = 0;
+server noarchive bool vrk_hold = false;
+server noarchive bool vrk_nardebug = false;
+// God mode lasts for the current session.
+server noarchive bool vrk_c_god = false;
+// Chapters page: the maps finished at least once (comma separated), kept between sessions
+server string vrk_done = "";
+// Mini-games under the test harness: -1 the player plays them; 0, 1, 2 force that result (with vrk_autoadv)
+server noarchive int vrk_minires = -1;
+// Chapters: the maps reached at least once (comma separated), kept between sessions
+server string vrk_reached = "";
+

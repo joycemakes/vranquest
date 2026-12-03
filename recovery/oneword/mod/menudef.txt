@@ -1,0 +1,105 @@
+// VRANQUEST menus: our logo, the burrito cursor, the curtain (drawn by VrkListMenu and friends), our words.
+//
+DefaultListMenu
+{
+	Font "BigFont", "Untranslated"
+	Selector "M_VCUR1", -40, -1
+	LineSpacing 20
+}
+
+ListMenu "MainMenu"
+{
+	Class "VrkListMenu"
+	StaticPatch 20, 6, "M_VLOGO"
+	Position 112, 76
+	LineSpacing 17
+	TextItem "$VRK_M_BEGIN", "b", "PlayerclassMenu"
+	TextItem "$VRK_M_CHAPTERS", "h", "VrkChapters"
+	TextItem "$VRK_M_OPTIONS", "o", "OptionsMenu"
+	TextItem "$VRK_M_LOAD", "l", "LoadGameMenu"
+	TextItem "$VRK_M_SAVE", "s", "SaveGameMenu"
+	TextItem "$VRK_M_LEAVE", "q", "QuitMenu"
+	TextItem "$VRK_M_CHEATS", "c", "VrkCheats"
+}
+
+ListMenu "MainMenuTextOnly"
+{
+	Class "VrkListMenu"
+	StaticPatch 20, 6, "M_VLOGO"
+	Position 112, 76
+	LineSpacing 17
+	TextItem "$VRK_M_BEGIN", "b", "PlayerclassMenu"
+	TextItem "$VRK_M_CHAPTERS", "h", "VrkChapters"
+	TextItem "$VRK_M_OPTIONS", "o", "OptionsMenu"
+	TextItem "$VRK_M_LOAD", "l", "LoadGameMenu"
+	TextItem "$VRK_M_SAVE", "s", "SaveGameMenu"
+	TextItem "$VRK_M_LEAVE", "q", "QuitMenu"
+	TextItem "$VRK_M_CHEATS", "c", "VrkCheats"
+}
+
+ListMenu "PlayerclassMenu"
+{
+	Class "VrkListMenu"
+	NetgameMessage "$NEWGAME"
+	Position 48, 63
+}
+
+ListMenu "EpisodeMenu"
+{
+	Class "VrkListMenu"
+	NetgameMessage "$NEWGAME"
+	StaticTextCentered 160, 40, "$VRK_M_WHICH"
+	Position 40, 70
+}
+
+ListMenu "SkillMenu"
+{
+	Class "VrkSkillMenu"
+	StaticTextCentered 160, 24, "$VRK_M_HOWHARD"
+	Position 48, 58
+}
+
+ListMenu "LoadGameMenu"
+{
+	NetgameMessage "$LOADNET"
+	CaptionItem "$MNU_LOADGAME"
+	Position 80, 40
+	Class "VrkLoadMenu"
+	Size Clean
+}
+
+ListMenu "SaveGameMenu"
+{
+	CaptionItem "$MNU_SAVEGAME"
+	Position 80, 40
+	Class "VrkSaveMenu"
+	Size Clean
+}
+
+AddOptionMenu "OptionsMenu"
+{
+	StaticText " "
+	Submenu "$VRK_M_CHAPTERS", "VrkChapters"
+	Command "$VRK_M_HELP", "menu_help"
+}
+
+// Chapters: every level of the game; the items are filled in by VrkChaptersMenu (zscript/vrk_menu.zs)
+OptionMenu "VrkChapters"
+{
+	Class "VrkChaptersMenu"
+	Title "$VRK_M_CHAPTERS"
+}
+
+OptionMenu "VrkCheats"
+{
+	Class "VrkPhraseMenu"
+	Title "$VRK_M_CHEATS"
+}
+
+// GZDoom 4.14 opens the simple options menu by default (the one ending "Full options menu"): add ours there too
+AddOptionMenu "OptionsMenuSimple"
+{
+	StaticText " "
+	Submenu "$VRK_M_CHAPTERS", "VrkChapters"
+	Command "$VRK_M_HELP", "menu_help"
+}

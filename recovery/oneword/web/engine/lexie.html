@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRANQUEST: Lexie</title>
+<style>
+  :root { --bg:#14100c; --panel:#221a12; --line:#6b5326; --gold:#e8c56a; --cream:#fbf5e6; --dim:#b9a98a; --blue:#8fd3ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--cream); font:16px/1.5 Georgia, 'Times New Roman', serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 56px; }
+  h1 { font-size: 34px; letter-spacing: 3px; color: var(--gold); margin: 8px 0 4px; }
+  h2 { font-size: 20px; color: var(--gold); margin: 34px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p.lead { color: var(--dim); margin: 0 0 14px; max-width: 70ch; }
+  .play { display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 6px; }
+  a.btn { text-decoration:none; color:#1a1208; background:var(--gold); padding:10px 16px; border-radius:5px; font-weight:bold; }
+  a.btn.alt { background:transparent; color:var(--gold); border:1px solid var(--line); font-weight:normal; }
+  label.snd { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); background:var(--panel); border-radius:6px; cursor:pointer; }
+  .grid { display:grid; gap:14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  figure img { display:block; width:100%; height:auto; image-rendering: pixelated; background:#221a12; }
+  figcaption { padding:8px 12px; font-size:14px; color:var(--dim); }
+  .hero { display:grid; grid-template-columns: minmax(200px, 320px) 1fr; gap:18px; align-items:start; }
+  @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
+  .note { color: var(--blue); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>LEXIE</h1>
+  <p class="lead">The podcaster who had Vran on her show, and his ally. This page shows how she is drawn in the game and where you meet her. Her level, On Air, is a first build: it is being rebuilt with a trivia quiz and an escort mission, so expect rough edges.</p>
+  <label class="snd"><input type="checkbox" id="snd"> Play with sound</label>
+  <div class="play" id="play"></div>
+  <p class="note">On Air opens as you progress through the campaign.</p>
+
+  <h2>Her design</h2>
+  <div class="hero">
+    <figure><img src="gallery/lexie/LEXIE_MASTER.jpg" alt="Lexie, full length: dark wavy hair, black sleeveless top, dark tailored trousers, headphones round her neck, microphone in hand"><figcaption>The design every other picture of her is drawn from.</figcaption></figure>
+    <div class="grid">
+      <figure><img src="gallery/lexie/LEXIE_FACES.jpg" alt="Six portraits of Lexie: deadpan, talking, smirk, laughing, teasing, eye-roll"><figcaption>Speech-box portraits: deadpan, talking, the smirk, laughing, "is this a date?", the eye-roll.</figcaption></figure>
+      <figure><img src="gallery/lexie/LEXIE_FACES2.jpg" alt="Six more portraits of Lexie"><figcaption>Six more expressions, drawn from the second likeness you liked.</figcaption></figure>
+    </div>
+  </div>
+
+  <h2>In the level</h2>
+  <div class="grid">
+    <figure><img src="gallery/lexie/shot_19_studio_lexie_seated_mystique_meter.jpg" alt="In game: Lexie seated at the studio desk under the ON AIR sign"><figcaption>The studio: Lexie at the desk, ON AIR, the listener count and the Mystique meter.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_14_studio_recording_on_air_listeners.jpg" alt="In game: the recording under the ON AIR sign"><figcaption>The recording.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_18_recording_fast_pick_of_three.jpg" alt="In game: three replies to pick from"><figcaption>Her quick-fire round: three replies to pick from.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_17_is_this_a_date_choice.jpg" alt="In game: the Is this a date? choice"><figcaption>"Is this a date?" There is no way to say no.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_15_left_in_charge_lexie_line.jpg" alt="In game: Lexie leaves Vran in charge"><figcaption>Left in charge of the show.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_20_prime_minister_exchange_cspod2.jpg" alt="In game: the Prime Minister exchange"><figcaption>"Does Justin Trudeau know about you?"</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_09c_broadcast_hint_lexie_following.jpg" alt="In game: the co-working floor with the Broadcast prompt"><figcaption>The co-working floor: she follows, and her Broadcast clears a crowd once.</figcaption></figure>
+    <figure><img src="gallery/lexie/shot_00_full_start_the_invitation_street.jpg" alt="In game: the street outside the Foundry"><figcaption>The start: she rings from upstairs.</figcaption></figure>
+  </div>
+
+  <h2>Cutscene pictures</h2>
+  <div class="grid">
+    <figure><img src="gallery/lexie/CS_PODCAST1.jpg" alt="Lexie and Vran at the podcast desk"><figcaption>Settling in.</figcaption></figure>
+    <figure><img src="gallery/lexie/CS_PODCAST2.jpg" alt="Lexie leaning over her microphone, chin on hand"><figcaption>The question.</figcaption></figure>
+    <figure><img src="gallery/lexie/CS_PODCAST3.jpg" alt="Vran caught off guard at the microphone"><figcaption>The answer.</figcaption></figure>
+    <figure><img src="gallery/lexie/CS_BROADCAST.jpg" alt="Lexie on a rooftop at night with a microphone, a blue ring spreading over the city"><figcaption>The Broadcast.</figcaption></figure>
+  </div>
+
+  <h2>Her sprites</h2>
+  <div class="grid">
+    <figure><img src="gallery/lexie/LEXIE_STAND.jpg" alt="Lexie standing, eight angles"><figcaption>Standing, from eight directions.</figcaption></figure>
+    <figure><img src="gallery/lexie/LEXIE_WALK_A.jpg" alt="Lexie walking, eight angles"><figcaption>Walking.</figcaption></figure>
+    <figure><img src="gallery/lexie/LEXIE_INTERVIEW.jpg" alt="Lexie holding out her microphone, eight angles"><figcaption>Interviewing.</figcaption></figure>
+    <figure><img src="gallery/lexie/LEXIE_SIT.jpg" alt="Lexie seated at a podcast desk, eight angles"><figcaption>Seated at the desk.</figcaption></figure>
+    <figure><img src="gallery/lexie/LEXIE_TOP.jpg" alt="Lexie seen from above"><figcaption>From above, for the top-down view.</figcaption></figure>
+  </div>
+</main>
+<script src="campaign.js"></script>
+<script>
+const snd = document.getElementById('snd');
+try { snd.checked = localStorage.getItem('vrk_levels_sound') === '1'; } catch (e) {}
+function draw() {
+  const box = document.getElementById('play'); box.textContent = '';
+  const a = document.createElement('a');
+  a.className = 'btn';
+  const open = VrkCampaign.canPlay('MAP09');
+  a.textContent = open ? 'Play On Air' : 'Play VRANQUEST';
+  const q = new URLSearchParams();
+  if (open) q.set('chapter', 'MAP09');
+  if (snd.checked) q.set('sound', '1');
+  a.href = './?' + q;
+  const chapters = document.createElement('a');
+  chapters.className = 'btn alt'; chapters.href = './levels.html'; chapters.textContent = 'Chapters';
+  box.append(a, chapters);
+}
+window.addEventListener('pageshow', draw);
+window.addEventListener('storage', draw);
+snd.addEventListener('change', () => { try { localStorage.setItem('vrk_levels_sound', snd.checked ? '1' : '0'); } catch (e) {} draw(); });
+draw();
+</script>
+</body>
+</html>

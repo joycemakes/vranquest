@@ -1,0 +1,429 @@
+[enu default]
+
+// VRANQUEST, episode one. Every story line below is exactly as written in DESIGN.md (no quotation marks on screen).
+// A line that starts with NAME: is spoken by NAME (portrait and name in the dialogue box); FILM: lines are subtitles;
+// any other line is narration. The order the lines play in is in zscript/vrk_scene.zs (VrkScripts).
+
+VRK_MAPNAME = "The Luminarium";
+VRK_EPISODE = "Episode One: Now Showing";
+
+// ---- Vran's narration (his own recorded voice, voice/narration_ep1.json; the recorded wording wins wherever an
+// on-screen line or card says the same thing). Shown as captions while the clip plays; these are the fallback words.
+VRK_NAR_V1_NAME = "My name is Chris Wright. Online, I'm Vranak. Vran, for short.";
+VRK_NAR_V1_TITLE = "Vranquest.";
+VRK_NAR_V1_EPISODE = "Episode one. Now showing.";
+VRK_NAR_V1_OPEN1 = "I have decided not to die. Ever. A hundred and forty-one, easy. After that, we'll see.";
+VRK_NAR_V1_OPEN2 = "I don't know how yet. It doesn't require a strategy. It requires spiritual purity. And burritos.";
+VRK_NAR_V1_OPEN3 = "First, though, I am going to the cinema. It may be a date. This was not made clear.";
+VRK_NAR_V1_STREET = "It's raining. It's always raining. I have to wait three months for the sun.";
+VRK_NAR_V1_AUDREY = "That's Audrey. She got here forty minutes early. She has printed a map of the fire exits.";
+VRK_NAR_V1_LOBBY = "The Luminarium. Old carpet, brass, and a woman behind glass who has never liked anybody.";
+VRK_NAR_V1_SCOOP = "Dev has lost his scoop. This is, apparently, my problem now.";
+VRK_NAR_V1_LADS = "Three lads by the claw machine. One of them said something about my hoodie. I let it go. That's how you keep your spirit clean.";
+VRK_NAR_V1_BURRITO = "A burrito from lost property. I didn't ask how long it had been there. You don't ask a question like that.";
+VRK_NAR_V1_SEATS = "Good seats. I had a burrito. Things were going well. Things were going well.";
+VRK_NAR_V1_FILM = "American Beauty. Kevin Spacey. Everybody said it was important.";
+VRK_NAR_V1_BAG = "Fifteen minutes of a bag. I've seen worse. I've seen soup.";
+VRK_NAR_V1_LEFTSEAT = "Audrey left her seat.";
+VRK_NAR_V1_TWENTY = "Twenty minutes. I counted.";
+VRK_NAR_V1_WHIFF = "Whiff.";
+VRK_NAR_V1_SUSPECT = "I was beginning to suspect she did something.";
+VRK_NAR_V1_THEEND = "The end. Eventually.";
+VRK_NAR_V1_ATTENDANT = "Then the lights came up, and a man with a torch told me I had been chewing.";
+VRK_NAR_V1_BRAWL = "The whole audience stood up. I don't enjoy this sort of thing. That's important. I want that on the record.";
+VRK_NAR_V1_MANAGER = "The duty manager. Cheap suit, a great many keys. You do like to blow your own horn a little bit.";
+VRK_NAR_V1_WAKES = "Something in me woke up. Oh. That's new.";
+VRK_NAR_V1_AUDREYDOWN = "Audrey is down. That's not acceptable.";
+VRK_NAR_V1_KEY = "He dropped a key. I held him to account.";
+VRK_NAR_V1_ESCAPE = "Out the fire exit. Audrey had a map. Of course she had a map.";
+VRK_NAR_V1_SCREEN2 = "Another screen. Another audience. The same film. They all turned round.";
+VRK_NAR_V1_ALLEY = "The alley. Rain. Three lads, smoking. They had heard about me. Word travels.";
+VRK_NAR_V1_BUSSTOP = "The bus stop. It's our bus stop now. I've decided.";
+VRK_NAR_V1_LEANS = "She leaned in.";
+VRK_NAR_V1_NOKISS = "I did not get the kiss.";
+VRK_NAR_V1_LIGHTNING = "I did, briefly, punch a man with lightning.";
+VRK_NAR_V1_THURSDAY = "Immortality could wait until Thursday.";
+VRK_NAR_V1_ENDEP = "End of episode one. Pretty good, I thought. Pretty good.";
+
+// ---- 1. Under the marquee
+VRK_CARD_NAME = "My name is Chris Wright. Online, I'm Vranak. Vran, for short.";
+VRK_CARD_EPISODE = "Episode one. Now showing.";
+VRK_CARD_OPEN1 = "I have decided not to die. Ever. A hundred and forty-one, easy. After that, we'll see.";
+VRK_CARD_OPEN2 = "I don't know how yet. It doesn't require a strategy. It requires spiritual purity. And burritos.";
+VRK_CARD_OPEN3 = "First, though, I am going to the cinema. It may be a date. This was not made clear.";
+VRK_MEET_1 = "AUDREY: Chris! You came. I got here forty minutes early in case there was a queue.";
+VRK_MEET_2 = "VRAN: There is no queue.";
+VRK_MEET_3 = "AUDREY: There is no queue. I counted.";
+VRK_MEET_4 = "VRAN: What's the lanyard for?";
+VRK_MEET_5 = "AUDREY: It's for things.";
+VRK_MEET_6 = "AUDREY: I've printed the tickets. And a spare set. And a map of the fire exits.";
+
+// ---- 2. Tickets and snacks
+VRK_MARGE_1 = "MARGE: Tickets.";
+VRK_MARGE_2 = "AUDREY: Here. And here is the spare set, in case those are wrong.";
+VRK_MARGE_3 = "MARGE: Screen 1. No conjuring during the trailers.";
+VRK_MARGE_4 = "VRAN: I can't conjure.";
+VRK_MARGE_5 = "MARGE: Keep it that way.";
+VRK_POPCORN = "AUDREY: We need popcorn. It's not a film without popcorn.";
+VRK_DEV_1 = "DEV: Can't. Somebody nicked the scoop. I'm not using my hands, I've seen what's in there.";
+VRK_LAD_JEER = "LAD: Nice dress, bud.";
+VRK_DEV_2 = "DEV: Legend. Large popcorn. And someone left a burrito in lost property. It's yours now.";
+VRK_DEV_3 = "VRAN: How long has it been there?";
+VRK_DEV_4 = "DEV: Don't ask a question like that.";
+
+// ---- 3. The film (American Beauty; the FILM: lines are invented, not quoted)
+VRK_FILM1_1 = "FILM: I have a wonderful life. I can't stand it.";
+VRK_FILM1_2 = "AUDREY: That's Kevin Spacey.";
+VRK_FILM1_3 = "VRAN: I know who it is.";
+VRK_FILM1_4 = "AUDREY: It won five Oscars.";
+VRK_FILM1_5 = "VRAN: So did asbestos.";
+VRK_FILM2_1 = "FILM: It was just a bag. Dancing. I watched it for fifteen minutes.";
+VRK_FILM2_2 = "VRAN: Fifteen minutes. Of a bag.";
+VRK_FILM2_3 = "AUDREY: It's meant to be beautiful.";
+VRK_FILM2_4 = "AUDREY: Back in a sec.";
+VRK_CARD_LEFT = "Audrey left her seat.";
+VRK_FILM3_1 = "FILM: Nobody on this street has ever been awake.";
+VRK_FILM3_2 = "VRAN: She has been gone twenty minutes.";
+VRK_CARD_LATER = "Twenty minutes. I counted.";
+VRK_WHIFF = "WHIFF";
+VRK_WHIFF_1 = "I was beginning to suspect she did something.";
+VRK_WHIFF_2 = "AUDREY: What did I miss?";
+VRK_WHIFF_3 = "VRAN: Nothing. I think that was the point.";
+VRK_CARD_THEEND = "The end. Eventually.";
+
+// ---- 4. Lights up
+VRK_ATT_1 = "ATTENDANT: Sir. You were chewing. Audibly. For two hours.";
+VRK_ATT_2 = "VRAN: It was a burrito. It has structural requirements.";
+VRK_ATT_3 = "ATTENDANT: And someone in this row has done... something.";
+VRK_ATT_4 = "AUDREY: Wasn't me.";
+VRK_ATT_5 = "ATTENDANT: We have a policy.";
+VRK_ATT_6 = "VRAN: What's the policy?";
+VRK_ATT_7 = "ATTENDANT: Get them.";
+VRK_DM_1 = "DUTY MANAGER: Which one of you is the chewer.";
+VRK_DM_2 = "AUDREY: He is. Sorry, Chris. I panicked.";
+VRK_SPARK_1 = "AUDREY: Chris!";
+VRK_SPARK_2 = "Something in me woke up. Oh. That's new.";
+VRK_SPARK_3 = "VRAN: Oh. That's new.";
+VRK_KEY_1 = "AUDREY: I've got a map of the fire exits! I said I had a map!";
+
+// ---- 5. The way out
+VRK_STORE_1 = "VRAN: Seriously. The lanyard.";
+VRK_STORE_2 = "AUDREY: It has my card on it.";
+VRK_S2_1 = "AUDREY: Sorry! Sorry. Excuse us. Sorry.";
+VRK_S2_2 = "BIG FELLA: That's the chewer.";
+
+// ---- 6. See you later
+VRK_KISS1_1 = "AUDREY: So. That was a film.";
+VRK_KISS1_2 = "VRAN: Two stars.";
+VRK_KISS1_3 = "AUDREY: You knocked out a duty manager for me.";
+VRK_KISS1_4 = "VRAN: He started it.";
+VRK_KISS1_5 = "VRAN: Last time. What is the lanyard for.";
+VRK_KISS1_6 = "AUDREY: The gym. I don't go.";
+VRK_KISS1_7 = "She leaned in.";
+VRK_KISS2_1 = "AUDREY: I. Um.";
+VRK_KISS2_2 = "AUDREY: Bus.";
+VRK_BYE_1 = "AUDREY: See you later, Chris.";
+VRK_END_1 = "I did not get the kiss.";
+VRK_END_2 = "I did, briefly, punch a man with lightning.";
+VRK_END_3 = "Immortality could wait until Thursday.";
+VRK_CARD_EPEND = "End of episode one. Pretty good, I thought. Pretty good.";
+
+// ---- Audrey's barks (at most one every 12 seconds or so)
+VRK_BARK_FOLLOW1 = "AUDREY: Right behind you.";
+VRK_BARK_FOLLOW2 = "AUDREY: I've got a torch on my phone if we need it.";
+VRK_BARK_ENEMY1 = "AUDREY: Chris! Left! Your other left!";
+VRK_BARK_ENEMY2 = "AUDREY: He's got a cup!";
+VRK_BARK_HIT = "AUDREY: Ow. That is going in the email.";
+VRK_BARK_BURRITO = "AUDREY: You've got salsa. No. Other side.";
+VRK_BARK_SUSHI = "AUDREY: Is that floor sushi?";
+VRK_BARK_KO = "AUDREY: Is he breathing? He's breathing. Carry on.";
+VRK_BARK_LOW = "AUDREY: I have plasters. I have so many plasters.";
+
+// ---- the crowd, stereotypically Canadian (DESIGN.md, Playtest one, point 2): text barks in speech boxes
+VRK_C_LAD1 = "LAD: Nice dress, bud.";
+VRK_C_LAD2 = "LAD: Give'r, boys!";
+VRK_C_LAD3 = "LAD: You're done, hoser.";
+VRK_C_LAD4 = "LAD: Sorry about this, eh.";
+VRK_C_LAD5 = "LAD: That's a five-minute major, bud.";
+VRK_C_BIG1 = "BIG FELLA: That's the chewer, eh.";
+VRK_C_BIG2 = "BIG FELLA: I paid eighteen bucks for this pop.";
+VRK_C_BIG3 = "BIG FELLA: Sorry, buddy. Nothing personal.";
+VRK_C_BIGHIT = "BIG FELLA: Oh, for sure. For sure.";
+VRK_C_BAG1 = "HANDBAG: Not in my cinema, you don't.";
+VRK_C_BAG2 = "HANDBAG: I curled for Manitoba.";
+VRK_C_BAG3 = "HANDBAG: I will end you, sweetie. Sorry.";
+VRK_C_ATT1 = "ATTENDANT: Sir. Sorry. Sir.";
+VRK_C_ATT2 = "ATTENDANT: I'm gonna need you to leave, eh.";
+VRK_C_ATT3 = "ATTENDANT: This is going in the incident binder.";
+VRK_C_DM1 = "DUTY MANAGER: I didn't drive in from Moose Jaw for this.";
+VRK_C_DM2 = "DUTY MANAGER: Out of my cinema, you hoser!";
+VRK_C_DM3 = "DUTY MANAGER: Sorry. But no.";
+VRK_C_DMKO = "DUTY MANAGER: Good game, bud. Good game.";
+VRK_C_SORRY = "Sorry.";
+VRK_BARK_HURTME = "AUDREY: Chris! Why are you doing that to me?";
+
+// ---- playtest one: talking, throwing, the fire exit
+VRK_PROMPT_TALK = "E: talk";
+VRK_PROMPT_SIT = "E: sit down";
+VRK_THROW_HINT = "THROW THINGS\n2  Drinks cup: slows whoever it hits.\n3  Popcorn tub: everyone near it stumbles.\n4  Wet floor sign: flattens one person.\nThen click to throw. 1: back to the fist.\nAnyone hit by a thrown thing cannot swing for a moment.";
+VRK_OBJ_FIREEXIT = "Take Audrey out through the fire exit by the stage.";
+VRK_NOTTHEWAY = "Not that way. The fire exit is by the stage, under the green sign.";
+
+// ---- playtest three: Audrey's shouts in a fight (a pool, never the same twice running; informative when true)
+VRK_SHOUT_1 = "AUDREY: Chris! Behind you!";
+VRK_SHOUT_2 = "AUDREY: Chris! The big one! No, the bigger one!";
+VRK_SHOUT_3 = "AUDREY: Duck! Not a duck. Duck!";
+VRK_SHOUT_4 = "AUDREY: He's got a tub!";
+VRK_SHOUT_5 = "AUDREY: That's a sign! He's got a sign!";
+VRK_SHOUT_6 = "AUDREY: On your right! My right! Sorry!";
+VRK_SHOUT_7 = "AUDREY: Throw the cup! Chris! The cup!";
+VRK_SHOUT_8 = "AUDREY: Eat something! There's food by the seats!";
+VRK_SHOUT_9 = "AUDREY: You're doing really well!";
+VRK_SHOUT_10 = "AUDREY: I'm writing all of this down!";
+VRK_SHOUT_11 = "AUDREY: Three more! Two and a half!";
+VRK_SHOUT_12 = "AUDREY: Not the face! He needs that!";
+VRK_SHOUT_13 = "AUDREY: I've rung nobody! Shall I ring somebody?";
+VRK_SHOUT_14 = "AUDREY: Mind the popcorn!";
+// ---- playtest four (B2): new lines written for the game (not recorded); text only for now
+VRK_AUDH_1 = "AUDREY: AAAAH!";
+VRK_AUDH_2 = "AUDREY: Eeek!";
+VRK_AUDH_3 = "AUDREY: Nonono!";
+VRK_AUDH_4 = "AUDREY: Get OFF!";
+VRK_AUDH_5 = "AUDREY: Ow! Chris! He HIT me!";
+VRK_AUDH_6 = "AUDREY: Not my face, I have work tomorrow!";
+VRK_AUDH_7 = "AUDREY: My arm! That's my good arm!";
+VRK_AUDH_8 = "AUDREY: Stop it! Stop it stop it stop it!";
+VRK_AUDS_1 = "AUDREY: Chris! Chris! Do something!";
+VRK_AUDS_2 = "AUDREY: I want to go home. I want to go HOME.";
+VRK_AUDS_3 = "AUDREY: Why is this happening, we came to see a FILM.";
+VRK_AUDS_4 = "AUDREY: Chris, I'm actually crying. Are you happy?";
+VRK_AUDA_1 = "AUDREY: I knew we should have gone to the Cineplex.";
+VRK_AUDA_2 = "AUDREY: I'm telling everyone about this.";
+
+// ---- playtest three: the Lads at the claw machine knocked out before Dev is spoken to
+VRK_DEV_SAW = "DEV: I saw that. I'm not saying I saw that.";
+VRK_DEV_CLAW = "DEV: While you're over there. Somebody nicked my scoop. It's on top of the claw machine.";
+VRK_DEV_ASLEEP = "DEV: You've got the scoop. And they're all asleep. I'm not asking. Legend.";
+VRK_AUD_NOPOPCORN = "AUDREY: Chris. We have not even bought popcorn yet.";
+VRK_C_LADALLEY = "LAD: That's him. That's the guy from the claw machine, eh.";
+VRK_NAR_V1_LADS_B = "Three lads by the claw machine. One of them said something about my hoodie. I did not let it go.";
+
+// ---- the mini-game kit (zscript/vrk_mini.zs)
+VRK_MINI_PICKHINT = "W / S to choose, E to pick";
+VRK_MINI_STOPHINT = "E to stop it in the green";
+VRK_MINI_HOLDHINT = "Hold E. Let go in the green.";
+VRK_MINI_FLASHHINT = "E when it flashes";
+VRK_MINI_PAWS = "CATCH THE PAWS";
+VRK_MINI_HANDHINT = "E to pull it back";
+VRK_MINI_GOOD = "Good";
+VRK_MINI_FAIR = "Fair";
+VRK_MINI_MISS = "Miss";
+VRK_MINI_GOLD = "Double!";
+VRK_CLONG = "CLONG";
+VRK_CHURCH_LINE = "VRAN: I looked up who gives the sermon. I'm not exactly excited by credentials and their look.";
+
+// ---- his real words for the barks the script does not fix (reference/13, From the Lexie podcast)
+VRK_V_LOW6 = "VRAN: Get your head in the game, kid. What the fuck are you doing?";
+VRK_V_LOW7 = "VRAN: Cowardice will be the death of us all.";
+VRK_V_UP5 = "VRAN: I'm never going to be the same person two weeks from now.";
+VRK_V_UP6 = "VRAN: I gotta leave it behind, shed my skin, and start something fresh.";
+VRK_V_KO7 = "VRAN: You just keep the flow moving and everybody wins.";
+VRK_V_KO8 = "VRAN: And bingo, bang out Bob's your uncle.";
+VRK_V_EAT6 = "VRAN: I love my coffee and I love my chocolate, and that's about the hardest drugs I take.";
+VRK_V_SUSHI4 = "VRAN: I love unagi. I love salmon tempura, chopped scallop rolls, tuna, nigiri.";
+VRK_V_DECENT8 = "VRAN: I fell in love with my own legend.";
+VRK_V_RUDE9 = "VRAN: Do you really want to end up looking like these guys who are just completely just atrocities, you know?";
+
+// ---- objectives
+VRK_OBJ_MEET = "Audrey is waiting under the marquee. Walk up to her and press E.";
+VRK_OBJ_GOIN = "Go in with Audrey and talk to Marge at the ticket counter (E).";
+VRK_OBJ_POPCORN = "Get popcorn: talk to Dev at the concession stand (E).";
+VRK_OBJ_SCOOP = "Find Dev's scoop: it is on top of the claw machine in the arcade. Jump for it (Space).";
+VRK_OBJ_SCOOPBACK = "Take the scoop back to Dev.";
+VRK_OBJ_SEATS = "Take your seats in Screen 1: walk up to the glowing seats and press E.";
+VRK_OBJ_BRAWL = "Knock out everyone in Screen 1 (%d left).";
+VRK_OBJ_DM = "Knock out the Duty Manager. He has the fire-exit key.";
+VRK_OBJ_ESCAPE = "Get Audrey to the bus stop: through Screen 2 and out down the alley. Keep her on her feet.";
+
+// ---- knocked out, checkpoints
+VRK_AUDREY_DOWN = "Audrey is down. That's not acceptable.";
+VRK_KO_GENERIC = "Vran was knocked out.";
+VRK_OB_LAD = "Vran was knocked out by a Lad.";
+VRK_OB_BIGFELLA = "Vran was flattened by the Big Fella.";
+VRK_OB_HANDBAG = "Vran was handbagged.";
+VRK_OB_ATTEND = "Vran was dazzled, then clubbed.";
+VRK_OB_MANAGER = "Vran was managed.";
+VRK_CHECKPOINT = "Checkpoint.";
+VRK_SKIPHINT = "Hold E to skip";
+
+// ---- locked doors
+VRK_LOCK_FRONT = "Audrey is waiting under the marquee.";
+VRK_LOCK_TURNSTILE = "The turnstile is locked. Talk to Marge at the ticket counter (E).";
+VRK_LOCK_SCREEN1 = "Screen 1 is not open yet. Get your popcorn from Dev first.";
+VRK_LOCK_FIRE = "Fire exit. Locked. The key is on a green tag, and the Duty Manager has it.";
+VRK_LOCK_SCREEN = "It is only a screen. Something behind it is locked.";
+VRK_LOCK_STAGE = "STAGE DOOR. STAFF ONLY.";
+
+// ---- pickups
+VRK_GOT_CUP = "A giant drinks cup. Mostly ice.";
+VRK_GOT_TUB = "A tub of popcorn. Throwable.";
+VRK_GOT_SIGN = "A wet floor sign. Heavy. Yellow. Yours.";
+VRK_GOT_SCOOP = "Dev's popcorn scoop.";
+VRK_GOT_FIREKEY = "The Fire Exit Key.";
+VRK_GOT_BURRITO_S = "Half a burrito. Still counts.";
+VRK_GOT_BURRITO_M = "A burrito.";
+VRK_GOT_BURRITO_L = "A giant burrito. Respect.";
+VRK_GOT_SUSHI_S = "Nigiri.";
+VRK_GOT_SUSHI_M = "A tray of sushi rolls.";
+VRK_GOT_SUSHI_L = "A sushi boat. All aboard.";
+
+// ---- names
+VRK_TAG_FIST = "Fist";
+VRK_TAG_SPARK = "Fist, crackling";
+VRK_TAG_CUP = "Drinks cup";
+VRK_TAG_TUB = "Popcorn tub";
+VRK_TAG_SIGN = "Wet floor sign";
+VRK_TAG_SCOOP = "Popcorn scoop";
+VRK_TAG_FIREKEY = "Fire Exit Key";
+VRK_TAG_LAD = "The Lad";
+VRK_TAG_BIGFELLA = "The Big Fella";
+VRK_TAG_HANDBAG = "The Handbag";
+VRK_TAG_ATTEND = "The Attendant";
+VRK_TAG_MANAGER = "The Duty Manager";
+VRK_TAG_AUDREY = "Audrey";
+
+// ---- difficulty (what each does is in mapinfo.txt; shown under the list when picked)
+VRK_SK1 = "Just Here for the Film";
+VRK_SK2 = "Light Chewing";
+VRK_SK3 = "Audible Chewing";
+VRK_SK4 = "Structural Burrito";
+VRK_SK5 = "Immortal or Bust";
+VRK_SK1_D = "Half damage taken. Audrey cannot be knocked out.";
+VRK_SK2_D = "Easy.";
+VRK_SK3_D = "Normal.";
+VRK_SK4_D = "Hard. More people, and they hit harder.";
+VRK_SK5_D = "Very hard. Food heals half.";
+VRK_SK5_CONFIRM = "Nobody lives forever. Yet. Sure?";
+
+// ---- menus and engine messages in VRANQUEST wording
+VRK_M_BEGIN = "Begin";
+VRK_M_OPTIONS = "Options";
+VRK_M_LOAD = "Load";
+VRK_M_SAVE = "Save";
+VRK_M_LEAVE = "Leave";
+VRK_M_CHEATS = "Cheats";
+VRK_M_CHAPTERS = "Chapters";
+VRK_CH_MAP01 = "Episode One: Now Showing";
+VRK_CH_MAP02 = "Part Two: The Blue Light";
+VRK_CHLOCK_MAP02 = "locked: finish Episode One first";
+VRK_CH_FINISHED = "   (finished)";
+VRK_CH_PLAY = "";
+VRK_CH_MORE = "More chapters arrive with later episodes.";
+VRK_CH_MAP09 = "On Air";
+VRK_CH_MAP12 = "The Basement";
+VRK_CH_MAP03 = "Undisclosed Location: Scandinavia";
+VRK_CH_MAP04 = "Part Four: The Gathering";
+VRK_CH_MAP11 = "The Duel";
+VRK_CH_MAP05 = "Part Five: Truth to Power";
+VRK_CH_MAP07 = "Part Six: Adviser to the Prime Minister";
+VRK_M_HOWHARD = "How hard?";
+VRK_M_WHICH = "Which episode?";
+VRK_M_HELP = "Controls and credits";
+VRK_HELP_TITLE1 = "Controls";
+VRK_HELP_TITLE2 = "Credits";
+VRK_HELP_CONTROLS = "Move: W A S D. Run: hold Shift. Look: the mouse. Jump: Space.\nPunch or fire: click. Hold the click for a haymaker.\nAfter the cinema: hold Q for the weapon ring, point, let go of Q.\nTap Q: back to the last one. Mouse wheel or 1-9: choose.\nIn the cinema: 2 cup, 3 popcorn tub, 4 wet floor sign; click throws. 1: fist.\nSpells run on Focus, the blue bar: hold R and stand still to breathe it back.\nI: the Arsenal brochure. J: the diary. V: change view.\nUse, talk, next line: E (or click while someone is talking).\nSkip a cutscene: hold E. On Air: B for Lexie's Broadcast.\nMenu: Esc. Save: F2. Load: F3.";
+VRK_HELP_CREDITS = "VRANQUEST. A free, non-commercial game.\n\nBuilt with: GZDoom (the engine) and Freedoom (the base data).\n\nBuilt on Freedoom: Phase 2 (https://freedoom.github.io), used under its BSD licence; the notice follows.\n\nRuns on GZDoom (https://zdoom.org), free software under the GNU General Public License, version 3. This web build of the engine is ZDoomWeb; its source is at https://github.com/nbarkhina/ZDoomWeb";
+VRK_HELP_NEXT = "Enter: next page.   Esc: back.";
+
+QUITMSG = "Leave? Audrey printed a spare set of tickets and everything.";
+VRK_QUIT1 = "Leave? Audrey printed a spare set of tickets and everything.";
+VRK_QUIT2 = "Leave? The burrito is still warm.";
+VRK_QUIT3 = "Leave? Immortality will not hunt itself.";
+DOSY = "(Y to leave, N to stay)";
+PRESSYN = "Y or N.";
+PRESSKEY = "Press a key.";
+ENDGAME = "End the game and go back to the title?\n\nY or N.";
+NEWGAME = "You cannot begin while a network game is on.\n\nPress a key.";
+NIGHTMARE = "Nobody lives forever. Yet. Sure?\n\nY or N.";
+SAVEDEAD = "You cannot save while knocked out.\n\nPress a key.";
+QSPROMPT = "Overwrite the quick save\n\n'%s'?\n\nY or N.";
+QLPROMPT = "Load the quick save\n\n'%s'?\n\nY or N.";
+GGSAVED = "Saved.";
+EMPTYSTRING = "empty";
+NEWSAVE = "<New save>";
+MNU_NEWGAME = "Begin";
+MNU_OPTIONS = "Options";
+MNU_LOADGAME = "Load";
+MNU_SAVEGAME = "Save";
+MNU_QUITGAME = "Leave";
+MNU_EPISODE = "Which episode?";
+MNU_CHOOSESKILL = "How hard?";
+MNU_INFO = "Controls and credits";
+TXT_IMKILLS = "Knocked out";
+TXT_IMITEMS = "Snacks";
+TXT_IMSECRETS = "Secrets";
+TXT_IMTIME = "Time";
+TXT_IMPAR = "Par";
+WI_FINISHED = "Two stars";
+WI_ENTERING = "Now showing";
+TXT_LOADING = "Loading";
+GOTARMOR = "";
+
+// ---- Vran's barks: his real voice, from reference/13 Voice lines for the game.md (swearing kept as written)
+VRK_V_EAT1 = "VRAN: God damn, this is so good.";
+VRK_V_EAT2 = "VRAN: One burrito is a drop in the bucket. You have to keep at it.";
+VRK_V_EAT3 = "VRAN: So delicious and so good for you.";
+VRK_V_EAT4 = "VRAN: Not too much. Overeating is what gets you.";
+VRK_V_EAT5 = "VRAN: I let my cravings guide me.";
+VRK_V_SUSHI1 = "VRAN: Sushi on a Wednesday. The whole world is now my oyster.";
+VRK_V_SUSHI2 = "VRAN: That tempura is amazing.";
+VRK_V_SUSHI3 = "VRAN: It's still sushi. The elves wouldn't hesitate.";
+VRK_V_LOW1 = "VRAN: Child's play. I'm good for ten thousand of these.";
+VRK_V_LOW2 = "VRAN: I don't think it's necessarily the case that everybody has to die.";
+VRK_V_LOW3 = "VRAN: That's kind of defeatism.";
+VRK_V_LOW4 = "VRAN: I need a ten-minute oxygen nap.";
+VRK_V_LOW5 = "VRAN: My spiritual power is low. When did I last have a burrito?";
+VRK_V_UP1 = "VRAN: The proof is in the pudding.";
+VRK_V_UP2 = "VRAN: Everybody who's dead is dead. I'm not.";
+VRK_V_UP3 = "VRAN: I'll visit your grave in about sixty years, okay?";
+VRK_V_UP4 = "VRAN: Easy. A hundred and forty-one, easy.";
+VRK_V_KO1 = "VRAN: I reverse judo chopped him. He's wondering what the hell just happened.";
+VRK_V_KO2 = "VRAN: I held him to account.";
+VRK_V_KO3 = "VRAN: I didn't enjoy that. That's how you keep your spirit clean.";
+VRK_V_KO4 = "VRAN: Keep at it and see where it leads you.";
+VRK_V_KO5 = "VRAN: You do like to blow your own horn a little bit.";
+VRK_V_KO6 = "VRAN: That's karma biting you in the ass.";
+VRK_V_CROWD1 = "VRAN: I got rid of them. Or I reformed them. Hard to say.";
+VRK_V_DECENT1 = "VRAN: I hear you, man.";
+VRK_V_DECENT2 = "VRAN: That's well put. I like that.";
+VRK_V_DECENT3 = "VRAN: I'm being a bit of a dick. I'm sorry.";
+VRK_V_DECENT4 = "VRAN: You see, I've got things to learn too.";
+VRK_V_DECENT5 = "VRAN: I want to be a better person, you know?";
+VRK_V_DECENT6 = "VRAN: Too much truth is not helpful.";
+VRK_V_DECENT7 = "VRAN: I shouldn't be too attached to outcomes.";
+VRK_V_RUDE1 = "VRAN: Dumbass.";
+VRK_V_RUDE2 = "VRAN: I think you're a bit of a cunt.";
+VRK_V_RUDE3 = "VRAN: Let me put it a different way. You're a fucking asshole.";
+VRK_V_RUDE4 = "VRAN: I'm just giving you back your own bullshit.";
+VRK_V_RUDE5 = "VRAN: Enough of this fucking shit.";
+VRK_V_RUDE6 = "VRAN: I'm going to summarise my feelings with a few choice words.";
+VRK_V_RUDE7 = "VRAN: This soy boy just sucks his latte.";
+VRK_V_RUDE8 = "VRAN: I want a shower. This shirt is a little bit thick.";
+VRK_V_BYE1 = "VRAN: Pretty good, I thought. Pretty good.";
+VRK_V_BYE2 = "VRAN: We covered a lot of heavy topics.";
+VRK_V_BYE3 = "VRAN: Enough, enough, enough. Good night.";
+VRK_V_BYE4 = "VRAN: I wish you all good fortune. Sleep well.";
+VRK_V_BYE5 = "VRAN: Thanks for listening.";
+// Audrey, from reference/10 Audrey.md (More lines in her voice), where it fits the cinema
+VRK_BARK_SUSHI2 = "AUDREY: Is this the Wednesday one? It's Tuesday.";
+
+// live builder: the travel map's one-line objective after a finished level (VrkExt.NextHint)
+VRK_NEXT_CITY = "Next: On Air, at the Foundry. Choose The City.";
+VRK_NEXT_CITY1 = "Next: On Air. Press Space for the Lower Mainland, then choose The City.";
+VRK_NEXT_SURREYC = "Next: Surrey Central, the Passport Office. Choose it on this map.";
+VRK_NEXT_SCANDI = "Next: Undisclosed Location: Scandinavia, in the top right corner.";
+VRK_NEXT_SCANDI1 = "Next: Scandinavia. Press Space for the map of Canada: it is in the top right corner.";
+VRK_NEXT_HOME = "Next: home. Choose The Peninsula.";
+VRK_NEXT_HOME1 = "Next: home. Press Space for the Lower Mainland, then choose The Peninsula.";
+VRK_NEXT_QUEBEC = "Next: Quebec. Choose it on this map.";
+VRK_NEXT_QUEBEC1 = "Next: Quebec. Press Space for the map of Canada.";
