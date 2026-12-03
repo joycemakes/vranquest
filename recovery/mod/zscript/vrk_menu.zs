@@ -52,14 +52,40 @@ class VrkListMenu : ListMenu
 class VrkSkillMenu : VrkListMenu
 {
 	int pressedChoice;
+	int faceTics, animatedChoice;
 	static const String skillNames[] = { "$VRK_SK1", "$VRK_SK2", "$VRK_SK3", "$VRK_SK4", "$VRK_SK5" };
-	static const String ranks[] = { "VERY EASY", "EASY", "NORMAL", "HARD", "VERY HARD" };
-	static const String details[] = { "40% incoming damage.", "55% incoming damage.", "70% incoming damage.", "Full incoming damage.", "125% incoming damage. Food heals half." };
 
 	override void Init(Menu parent, ListMenuDescriptor desc)
 	{
 		Super.Init(parent, desc);
 		pressedChoice = -1;
+		animatedChoice = SelectedChoice();
+		faceTics = 0;
+	}
+
+	override void Ticker()
+	{
+		Super.Ticker();
+		int chosen = SelectedChoice();
+		if (chosen != animatedChoice)
+		{
+			animatedChoice = chosen;
+			faceTics = 0;
+		}
+		else faceTics = (faceTics + 1) % 105;
+	}
+
+	String Portrait(int choice, bool selected)
+	{
+		// Use the matching injury stage's grin, glances and determined expression.
+		if (selected)
+		{
+			if (faceTics < 16) return String.Format("STFEVL%d", choice);
+			if (faceTics >= 32 && faceTics < 46) return String.Format("STFST%d0", choice);
+			if (faceTics >= 60 && faceTics < 74) return String.Format("STFST%d2", choice);
+			if (faceTics >= 82 && faceTics < 94) return String.Format("STFKILL%d", choice);
+		}
+		return String.Format("STFST%d1", choice);
 	}
 
 	int ChoiceItem(int choice)
@@ -92,38 +118,37 @@ class VrkSkillMenu : VrkListMenu
 		int sw = Screen.GetWidth(), sh = Screen.GetHeight();
 		int chosen = SelectedChoice();
 		double left = sw * 0.035, step = sw * 0.93 / 5;
-		CentreText(BigFont, "CHOOSE YOUR DIFFICULTY", sw * 0.5, sh * 0.07, sh * 0.052, sw * 0.90, Font.CR_GOLD);
+		CentreText(BigFont, "CHOOSE YOUR FATE", sw * 0.5, sh * 0.12, sh * 0.052, sw * 0.90, Font.CR_GOLD);
 		Font f = NewSmallFont;
 		for (int i = 0; i < 5; i++)
 		{
 			bool selected = i == chosen;
 			double cx = left + step * (i + 0.5);
-			CentreText(f, ranks[i], cx, sh * 0.20, max(12, sh * 0.023), step * 0.90, selected ? Font.CR_GOLD : Font.CR_GRAY);
 			// These are Vran's existing five health-stage portraits, from healthy to battered.
-			TextureID face = TexMan.CheckForTexture(String.Format("STFST%d1", i), TexMan.Type_Any);
+			TextureID face = TexMan.CheckForTexture(Portrait(i, selected), TexMan.Type_Any);
 			if (face.IsValid())
 			{
 				Vector2 size = TexMan.GetScaledSize(face);
+				double breath = selected ? sin(faceTics * 360.0 / 105) : 0;
 				double scale = min(step * (selected ? 0.91 : 0.82) / size.x, sh * (selected ? 0.34 : 0.31) / size.y);
-				Screen.DrawTexture(face, false, cx - size.x * scale / 2, sh * 0.58 - size.y * scale,
+				scale *= 1 + breath * 0.012;
+				Screen.DrawTexture(face, false, cx - size.x * scale / 2, sh * (0.60 - breath * 0.004) - size.y * scale,
 					DTA_DestWidthF, size.x * scale, DTA_DestHeightF, size.y * scale,
 					DTA_LeftOffset, 0, DTA_TopOffset, 0, DTA_Alpha, selected ? 1.0 : 0.72);
 			}
 			Screen.Dim(selected ? 0xE9BD68 : 0x603B24, selected ? 1.0 : 0.45,
-				int(cx - step * 0.40), int(sh * 0.607), int(step * 0.80), max(2, int(sh * (selected ? 0.006 : 0.002))));
+				int(cx - step * 0.40), int(sh * 0.627), int(step * 0.80), max(2, int(sh * (selected ? 0.006 : 0.002))));
 			double textScale = max(12, min(sh * 0.025, step * 0.12)) / f.GetHeight();
 			BrokenLines lines = f.BreakLines(StringTable.Localize(skillNames[i]), int(step * 0.92 / textScale));
 			for (int line = 0; line < lines.Count(); line++)
 			{
 				String text = lines.StringAt(line);
 				Screen.DrawText(f, Font.CR_UNTRANSLATED, cx - f.StringWidth(text) * textScale / 2,
-					sh * 0.65 + line * (f.GetHeight() + 3) * textScale, text,
+					sh * 0.67 + line * (f.GetHeight() + 3) * textScale, text,
 					DTA_ScaleX, textScale, DTA_ScaleY, textScale,
 					DTA_Color, VrkHudHandler.Col(selected ? Font.CR_GOLD : Font.CR_WHITE));
 			}
 		}
-		CentreText(f, details[chosen], sw * 0.5, sh * 0.84, max(13, sh * 0.025), sw * 0.88, Font.CR_GOLD);
-		CentreText(f, "LEFT / RIGHT: CHOOSE    ENTER: PLAY    ESC: BACK", sw * 0.5, sh * 0.93, max(11, sh * 0.019), sw * 0.91, Font.CR_GRAY);
 	}
 
 	override bool MenuEvent(int mkey, bool fromcontroller)
@@ -160,6 +185,10 @@ class VrkSkillMenu : VrkListMenu
 
 	override bool OnUIEvent(UIEvent ev)
 	{
+		// Portrait hover works even with the engine's click-only menu preference.
+		if (ev.Type == UIEvent.Type_MouseMove && MouseEvent(MOUSE_Move, ev.MouseX, ev.MouseY)) return true;
+		if (ev.Type == UIEvent.Type_KeyDown && (ev.KeyChar == 32 || ev.KeyChar == 69 || ev.KeyChar == 101))
+			return MenuEvent(MKEY_Enter, false);
 		if (ev.Type == UIEvent.Type_KeyDown && ev.KeyChar >= 49 && ev.KeyChar <= 53)
 		{
 			int item = ChoiceItem(ev.KeyChar - 49);

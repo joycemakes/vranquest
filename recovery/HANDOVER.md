@@ -100,3 +100,13 @@ Arrow keys and WASD navigate the row, number keys select a difficulty and Enter 
 The name-entry input and its form now set autocomplete off. The nickname autocomplete hint and persistent form field name were removed, with autocorrect disabled. The real browser check confirmed these attributes while preserving name entry and game launch. index.html has a fresh script version so returning browsers fetch the fix.
 
 The only changed archive member is zscript/vrk_menu.zs, with all other menu classes and all other archive members verified unchanged. The candidate core SHA-256 is 353a27232d7dac5cb27c07fbfa220113bbf4db938b93c79acdd2b828962b170d. Release files are wad/vranak.pk3, index.html and visitors.js. Main commit f861fb6e865bbb554cbc68c4a023bca0d5f1ca6a is pushed and remote-verified. Pages workflow 47191323800 succeeded. All three public files, including the full core archive, match their committed SHA-256 hashes. The portrait difficulty menu and autocomplete fix are live. No unfinished work remains for this update.
+
+## Animated difficulty portraits and in-joke choices
+
+The selected difficulty portrait now grins, glances sideways and sets its jaw using its existing injury-stage frames, with slight breathing movement. Hover starts the selected portrait's animation even when the engine uses its default click-only menu preference. Keyboard selection animates the same way. A and D move across the five portraits, wrapping at either end. Enter, Space and E activate the real difficulty item, preserving the hardest setting's confirmation.
+
+The screen now says CHOOSE YOUR FATE above the five existing in-joke names: Just Here for the Film, Light Chewing, Audible Chewing, Structural Burrito and Immortal or Bust. Generic easy/hard labels, numerical damage explanations and the control footer have been removed. The progressive injuries convey the difficulty. Gameplay balancing is unchanged.
+
+The focused muted browser check passed native compilation, mouse hover animation, A/D selection, wraparound and all three confirmation keys. Screenshots were inspected at 1280x720 and 800x600. The initial check exposed the engine's click-only hover setting; handling mouse movement in this menu resolved it and the repeated check passed. Only zscript/vrk_menu.zs changes in the current live core archive. Every other archive member and every other menu class is verified unchanged. Candidate SHA-256: 078c953f8d3e5e8b288e134dec4e72ce2cee0ab2ef6dc87af38eba13824a5402.
+
+Next step: publish the tested core archive to main, wait for Pages and verify the public archive hash.
