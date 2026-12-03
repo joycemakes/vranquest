@@ -14,7 +14,7 @@ Skiing has training, proving and escape routes of 1800, 2400 and 2800 metres. Ja
 
 The latest user scope adds six ignitable committee crates to MAP08. E or player shots arm a warning, then six seconds of lethal fire against ordinary hostile foes. Bosses and allies are protected and burned enemies cannot resurrect. Front bench crowds are smaller, their bosses have 25 percent less health and wizard phase health is reduced by a third. Resurrection waves cap at six. Correction charges refill to three per Parliament encounter and all weapon UI reads the same real charge count. Phase three starts with three charges for its three wards. A one-time old-save migration preserves progress while applying the easier remaining fights and three charges. The migration compiles; its synthetic save fixture was not repeated, following the request for limited testing. Front-bench scaling now applies after PostBeginPlay so difficulty setup cannot overwrite it.
 
-The user replaced the final quote with the supplied Alexander Blok passage from Night, Street, Lamp, Drugstore (1912). Both endings show it for approximately four seconds, hold black for 88 tics (2.51 seconds) and return to the title. VREND continues over the quote and blackout, then the existing VRTITLE track starts. A held skip cannot bypass the timed ending. The page controls hide during the quote/blackout and return on exit. CURRENT_ENDING_CREDITS.txt contains the full updated text.
+The user replaced the final quote with the supplied Alexander Blok passage from Night, Street, Lamp, Drugstore (1912). Both endings now show it for eight seconds (280 tics), hold black for 88 tics (2.51 seconds) and return to the title. VREND continues over the quote and blackout, then the existing VRTITLE track starts. A held skip cannot bypass the timed ending. The page controls hide during the quote/blackout and return on exit. CURRENT_ENDING_CREDITS.txt contains the full updated text.
 
 MAP02 has two new friendly cousin appearances, each with nine poses, alongside the original mustard shirt. Existing household NPCs migrate their appearance without respawning. Every TV now rolls its own random film and Next avoids immediate repeats. Mandatory news and the decorative Parliament wall CRT remain intact.
 
@@ -49,3 +49,7 @@ Publication complete: Pages deployment succeeded for 69b1e9bc6f121688392ed427ef9
 ## Next work
 
 No further feature work is authorised within this reduced-credit push. The user asked for rapid publication and minimal playtesting. Stop additional tours. If later bug reports arrive, fetch main first and use focused checks. Existing runtime limits remain documented above, including the unplayed new reward combat effects and the TV runtime check.
+
+## Latest requested timing adjustment
+
+The user requested eight seconds for the Blok quote. Commit 321f9b62cfdfa492b7f67dd6be4cac58102fb522 is pushed and verified on main. The quote wait changes from 140 to 280 tics, shared by both endings. The 88-tic blackout, title return and music remain intact. Archive validation confirms exactly one member changed and every other member is byte-identical to the live secret-room release. No additional playthrough was performed for this one-constant change, respecting the reduced-credit testing request. Pages deployment and the public core hash are the remaining publication check.

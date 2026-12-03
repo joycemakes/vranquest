@@ -492,7 +492,7 @@ class VrkHandler : EventHandler
 			NarStop(); VoiceStop(); scVoicePending = "";
 			scStill = ""; scSpeaker = ""; scCardKey = "";
 			scMode = cmd == "finalquote" ? 7 : 8;
-			scWait = scMode == 7 ? 140 : 88;
+			scWait = scMode == 7 ? 280 : 88;
 			scText = scMode == 7 ? StringTable.Localize("$" .. arg) : "";
 			if (scMode == 7) S_ChangeMusic("VREND");
 			Console.PrintfEx(PRINT_NONOTIFY,"VRKENDING %s at=%d duration=%d",cmd,level.maptime,scWait);

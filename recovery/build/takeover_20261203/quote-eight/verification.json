@@ -1,0 +1,13 @@
+{
+  "base_main": "69b1e9bc6f121688392ed427ef9b8b116446c590",
+  "quote_seconds": 8,
+  "quote_tics": 280,
+  "blackout_tics": 88,
+  "changed_members": [
+    "zscript/vrk_handler.zs"
+  ],
+  "size": 35170067,
+  "sha256": "826931e9c004eaa262addf2ca08c7a76da30e9ed4766117a7bdb4ca335879e2d",
+  "archive_integrity": true,
+  "other_members_unchanged": true
+}
