@@ -50,6 +50,7 @@ class MyClass {
         document.getElementById('btnSettings').addEventListener('click', () => this.openSettings());
         document.getElementById('btnFullScreen').addEventListener('click', () => this.toggleFullscreen());
         this.setupFullscreenControls();
+        this.setupControlPrompts();
         document.getElementById('btnNewGame').addEventListener('click', () => location.reload());
         document.getElementById('btnZoomOut').addEventListener('click', () => this.zoomOut());
         document.getElementById('btnZoomIn').addEventListener('click', () => this.zoomIn());
@@ -88,6 +89,7 @@ class MyClass {
         // thrash the DOM (DOM logging was a real perf problem during gameplay).
         console.log(text);
         this.observeFullscreenHint(text);
+        this.observeControlPrompts(text);
         // VRANAK crash recorder: keeps the last lines the engine printed and saves them when something fatal shows up
         try { if (window.vrkCrashNote) window.vrkCrashNote(text); } catch (e) { /* never let the recorder break the game */ }
         // VRANQUEST arcade bridge (dev10): marker lines open a mini-game over the canvas
@@ -874,6 +876,91 @@ class MyClass {
             cur += '/' + part;
             try { FS.mkdir(cur); } catch (e) { /* EEXIST is fine */ }
         }
+    }
+
+    setupControlPrompts() {
+        this.controlCards = [
+            {id: 'use', keys: ['KeyE'], ms: 10000, alt: 'Press E to use objects and talk.'},
+            {id: 'arsenal', keys: ['KeyI'], ms: 10000, alt: 'Press I to open the Arsenal and read how to play.'},
+            {id: 'view', keys: ['KeyV'], ms: 10000, alt: 'Press V to switch to third-person view.'},
+            {id: 'move', keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], ms: 8000, alt: 'WASD moves. The mouse looks around.'},
+            {id: 'jump', keys: ['Space'], ms: 8000, alt: 'Press Space to jump.'},
+            {id: 'punch', keys: [], ms: 8000, alt: 'Click to punch. Hold for a heavier swing.'},
+            {id: 'ring', keys: ['KeyQ'], ms: 10000, alt: 'Hold Q to choose a weapon or spell. Release Q to select.'},
+            {id: 'breathe', keys: ['KeyR'], ms: 10000, manual: true, alt: 'Hold R and stand still to breathe and recover Focus.'}
+        ];
+        this.controlSeen = new Set();
+        try { this.controlSeen = new Set(JSON.parse(sessionStorage.getItem('vrk:control-tips:v1') || '[]')); } catch (e) {}
+        this.controlQueue = []; this.controlCurrent = null;
+        this.controlReview = false; this.controlBlurred = false; this.controlMenuPaused = false;
+        this.controlNextAt = 0; this.controlLastTick = performance.now();
+        document.getElementById('btnControls').addEventListener('click', () => {
+            this.hideFullscreenHint(); this.controlMenuPaused = false; this.controlReview = true;
+            this.controlQueue = this.controlCards.slice(); this.controlCurrent = null; this.controlNextAt = 0;
+            document.getElementById('controlPrompt').hidden = true;
+            this.canvas.focus(); this.tickControlPrompts();
+        });
+        for (const id of ['dismissControlPrompt', 'nextControlPrompt'])
+            document.getElementById(id).addEventListener('click', () => { this.finishControlPrompt(); this.canvas.focus(); });
+        for (const id of ['btnControls', 'dismissControlPrompt', 'nextControlPrompt']) {
+            const control = document.getElementById(id);
+            for (const event of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click'])
+                control.addEventListener(event, e => e.stopPropagation());
+        }
+        window.addEventListener('blur', () => { this.controlBlurred = true; });
+        window.addEventListener('focus', () => { this.controlBlurred = false; });
+        window.addEventListener('keydown', e => {
+            if (e.repeat || e.target !== this.canvas) return;
+            if (this.controlCurrent && this.controlCurrent.keys.includes(e.code)) this.finishControlPrompt();
+            if (e.code === 'Escape' || e.code === 'Backquote') this.controlMenuPaused = !this.controlMenuPaused;
+            else if (['KeyI', 'KeyJ', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F10'].includes(e.code)) this.controlMenuPaused = true;
+        }, true);
+        this.canvas.addEventListener('mousedown', e => {
+            if (e.button === 0 && this.controlCurrent && this.controlCurrent.id === 'punch') this.finishControlPrompt();
+        });
+        this.controlInterval = setInterval(() => this.tickControlPrompts(), 250);
+    }
+
+    observeControlPrompts(text) {
+        if (typeof text !== 'string') return;
+        const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
+        const map = /(?:^|\n)(MAP\d{2})\s+-\s/.exec(clean);
+        if (!map) return;
+        this.controlMap = map[1]; this.controlMenuPaused = false;
+        if (this.controlMap === 'MAP01' && !this.controlCurrent && !this.controlQueue.length) {
+            this.controlQueue = this.controlCards.filter(card => !card.manual && !this.controlSeen.has(card.id));
+            this.controlNextAt = performance.now() + 1800;
+        } else if (this.controlMap !== 'MAP01' && !this.controlReview) {
+            this.controlQueue = []; this.controlCurrent = null;
+            document.getElementById('controlPrompt').hidden = true;
+        }
+    }
+
+    finishControlPrompt() {
+        if (this.controlCurrent) {
+            this.controlSeen.add(this.controlCurrent.id);
+            try { sessionStorage.setItem('vrk:control-tips:v1', JSON.stringify([...this.controlSeen])); } catch (e) {}
+        }
+        this.controlCurrent = null; this.controlNextAt = performance.now() + 3000;
+        document.getElementById('controlPrompt').hidden = true;
+    }
+
+    tickControlPrompts() {
+        const now = performance.now(), elapsed = Math.min(1000, now - this.controlLastTick);
+        this.controlLastTick = now;
+        const panel = document.getElementById('controlPrompt');
+        const paused = this.controlBlurred || document.hidden || this.controlMenuPaused ||
+            !document.getElementById('fullscreenHint').hidden ||
+            !!document.querySelector('iframe[title="mini-game"]');
+        if (paused) { panel.hidden = true; return; }
+        if (!this.controlCurrent) {
+            if (now < this.controlNextAt || !this.controlQueue.length) return;
+            this.controlCurrent = this.controlQueue.shift(); this.controlRemaining = this.controlCurrent.ms;
+            const img = document.getElementById('controlPromptImage');
+            img.src = 'prompts/' + this.controlCurrent.id + '.png'; img.alt = this.controlCurrent.alt;
+        } else this.controlRemaining -= elapsed;
+        if (this.controlRemaining <= 0) { this.finishControlPrompt(); return; }
+        panel.hidden = false;
     }
 
     setupFullscreenControls() {

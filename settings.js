@@ -32,6 +32,11 @@ function postLoad() {
     };
 
     window["myApp"].gzDoomIniHook = function (text) {
+        // Remove the gameplay automap key in fresh and saved configurations.
+        // Browser Tab navigation between HTML controls remains available.
+        text = text.replace(/^Tab=.*$/gmi, 'Tab=');
+        // Retire only the former phone shortcut, preserving custom G bindings.
+        text = text.replace(/^G=[ \t]*"?vrkhot_call"?[ \t]*\r?$/gmi, 'G=');
         // b10 (dev16): with the sharper pictures, crisp texture filtering (6), for returning players too
         if (window.VRK_HIRES_ON) text = text.replace(/^gl_texture_filter=\d+\r?$/m, 'gl_texture_filter=6');
         // b12 (QA2: pick-up and notify captions 7-12 px): the engine's notify text twice its default size
