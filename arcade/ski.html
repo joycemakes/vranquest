@@ -3,33 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The last run out of Scandinavia</title>
+<title>The Punany Programme</title>
 <style>
 @font-face{font-family:VPX;src:url('font/vpx-arcade.ttf')}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#102131;color:#f5f2d5}
-body{min-height:100vh;display:grid;place-items:center;font:clamp(14px,2.9vh,25px) VPX,monospace}
-main{width:min(100%,164vh);border:2px solid #6f929e;background:#172e3b}
-header,footer{display:flex;align-items:center;gap:.6em;padding:.38em .7em}
+body{min-height:100vh;display:grid;place-items:center;font:clamp(14px,2.4vh,23px) VPX,monospace}
+main{width:min(100%,160vh);border:2px solid #6f929e;background:#172e3b}
+header,footer,.readouts{display:flex;align-items:center;gap:.6em;padding:.38em .7em}
 header{justify-content:space-between;color:#f4d18e}
-h1{font:inherit;font-size:1.2em;margin:0}#distance{white-space:nowrap}
+h1{font:inherit;font-size:1.12em;margin:0}#distance{white-space:nowrap;font-size:.86em}
+.readouts{justify-content:space-between;font-size:.84em;background:#102633;color:#c6e1eb}
+.reward{margin:0;padding:.3em .7em;font-size:.75em;color:#d9d4b0}
 progress{display:block;appearance:none;border:0;border-radius:0;width:100%;height:4px;background:#527385;color:#ffcf83}
 progress::-webkit-progress-bar{background:#527385}progress::-webkit-progress-value{background:#ffcf83}progress::-moz-progress-bar{background:#ffcf83}
-canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}
-footer{min-height:3em;border-top:2px solid #7497a2;justify-content:space-between}
-#hint{flex:1;line-height:1.15}#keys{display:flex;gap:.35em}
-button{font:inherit;color:inherit;background:#234556;border:1px solid #a4bbbf;padding:.28em .55em;touch-action:none}
-#start,#replay{color:#ffe3a4;background:#385157}button[hidden]{display:none}button:disabled{opacity:.6}
-button:focus-visible{outline:2px solid #ffcf83;outline-offset:2px}
-@media(max-width:550px){body{font:16px VPX,monospace}header,footer{flex-wrap:wrap}#hint{flex-basis:100%}h1{font-size:1em}#keys{margin-left:auto}button{min-height:36px}}
+.slope-frame{position:relative}canvas{display:block;width:100%;image-rendering:pixelated;touch-action:none}
+footer{min-height:3.6em;border-top:2px solid #7497a2;justify-content:space-between}
+#hint{flex:1;line-height:1.25}#keys{display:flex;gap:.35em}
+button{font:inherit;color:inherit;background:#234556;border:1px solid #a4bbbf;padding:.28em .55em;touch-action:none;cursor:pointer}
+#start,#replay{color:#ffe3a4;background:#385157}[hidden]{display:none!important}button:disabled{opacity:.6;cursor:default}
+button:focus-visible,canvas:focus-visible{outline:2px solid #ffcf83;outline-offset:-2px}
+#paused{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#102131df;gap:.8em;padding:1em}
+#paused strong{font-size:1.7em;color:#ffdf9c}#paused p{margin:0;line-height:1.4}
+@media(max-width:650px){body{font:14px VPX,monospace}header,footer{flex-wrap:wrap}#hint{flex-basis:100%}h1{font-size:1em}#keys{margin-left:auto}button{min-height:36px}}
 </style>
 </head>
 <body><main>
-<header><h1>Undisclosed Location: Scandinavia</h1><span id="distance">480 m to the bus</span></header>
-<progress id="progress" value="0" max="480" aria-label="Distance skied"></progress>
-<canvas id="slope" width="960" height="456" aria-label="Vran skis downhill with Punany in pursuit"></canvas>
+<header><h1 id="route">The Punany Programme</h1><span id="distance">Loading the slope</span></header>
+<div class="readouts"><span id="pressure">Coached run</span><span id="score">Gold flags: 0</span><button id="pause" disabled aria-pressed="false">Pause (P)</button></div>
+<p class="reward">First completion: +1 Focus rank. Each rank restores 1 Focus every 2 seconds (maximum 3 ranks).</p>
+<progress id="progress" value="0" max="2800" aria-label="Distance skied"></progress>
+<div class="slope-frame">
+<canvas id="slope" width="960" height="456" tabindex="0" aria-label="Vran skis downhill"></canvas>
+<section id="paused" hidden aria-label="Skiing paused"><strong>Paused</strong><p>A/D or arrows to turn. Space to jump.<br>Gold flags reward a clean line. Blue signs save your progress.</p><button id="resume">Resume (P)</button></section>
+</div>
 <footer>
-<span id="hint" role="status">Ski to the bus. Carve with A/D or the arrows. Space jumps red traps.</span>
+<span id="hint" role="status">Loading the slope artwork.</span>
 <button id="start" disabled>Push off</button><button id="replay" hidden>Ski again</button>
 <div id="keys"><button id="left" aria-label="Steer left">&#9664;</button><button id="jump">Jump</button><button id="right" aria-label="Steer right">&#9654;</button></div>
 </footer></main>

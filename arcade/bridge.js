@@ -26,9 +26,9 @@
     const P = new URLSearchParams(location.search);
     // form: the Quebec queue-number form (Jeff and the ticket machine); ski: the Scandinavia ski chase after Jake's
     // farewell in MAP03 (both from the ChatGPT handoff of 2 December 2026, merged by dev30)
-    const PAGES = {aim: 'beam', beam: 'beam', bear: 'bear', paws: 'paws', desk: 'desk', form: 'form', ski: 'ski'};   // paws: a bear has him pinned
+    const PAGES = {aim: 'beam', beam: 'beam', bear: 'bear', paws: 'paws', desk: 'desk', form: 'form', ski: 'ski', chase: 'chase'};   // paws: a bear has him pinned
     // the overlay's own last-resort close, per game (the mod's VrkWebArcade timeout is 300 s for form, 180 s for ski)
-    const WATCHDOG_FOR = {form: 305000, ski: 185000};
+    const WATCHDOG_FOR = {form: 305000, ski: 305000, chase: 305000};
     // dev30: beam.html now picks its picture and cup by target (minigames/HANDOVER.md "Beam targets"), so the bridge
     // passes hole (kept for the page's result) and an explicit target. The mod's words:
     //   passport (the Passport Office, po_scenes)  jeff (Quebec, pq_handler)  editor (Toronto, p5_scenes)
@@ -56,6 +56,7 @@
     const CLOSE_DELAY_MS = 3500;  // the game's closing line stays on screen this long after its result message
 
     let frame = null, current = null, watchdog = 0;
+    let endingControls = [];
     const misses = new Map();
 
     function campaignResult(result)
@@ -82,6 +83,18 @@
         if (typeof text !== 'string' || text.indexOf('VR') < 0) return;
         // the engine's console lines carry terminal colour and cursor codes (ESC[...m, ESC 7, ESC 8): take them out
         const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
+        if (/VRKENDING (?:finalquote|blackout) /.test(clean) && endingControls.length === 0)
+        {
+            endingControls = ['btnFullScreen', 'btnControls', 'controlPrompt', 'fullscreenHint']
+                .map(id => document.getElementById(id)).filter(Boolean)
+                .map(node => ({node, visibility: node.style.visibility}));
+            endingControls.forEach(({node}) => { node.style.visibility = 'hidden'; });
+        }
+        if (clean.includes('P6DBG the end: credits shown'))
+        {
+            endingControls.forEach(({node, visibility}) => { node.style.visibility = visibility; });
+            endingControls = [];
+        }
         const m = /(?:^|[^\w-])(?:VRKARCADE|VRQ_MINIGAME)\s+(\S+)(?:\s+(\S+))?(?:\s+([1-5]))?\s*$/.exec(clean);
         if (!m) return;
         if (m[1] === 'close') { log('engine gave up waiting: closing'); close(); return; }
@@ -176,6 +189,14 @@
     {
         if (!frame || e.source !== frame.contentWindow) return;      // only the overlay we opened
         const d = e.data;
+        if (d && d.type === 'vrq-minigame-heartbeat' && current && !current.answered &&
+            ['ski', 'chase'].includes(current.game) && d.game === current.game)
+        {
+            clearTimeout(watchdog);
+            watchdog = setTimeout(() => { log('mini-game stopped responding'); close(); }, WATCHDOG_FOR[current.game]);
+            press('F16', 127);
+            return;
+        }
         if (!d || (d.type !== 'vrq-minigame' && d.type !== 'vrk-arcade')) return;
         if (current && current.answered) return;                    // the first answer counts
         if (!Object.hasOwn(RESULTS, d.result)) return;
