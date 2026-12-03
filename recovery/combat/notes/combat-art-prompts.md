@@ -33,3 +33,15 @@ Twelve distinct achievement badges for a richly painted pixel-art fantasy game. 
 ## K prompt
 
 A compact landscape illustrated tutorial card for VRANQUEST, a 1990s pixel-art fantasy action game. Dark brown parchment plaque with a thin ornate antique gold frame. At left a large ivory keyboard keycap marked K. At right an illustration of two bare adult hands with dark wristbands gripping a wooden wizard staff angled downwards, a tiny golden impact spark, no other person or injury. Crisp chunky gold pixel lettering, exactly these words: top 'PRESS K'; middle 'FINISH A DOWNED FOE'; bottom smaller 'BRUTALITY + SADISM UP'; final line 'MERCY DOWN'. Four lines clear, large and correctly spelled. Restrained pixel art, strong contrast, no other text. Entire card visible with outer margin. Opaque dark card background.
+
+
+## Saved project assets
+
+- `C:/Users/User/Desktop/Vranak/art/raw/ENEMY_TACTIC_ICONS.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/ENEMY_ARCANE_CHARGE.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/FINISH_FISTS.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/FINISH_BLADE.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/FINISH_GUN.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/FINISH_STAFF.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/ACHIEVEMENT_BADGES.png`
+- `C:/Users/User/Desktop/Vranak/art/raw/PROMPT_FINISH.png`

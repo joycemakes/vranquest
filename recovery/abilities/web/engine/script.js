@@ -886,7 +886,7 @@ class MyClass {
             {id: 'move', keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], ms: 8000, alt: 'WASD moves. The mouse looks around.'},
             {id: 'jump', keys: ['Space'], ms: 8000, alt: 'Press Space to jump.'},
             {id: 'punch', keys: [], ms: 8000, alt: 'Click to punch. Hold for a heavier swing.'},
-            {id: 'ring', keys: ['KeyQ'], ms: 10000, alt: 'Hold Q to choose a weapon or spell. Release Q to select.'},
+            {id: 'ring', keys: ['KeyQ'], ms: 10000, manual: true, alt: 'After the cinema, hold Q to choose a weapon or spell. Release Q to select.'},
             {id: 'finish', keys: ['KeyK'], ms: 10000, manual: true, alt: 'Press K to finish a nearby knocked-down enemy. Raises Brutality and Sadism; lowers Mercy.'},
             {id: 'breathe', keys: ['KeyR'], ms: 10000, manual: true, alt: 'Hold R and stand still to breathe and recover Focus.'}
         ];
