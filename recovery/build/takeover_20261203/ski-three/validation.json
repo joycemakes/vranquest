@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "stats": [
+    {
+      "route": "training",
+      "metres": 1800,
+      "obstacles": 31,
+      "rows": 25,
+      "checkpoints": [
+        360,
+        720,
+        1080,
+        1440
+      ],
+      "goldFlags": 10,
+      "minimumClearPositions": 17,
+      "keyboardSeconds": 60.2,
+      "contacts": 0,
+      "catches": 0
+    },
+    {
+      "route": "proving",
+      "metres": 2400,
+      "obstacles": 68,
+      "rows": 50,
+      "checkpoints": [
+        480,
+        960,
+        1440,
+        1920
+      ],
+      "goldFlags": 15,
+      "minimumClearPositions": 19,
+      "keyboardSeconds": 80.1,
+      "contacts": 0,
+      "catches": 0
+    },
+    {
+      "route": "escape",
+      "metres": 2800,
+      "obstacles": 95,
+      "rows": 65,
+      "checkpoints": [
+        560,
+        1120,
+        1680,
+        2240
+      ],
+      "goldFlags": 20,
+      "minimumClearPositions": 17,
+      "keyboardSeconds": 97.7,
+      "contacts": 0,
+      "catches": 0
+    }
+  ],
+  "checked": [
+    "deterministic courses",
+    "grounded path with safety margin",
+    "checkpoint clearings",
+    "actual steering physics",
+    "collision and jump rules",
+    "pause and blur",
+    "third-retry assist",
+    "completion only after finish",
+    "single route-specific result",
+    "legacy alias",
+    "asset-failure recovery",
+    "art asset files",
+    "paused heartbeat",
+    "all 15 scenery sections render with finite geometry",
+    "bus only on escape"
+  ]
+}

@@ -1,0 +1,172 @@
+[enu default]
+
+// VRANQUEST, the Doom pass (dev12, 2 December 2026): the arsenal, magic, the Basement (MAP12) and the test arena.
+// Lines with a NAME: get a speech box; Jake's lines are in his own register (reference\17 How Jake speaks.md):
+// short, Okay so, dude, Sick, Magic is not real. Every line here was written for this pass (dev12/voice/lines.json).
+
+DP_MAPNAME = "Jake's Basement";
+DP_ARENANAME = "Test Arena";
+
+// ---------------------------------------------------------------- weapons, ammunition, pick-ups
+DP_TAG_KNIFE = "Carving knife";
+DP_TAG_CLEAVER = "Cleaver";
+DP_TAG_CHAINSAW = "Chainsaw";
+DP_TAG_NAILGUN = "Nail gun";
+DP_TAG_PISTOL = "Pistol";
+DP_TAG_SHOTGUN = "Shotgun";
+DP_TAG_RIFLE = "Hunting rifle";
+DP_TAG_SMG = "Submachine gun";
+DP_TAG_MORTAR = "Fireworks mortar";
+DP_AMMO_NAILS = "Nails";
+DP_AMMO_BULLETS = "Bullets";
+DP_AMMO_SHELLS = "Shells";
+DP_AMMO_FIREWORKS = "Fireworks";
+DP_AMMO_FUEL = "Fuel";
+DP_GOT_KNIFE = "A carving knife. Sharp end forward.";
+DP_GOT_CLEAVER = "A cleaver.";
+DP_GOT_CHAINSAW = "A chainsaw!";
+DP_GOT_NAILGUN = "A nail gun.";
+DP_GOT_PISTOL = "A pistol.";
+DP_GOT_SHOTGUN = "A shotgun.";
+DP_GOT_RIFLE = "A hunting rifle.";
+DP_GOT_SMG = "A submachine gun.";
+DP_GOT_MORTAR = "A fireworks mortar. Happy Canada Day.";
+DP_GOT_NAILS = "A box of nails.";
+DP_GOT_BULLETS = "Bullets.";
+DP_GOT_SHELLS = "Shotgun shells.";
+DP_GOT_FIREWORKS = "Firework shells.";
+DP_GOT_FUEL = "A can of fuel.";
+DP_GOT_FOCUS = "Focus.";
+DP_GOT_SHARD = "A blue shard. Focus.";
+DP_FOCUS = "Focus";
+DP_TAG_THUG = "Thug";
+DP_TAG_FOEPISTOL = "Protection officer";
+DP_TAG_FOESMG = "Tower security";
+DP_TAG_FOERIOT = "Riot police";
+DP_TAG_DUMMY = "Training dummy";
+DP_OB_FOE = "Vran was put down.";
+
+// ---------------------------------------------------------------- spells
+DP_SPELL_SPARK = "Spark Fist";
+DP_SPELL_BEAM = "Force Lightning";
+DP_SPELL_ICE = "Ice Bolt";
+DP_SPELL_EMBER = "Ember";
+DP_SPELL_STORM = "Storm";
+DP_SPELL_WORD = "Telekinesis";
+DP_SPELL_CORRECTION = "The Correction";
+DP_NO_FOCUS = "Not enough Focus. Hold R and breathe.";
+DP_NO_CORRECTION = "The Correction is spent for this fight.";
+DP_NOSEBLEED = "Nosebleed.";
+
+// ---------------------------------------------------------------- the drill
+DP_DRILL_KEY = "Hold Q, point at this spell, let go. Then click at the dummies.";
+DP_DRILL_KEY_SPARK = "Press 1, then punch the dummies";
+DP_DRILL_COUNT = "%d of 3";
+
+// ---------------------------------------------------------------- the Basement
+DP_PROMPT_DOOR = "E: the door";
+DP_PROMPT_BED = "E: the camp bed";
+DP_PROMPT_WEIGHTS = "E: the weights bench";
+DP_PROMPT_EMAILS = "E: the emails";
+DP_PROMPT_SHEET = "E: the Programme";
+DP_LOOK_EMAILS = "Every email I have ever sent, printed. Jake highlighted the bits he calls evidence.";
+DP_LOOK_BED = "My bed. Six to eight weeks, he said.";
+DP_LOOK_WEIGHTS = "Jake's weights. I am not allowed to touch them.";
+DP_OBJ_JAKE = "Jake is teaching your next spell. Listen to the lesson.";
+DP_OBJ_DRILL = "Learn the new spell: cast it at the training dummies.";
+DP_OBJ_FREE = "Practise on the dummies. The Programme sheet (E) shows your ranks. E on the door when you are ready to go.";
+DP_OBJ_ARENA = "Test arena: %d left";
+DP_SHEET_TITLE = "THE PUNANY PROGRAMME";
+DP_SHEET_SPELL = "Spell";
+DP_SHEET_RANK = "Rank";
+DP_SHEET_KILLS = "Kills";
+DP_SHEET_NEXT = "Next rank";
+DP_SHEET_TOGO = "%d more";
+DP_SHEET_TOP = "Top rank";
+DP_SHEET_ONCE = "Once a fight";
+DP_SHEET_LATER = "Not taught yet";
+DP_SHEET_FOOT = "Rank II at 25 kills. Rank III at 75. E to close.";
+DP_CARD_VISIT1 = "JAKE'S BASEMENT: WEEK ONE\n\nAfter the trouble at the house, Jake has given you a place to stay and train. Learn Ember, then use the door to continue.";
+DP_CARD_VISIT2 = "JAKE'S BASEMENT: WEEK THREE\n\nYour Letter was intercepted in Quebec. Learn Storm before going there to reclaim it.";
+DP_CARD_VISIT3 = "JAKE'S BASEMENT: WEEK FIVE\n\nLearn telekinesis before meeting Lexie at the Toronto magazine tower. She can help you confront its Editor.";
+DP_CARD_VISIT4 = "JAKE'S BASEMENT: WEEK EIGHT\n\nYour letters have reached the Prime Minister. Learn The Correction, then travel to Parliament in Ottawa.";
+VRK_NAR_DP_CLOAK = "A grey cloak and a good stick. I was a wizard now. A junior one. In a basement.";
+
+// ---- first visit (after The Gathering): Ember
+DP_J_HELLO1 = "JAKE: Okay. Welcome to the basement, dude.";
+DP_J_HELLO2 = "JAKE: This is the Punany Programme. Six to eight weeks. You sleep on the camp bed.";
+DP_J_HELLO3 = "JAKE: Weights are mine. Emails are evidence. Don't touch either.";
+DP_V_HELLO = "VRAN: I have things to learn from you. Absolutely.";
+DP_J_HELLO4 = "JAKE: I don't think you should have admitted it.";
+DP_J_EMBER1 = "JAKE: Okay, so. Ember. Fire out of your hand.";
+DP_J_EMBER2 = "JAKE: I don't think magic is real. You do it anyway. That's the Programme, dude.";
+DP_J_EMBER3 = "JAKE: Q, then fire. Burn the dummy.";
+DP_J_EMBER4 = "JAKE: Sick. You set a dummy on fire. Best thing you've done in your life.";
+DP_J_EMBER5 = "JAKE: Kill twenty-five dudes with it and it gets better. Seventy-five, better again. Go.";
+
+// ---- second visit (before Quebec): the cloak and the Oak Staff, then Storm
+DP_J_V2_1 = "JAKE: Okay. Week three. You smell like the camp bed, dude.";
+DP_J_V2_2 = "JAKE: Stand up straight. No. Straighter.";
+DP_J_CLOAK1 = "JAKE: This is a cloak. It's grey. Junior wizard grey.";
+DP_J_CLOAK2 = "JAKE: And the Oak Staff. A good stick. My second best stick, dude.";
+DP_J_CLOAK3 = "JAKE: You point it at people now, not your hand. Your hand is embarrassing.";
+DP_V_CLOAK = "VRAN: It's beautiful.";
+DP_J_CLOAK4 = "JAKE: It's a stick, dude. Put the cloak on.";
+DP_J_STORM1 = "JAKE: Storm. Lightning. It jumps from one idiot to the next idiot.";
+DP_J_STORM2 = "JAKE: Like a rumour, but it kills them.";
+DP_J_STORM3 = "JAKE: Point the stick. Q, fire. Chain the dummies.";
+DP_J_STORM4 = "JAKE: Sick. Five dudes, one bolt.";
+DP_J_STORM5 = "JAKE: Get good and it's ten. You're not good. Yet.";
+
+// ---- third visit (before Toronto): The Word
+DP_J_V3_1 = "JAKE: Week five. You're still here. That's funny, dude.";
+DP_J_V3_2 = "JAKE: Today you move people with your mind.";
+DP_J_WORD1 = "JAKE: Telekinesis. Hold someone up with your mind.";
+DP_J_WORD2 = "JAKE: Move your aim and they move with it.";
+DP_J_WORD3 = "JAKE: Hold fire to grab. Let go to drop. Right-click to throw.";
+DP_J_WORD4 = "JAKE: Okay, so they flew. Sick.";
+DP_J_WORD5 = "JAKE: Throw them into someone else. Or drop them into a pit.";
+
+// ---- last visit (before Ottawa): the Archmage's robes, then The Correction
+DP_J_V4_1 = "JAKE: Week eight. Last week in the basement, dude.";
+DP_J_V4_2 = "JAKE: Don't cry. I haven't cried in fourteen years.";
+DP_J_ROBES1 = "JAKE: The robes. Archmage. I bought them online. They were expensive, dude.";
+DP_J_ROBES2 = "JAKE: Put them on. Don't make it weird.";
+DP_V_ROBES = "VRAN: I'm the Archmage.";
+DP_J_ROBES3 = "JAKE: You're the Archmage of my basement. Don't get grandiose.";
+DP_J_ROBES4 = "JAKE: Actually, get grandiose. Grandiose guys make shit happen.";
+DP_J_CORR1 = "JAKE: The Correction. Everything in front of you is unmade.";
+DP_J_CORR2 = "JAKE: Once a fight. Don't waste it on a guy with a stapler, dude.";
+DP_J_CORR3 = "JAKE: Q, fire. Unmake the dummies.";
+DP_J_CORR4 = "JAKE: What? They're gone. That's the craziest thing I've seen in my life.";
+DP_J_CORR5 = "JAKE: Now go to Ottawa and correct the whole country, dude.";
+
+// ---- a drill anywhere else (Jake's generic words)
+DP_J_ANY1 = "JAKE: Okay. New one. Do it at the dummy.";
+DP_J_ANY2 = "JAKE: Q, then fire. Three times. Let's go.";
+DP_J_ANY3 = "JAKE: Sick. Again tomorrow.";
+
+// ---- talking to him in free practice
+DP_J_TALK1 = "JAKE: Breathe. Hold R, stand still. Focus comes back. It's chemistry, dude.";
+DP_J_TALK2 = "JAKE: I eat beef twice a day. That's why I don't need magic.";
+DP_J_TALK3 = "JAKE: Read the sheet on the wall. Ranks come from kills. Not from feelings.";
+DP_J_TALK4 = "JAKE: What do you want? Practise.";
+DP_J_NOTYET = "JAKE: Where are you going? We're not done, dude.";
+
+// ---- his word on a spell that has ranked up since the last visit
+DP_J_RANK_SPARK_2 = "JAKE: Spark Fist Two. It jumps now. Like you when the phone rings.";
+DP_J_RANK_SPARK_3 = "JAKE: Spark Fist Three. Thunder when you punch. That's sick, dude.";
+DP_J_RANK_BEAM_2 = "JAKE: Force Lightning Two. Goes through a whole line. Watch your health.";
+DP_J_RANK_BEAM_3 = "JAKE: Force Lightning Three. Hits harder. Still takes your health.";
+DP_J_RANK_ICE_2 = "JAKE: Ice Bolt Two. It splits. Like my attention when you talk.";
+DP_J_RANK_ICE_3 = "JAKE: Ice Bolt Three. Hold it. Blizzard. Whole crowd on ice, dude.";
+DP_J_RANK_EMBER_2 = "JAKE: Ember Two. The floor burns now. Don't stand on it.";
+DP_J_RANK_EMBER_3 = "JAKE: Ember Three. Meteor. You throw it high and they all go. Sick.";
+DP_J_RANK_STORM_2 = "JAKE: Storm Two. Ten dudes. And they stand there twitching.";
+DP_J_RANK_STORM_3 = "JAKE: Storm Three. You make a cloud and it follows them. Like a little dog.";
+DP_J_RANK_WORD_2 = "JAKE: Telekinesis Two. You can hold longer and throw harder.";
+DP_J_RANK_WORD_3 = "JAKE: Telekinesis Three. Longer holds. Bigger impacts.";
+DP_J_RANK_CORRECTION_2 = "JAKE: The Correction Two. Twice a fight. Don't get grandiose.";
+DP_J_RANK_CORRECTION_3 = "JAKE: The Correction Three. Three times a fight. Okay. Get grandiose.";
+
+DP_DRILL_KEY_TK = "Hold fire to grab and move with your aim. Release to drop. Right-click throws.";

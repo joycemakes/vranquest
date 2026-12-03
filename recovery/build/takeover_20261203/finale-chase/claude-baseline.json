@@ -1,0 +1,21 @@
+{
+  "main": "eb91e4365338fa856dc00d859e8f09ed9c1876cc",
+  "files": {
+    "vranak_releasebase.pk3": {
+      "size": 34338984,
+      "sha256": "285189b2bb2a863a604e0108ab2d87f90b1135356e9be0b7a2a7fc69d91b32ec"
+    },
+    "vranak_releasebase_art.pk3": {
+      "size": 57084587,
+      "sha256": "823a6f691eb70e9636d2adb563fceb14b80c8eb8f796689ec66bfe95797645fa"
+    },
+    "vranak_releasebase_gfx.pk3": {
+      "size": 68283729,
+      "sha256": "baa0a9bbf57392704d8fb2912628b4bdd1cd82e20c0f80880c3f770b12cea601"
+    },
+    "vranak_releasebase_hires.pk3": {
+      "size": 49358932,
+      "sha256": "79b3e1bb32e6347eb64550b82b2acfc4ec10f2a4b095b170672685fa1b22863e"
+    }
+  }
+}

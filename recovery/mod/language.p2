@@ -1,0 +1,278 @@
+[enu default]
+
+// VRANQUEST Part 2, The Blue Light (dev2). A second LANGUAGE lump: the engine merges every lump named LANGUAGE.
+// Lines are exactly as written in DESIGN.md "Part 2 in full"; no quotation marks on screen.
+
+VRK2_MAPNAME = "The Blue Light";
+
+// ---- the travel map
+VRK2_MAP_LOWER = "THE LOWER MAINLAND";
+VRK2_MAP_CANADA = "CANADA";
+VRK2_MAP_KEYS = "Arrows / WASD: move   E: choose   Space: the other map";
+VRK2_MAP_KEYS1 = "Arrows / WASD: move   E: choose";
+VRK2_MAP_GO = "E: go there.";
+VRK2_MAP_STAY = "You are here. E: stay.";
+VRK2_MAP_BACK = "E: back to the Lower Mainland.";
+VRK2_MAP_NOTBUILT = "Open now. Nothing built there yet.";
+VRK2_MAP_JUSTLEFT = "I've just come from there. Home first.";
+VRK2_MAP_BEAMING = "A MIND BEAM";
+VRK2_MAP_APPEARED = "A new place on the map:";
+VRK2_MAP_OFFEDGE = "Off the edge of the map.";
+
+VRK2_PLACE_PENINSULA = "The Peninsula";
+VRK2_PLACE_CITY = "The City";
+VRK2_PLACE_CRESCENT = "Crescent Beach";
+VRK2_PLACE_RAILWAY = "The Railway";
+VRK2_PLACE_NSURREY = "North Surrey";
+VRK2_PLACE_AIRPORT = "The Airport";
+VRK2_PLACE_VALLEY = "The Valley";
+VRK2_PLACE_MOUNTAINS = "The Mountains";
+VRK2_PLACE_ISLAND = "The Island";
+VRK2_PLACE_ROCKIES = "The Rockies";
+VRK2_PLACE_PRAIRIES = "The Prairies";
+VRK2_PLACE_NORTH = "The North";
+VRK2_PLACE_TORONTO = "Toronto";
+VRK2_PLACE_OTTAWA = "Ottawa";
+VRK2_PLACE_QUEBEC = "Quebec";
+VRK2_PLACE_WESTVA = "West Virginia";
+VRK2_PLACE_LOWERMAIN = "The Lower Mainland";
+VRK2_PLACE_SCANDI = "Undisclosed Location: Scandinavia";
+
+VRK2_LOCK_PENINSULA = "Home. Such as it is.";
+VRK2_LOCK_CITY = "The bus only runs from home.";
+VRK2_LOCK_CRESCENT = "I can't sleep, let alone go to the beach. The blue light first.";
+VRK2_LOCK_RAILWAY = "Not while the blue light keeps me up. I need my sleep for trains.";
+VRK2_LOCK_NSURREY = "Not until I've written to someone about the planes.";
+VRK2_LOCK_AIRPORT = "Where the flight paths are decided. A Letter first.";
+VRK2_LOCK_VALLEY = "The Valley wants a wizard. I own a hoodie.";
+VRK2_LOCK_MOUNTAINS = "The wolverine's country. Not without the cloak.";
+VRK2_LOCK_ISLAND = "The ferry. Not until the train horns are quiet.";
+VRK2_LOCK_ROCKIES = "Too far east for a man with no cloak.";
+VRK2_LOCK_PRAIRIES = "The coal train doesn't take passengers. Yet.";
+VRK2_LOCK_NORTH = "Polar bear country. Jake's animal, not mine.";
+VRK2_LOCK_TORONTO = "The magazine tower. I haven't written to the editor yet.";
+VRK2_LOCK_OTTAWA = "The Prime Minister's office. They'll send for me.";
+VRK2_LOCK_QUEBEC = "Jeff, keeper of the train horns. After the Duel with Jake.";
+VRK2_LOCK_WESTVA = "Visible. Unreachable.";
+VRK2_LOCK_LOWERMAIN = "Home ground.";
+VRK2_LOCK_SCANDI = "Jake's forest. Not yet.";
+
+// ---- the house
+VRK2_TAG_LANDLORD = "the Landlord";
+VRK2_TAG_COOK = "the Cook";
+VRK2_TAG_UNCLE = "the Uncle";
+VRK2_TAG_SON = "the Son";
+VRK2_TAG_COUSIN = "a Cousin";
+VRK2_TAG_GRAN = "the Grandmother";
+VRK2_TAG_CIVIC = "the Civic";
+VRK2_TAG_FOB = "the Uncle's key fob";
+VRK2_TAG_NOTE = "the note, in a Ziploc bag";
+VRK2_GOT_FOB = "The Uncle's key fob.";
+VRK2_GOT_TEA = "Tea.";
+VRK2_GOT_COFFEE = "His coffee.";
+VRK2_GOT_HASHBROWN = "A hash brown.";
+
+VRK2_PROMPT_MAP = "E: the map";
+VRK2_PROMPT_TRAY = "E: dinner";
+VRK2_PROMPT_BED = "E: go to bed";
+// his walls (Chris, 1 Dec 2026, his exact words)
+VRK2_PROMPT_LOOK = "E: look";
+VRK2_PIC_WOMAN = "One of the girls from Discord.";
+VRK2_PIC_BABY = "A baby picture from one of the girls from Discord. She's asked him to delete it... but to no avail.";
+VRK2_PIC_ELF = "The elf queen.";
+VRK2_PIC_AUDREY = "AUDREY: I'm not writing that down.";
+VRK2_PROMPT_NOTE = "E: write the note";
+VRK2_PROMPT_LETTER = "E: write a letter";
+VRK2_PROMPT_FENCE = "E: drop the note over the fence";
+VRK2_PROMPT_CIVIC = "E: turn the car round";
+VRK2_PROMPT_NUDGE = "E: nudge his elbow";
+VRK2_PROMPT_UNCLETALK = "E: talk to the Uncle";   // b12 (TEXT_CLARITY b)
+
+VRK2_OBJ_CHECKIN = "Audrey is on the front doorstep. Go to the front door and talk to her (E).";
+VRK2_OBJ_DINNER = "Dinner is on a tray outside your room, upstairs. Press E on it.";
+VRK2_OBJ_BED = "Go to bed. Your room, at the front.";
+VRK2_OBJ_NOTE = "Deal with the blue light.";
+VRK2_OBJ_NOTE_HINT = "Deal with the blue light. (Audrey: it's coming from next door.)";
+VRK2_OBJ_REWRITE = "The note came back. Write it again, nicer. The computer.";
+VRK2_OBJ_STEALTH = "Take the note out the back door, over the low garden wall (Space), then press E at the fence. Don't let the Grandmother see you.";
+VRK2_OBJ_SUGGEST = "Go next door and talk to the Uncle (E).";
+VRK2_OBJ_FOB = "Get the Uncle's key fob: hit the Uncle, or walk up and nudge his elbow (E).";   // dev25: cups are the cinema's only (b9 item 6 and the HUD), so hit him
+VRK2_OBJ_TURN = "Turn the Civic round: walk up to it and press E.";
+VRK2_OBJ_HOME = "Go home: back in through your own front door.";
+VRK2_OBJ_LETTER = "Write to someone who can do something about it. The computer.";
+VRK2_OBJ_DONE = "Jake is expecting you in Scandinavia. Use the bus stop (E), then choose Scandinavia.";
+VRK2_CONDUCT_NOTE = "Not entirely satisfied with your conduct.";
+VRK2_SLEEP = "SLEEP";
+VRK2_CHOOSE_HINT = "W / S or A / D: choose    E or click: that one";
+
+// ---- 1. the check-in
+VRK2_CHECK_1 = "AUDREY: Right. This week's question. How have you been sleeping?";
+VRK2_OPT_PAT = "Pat answer: Fine.";
+VRK2_OPT_GOOD = "Good answer (costs effort): It's blue light, man. I'm trying to sleep.";
+VRK2_CHECK_PAT1 = "VRAN: Fine.";
+VRK2_CHECK_PAT2 = "AUDREY: Fine. I'll put fine. Again.";
+VRK2_CHECK_GOOD1 = "VRAN: It's blue light, man. I'm trying to sleep.";
+VRK2_CHECK_GOOD2 = "AUDREY: That was a proper answer. I've run out of box.";
+VRK2_CHECK_3 = "AUDREY: They seem nice. She gave me a tub of something.";
+
+// ---- 2. dinner
+VRK2_DINNER_1 = "COOK: You did not eat.";
+VRK2_OPT_EAT = "Eat it.";
+VRK2_OPT_REFUSE = "Refuse it.";
+VRK2_DINNER_REF1 = "VRAN: I'm more interested in Persian food lately.";
+VRK2_DINNER_REF2 = "COOK: You are too thin for a wizard.";
+
+// ---- 3. three in the morning
+VRK2_CARD_3AM = "THREE IN THE MORNING";
+VRK2_BLUE_1 = "VRAN: It's blue light, man. I'm trying to sleep.";
+
+// ---- 4. the note
+VRK2_NOTE_1 = "VRAN: I chose my words carefully so as not to arouse hostility.";
+VRK2_NOTE_2 = "VRAN: Do you want your tenant to be unhappy, restless, paranoid, suspicious?";
+VRK2_PAPER_NOTE = "A note. 3 a.m.";
+VRK2_PAPER_LETTER = "A Letter.";
+VRK2_NOTE_A1 = "Dear neighbour,";
+VRK2_NOTE_A2 = "To whom it may concern,";
+VRK2_NOTE_A3 = "To the owner of the Honda Civic with the blue light,";
+VRK2_NOTE_B1 = "Has anything changed with your security light recently? It shines into my room all night.";
+VRK2_NOTE_B2 = "Your blue light shines into my room all night. Please deal with it.";
+VRK2_NOTE_B3 = "Turn the blue light off or I will turn it off for you.";
+VRK2_NOTE_C1 = "Kind regards, the tenant next door.";
+VRK2_NOTE_C2 = "Chris Wright. Awake. Again.";
+VRK2_NOTE_C3 = "Sleep well. One of us should.";
+VRK2_SON = "SON: The password is the same. No it isn't.";
+VRK2_GRAN = "GRANDMOTHER: ...";
+
+// ---- 5. the towel
+VRK2_CARD_MORNING = "MORNING";
+VRK2_TOWEL_1 = "UNCLE: I am doing my best. The wind can blow it off.";
+VRK2_TOWEL_2 = "VRAN: Just a coincidence, I'm sure.";
+VRK2_CARD_WEEK = "ONE WEEK LATER";
+
+// ---- 6. the helpful suggestion
+VRK2_SUG_1 = "VRAN: Why don't you just park the car the other way around?";
+VRK2_SUG_2 = "UNCLE: It is too much trouble to turn the car around.";
+VRK2_SUG_3 = "VRAN: Cut me some slack and help me out here, brother.";
+VRK2_SUG_4 = "UNCLE: It's my property and I can do whatever I want.";
+VRK2_COUSIN = "COUSIN: Sorry, bud. Excuse me. Sorry.";
+VRK2_TURNED = "UNCLE: ...Okay. That is fair.";
+
+// ---- 7. the folder
+VRK2_FOLDER_1 = "LANDLORD: You have left another note. We have a folder now.";
+VRK2_FOLDER_2 = "LANDLORD: Rent is due on the first. It has always been the first.";
+VRK2_RULES_TITLE = "HOUSE RULES";
+VRK2_RULE_1 = "Rent is due on the first.";
+VRK2_RULE_2 = "Shoes off at the door.";
+VRK2_RULE_3 = "Quiet after ten.";
+VRK2_RULE_4 = "No cooking in the bedrooms.";
+VRK2_RULE_5 = "The kitchen is the Cook's.";
+VRK2_RULE_6 = "Dishes washed the same day.";
+VRK2_RULE_7 = "No food to be kept on the floor.";
+VRK2_RULE_8 = "The Wi-Fi password is not to be shared.";
+VRK2_RULE_9 = "Bedroom doors to be kept closed. All of them.";
+VRK2_RULE_10 = "Notes to the neighbours go through the Landlord.";
+VRK2_RULE_11 = "Tenants shall not re-park vehicles.";
+VRK2_RULE_KO = "Tenants shall not knock out %s.";
+VRK2_RULE_KO_AGAIN = "Or any other %s.";
+VRK2_THE_COUSIN = "the Cousins";
+VRK2_THE_UNCLE = "the Uncle";
+VRK2_THE_LANDLORD = "the Landlord";
+VRK2_THE_COOK = "the Cook";
+VRK2_THE_SON = "the Son";
+VRK2_WHO_COUSIN = "Cousin";
+VRK2_WHO_UNCLE = "uncle";
+VRK2_WHO_LANDLORD = "landlord";
+VRK2_WHO_COOK = "cook";
+VRK2_WHO_SON = "son";
+
+// ---- 8. the first Letter
+VRK2_LET_WHO1 = "To: the Bylaw Office, City Hall.";
+VRK2_LET_WHO2 = "To: the Uncle, next door.";
+VRK2_LET_WHO3 = "To: the Prime Minister, Ottawa.";
+VRK2_LET_NOTUNCLE = "VRAN: He's not the authority. He's the problem.";
+VRK2_LET_TOOHIGH = "VRAN: Start with the City. Copy him in.";
+VRK2_LET_CC = "Copy: the Prime Minister, Ottawa.";
+VRK2_LET_ASK1 = "Has policy changed recently on security lights in residential driveways?";
+VRK2_LET_ASK2 = "I wish to complain about a security light in my neighbour's car.";
+VRK2_LET_ASK3 = "Do your job or I will do it for you.";
+VRK2_LET_RUDE = "VRAN: Too much. They'll send it back.";
+VRK2_LET_SIGN = "Chris Wright, Adviser to the Prime Minister (acting)";
+VRK2_LETTER_1 = "VRAN: People have far more power than they realize, if only they knew how effective a well-written letter could be.";
+
+// ---- 9. Jake rings
+VRK2_JAKE_1 = "JAKE: Dude. You live in their house and eat their food. Who is the villain here?";
+VRK2_JAKE_2 = "JAKE: That's a little grandiose of you, dude.";
+VRK2_JAKE_3 = "JAKE: Come out here. Let's hash it out.";
+VRK2_CARD_END = "NEXT: VISIT JAKE\n\nJake has invited you to his forest in Scandinavia to settle the argument face to face. Choose Scandinavia on the travel map.";
+
+// ---- Vran's narration, first person (dev2/voice/narration_p2.json; caption only until recorded)
+VRK_NAR_V2_HOME = "Home. It isn't mine. I rent a room. Board is included. That is the problem.";
+VRK_NAR_V2_HOUSE = "A brand-new house on the Peninsula. Everything in it is new except me. Audrey's on the doorstep. It's Thursday. Check-in day.";
+VRK_NAR_V2_ROOM = "My room. The couch, the computer, ten years old, both of them. Foil, sushi trays. It does not smell. People say it smells.";
+VRK_NAR_V2_KITCHEN = "The kitchen. It isn't mine either. The Cook runs it. I eat elsewhere, on principle.";
+VRK_NAR_V2_GRANNAR = "The Grandmother. She sits by the window. She sees everything. She has never once said what she saw.";
+VRK_NAR_V2_DRIVE = "Next door. The Uncle's drive. A dump truck, and a Honda Civic with a blue security light on the dashboard. Pointed at my window.";
+VRK_NAR_V2_GOOD = "It was very good. I am not prepared to discuss it.";
+VRK_NAR_V2_LIST = "Sushi. Indian. Ethiopian. Mexican. That's my list. I wrote it myself.";
+VRK_NAR_V2_ZIPLOC = "Into a Ziploc bag. Over the fence. Out the back, past the Son, past the Grandmother. Quietly.";
+VRK_NAR_V2_STEALTH = "The Grandmother's chair turns. When it faces the room, I'm not in it.";
+VRK_NAR_V2_WALL = "The garden wall. I can jump it. Space.";
+VRK_NAR_V2_CAUGHT = "She turned the chair. Back to my room. Start again.";
+VRK_NAR_V2_NOTE = "Just a note. In a bag. Over a fence. That's all it was.";
+VRK_NAR_V2_BOUNCE = "It came back over the fence. Same bag. Someone had underlined the rude bit. Write it again. Nicer.";
+VRK_NAR_V2_BACK = "The towel is on the lawn. The light is back.";
+VRK_NAR_V2_COUSINS = "A family occasion. Cousins, with dishes. I can't punch my way through this. Well. I can. It gets written down.";
+VRK_NAR_V2_CUPTIP = "The key fob. He shines it in my eyes. A cup should make him drop it. Two to pick one up.";
+VRK_NAR_V2_FOB = "The fob. Now the car.";
+VRK_NAR_V2_LOGGED = "That'll be written down somewhere.";
+VRK_NAR_V2_TURNED = "The blue light now shines at the Uncle's own window. I sleep fine. Apparently he doesn't.";
+VRK_NAR_V2_FOLDER = "The Landlord. Perfectly calm. That's what worries me.";
+VRK_NAR_V2_ROUND1 = "Round one to them.";
+VRK_NAR_V2_LETTER = "A Letter. First you find out who the authority is. Then you ask them a question. Then you sign it properly.";
+VRK_NAR_V2_NOTHING = "Nothing happened. Then, two days later, something did. I'm not saying it was me.";
+VRK_NAR_V2_PHONE = "My phone. Jake. Of course it's Jake.";
+VRK_NAR_V2_END = "Somewhere off the edge of the map. He wants to hash it out. Fine. Round two.";
+
+// ---- additions of 1 December 2026, late evening: the chosen mini-games (1 the Letter, 2 Aim the beam,
+// 14 Hold her hand?, 22 the nap) and the Prime Minister, beat 1
+VRK2_MINI_AIM = "AIM THE BEAM";
+VRK2_AIM_FIZZLE = "It fizzled out somewhere before the Rockies.";
+VRK2_AIM_PINK = "VRAN: Too much truth is not helpful.";
+VRK2_AIM_COINCIDENCE = "VRAN: Just a coincidence, I'm sure.";
+VRK2_LET_SIGNB = "Chris Wright (Vranak)";
+VRK2_LET_SIGNC = "A Concerned Resident";
+VRK2_BRAVE = "VRAN: Don't be a pussy. It's okay. We'll all have a good laugh in the end.";
+VRK2_PROMPT_NAP = "E: a nap";
+VRK2_MINI_NAP = "THE NAP";
+VRK2_NAP_IN = "VRAN: I need a ten-minute oxygen nap.";
+VRK2_NAP_GOOD = "Ten minutes. Exactly ten.";
+VRK2_NAP_EARLY = "Two minutes. Better than nothing.";
+VRK2_NAP_LONG = "I slept through it. It's dark. The blue light is on next door. The day is gone.";
+VRK2_MINI_HAND = "HOLD HER HAND?";
+VRK2_BUS_IN = "The bus home. Audrey has the window seat. My hand has ideas of its own.";
+VRK2_BUS_OK = "Three stops. My hand stayed where it was. Mostly.";
+VRK2_BUS_POLE = "The bus braked. I was holding the pole.";
+VRK2_BUS_JAKE = "JAKE: Can you keep your hands to yourself, huh?";
+VRK2_PM_1 = "VRAN: Prime Minister. A word about the socks.";
+VRK2_PM_2 = "VRAN: Those fucking socks.";
+VRK2_PM_SIGN = "Signed: Chris Wright, Adviser to the Prime Minister (acting).";
+VRK2_PM_3 = "VRAN: I certainly sent a number of messages last year.";
+VRK2_PROMPT_TV = "E: the news";
+VRK2_NEWS_PM = "NEWS: The Prime Minister, in Ottawa today.";
+VRK2_NEWS_BEFORE1 = "VRAN: He sat like a girl.";
+VRK2_NEWS_BEFORE2 = "VRAN: Like, be a man.";
+VRK2_NEWS_BEFORE3 = "VRAN: A little bit like a girl beard.";
+VRK2_SPOT_TITLE = "SPOT THE CORRECTION";
+VRK2_SPOT_SOCKS = "The socks";
+VRK2_SPOT_SITS = "The way he sits";
+VRK2_SPOT_BEARD = "The beard";
+VRK2_SPOT_RIGHT = "VRAN: He seems to be making efforts.";
+VRK2_SPOT_WRONG = "VRAN: It's kind of corny and lame and pathetic.";
+VRK2_PM_LANDLORD = "LANDLORD: When the Prime Minister pays your rent, he may advise you.";
+VRK2_PM_AUDREY = "AUDREY: He's on the news again. He's sitting very nicely.";
+VRK2_JAKE_SOCKS = "JAKE: You're advising the Prime Minister on socks from a couch, dude.";
+VRK2_OBJ_NEWS = "Watch the evening news in the living room.";
+VRK2_CONDUCT_GAUGE = "Prime Minister's conduct";   // dev23 (dev17 fix 1): was a second VRK2_CONDUCT, which hid the status note's text
+VRK2_PLACE_MELBOURNE = "Melbourne";
+VRK2_LOCK_MELBOURNE = "They never actually did it.";
+VRK2_SIGNATURE = "C. Wright, del.";

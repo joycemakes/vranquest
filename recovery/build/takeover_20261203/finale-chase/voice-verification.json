@@ -1,0 +1,86 @@
+{
+  "P6_CHASE_POLICE1": {
+    "sha256": "35a2df7353e823836f4cc1ffa8b9fe6c67dce0741aabff91a3ead0d1c94102c5",
+    "expected": "Chris Wright. Also known as Vranak. Your visitor pass has triggered a security alert.",
+    "recognised": "Chris Wright, also known as Vernak, your visitor pass has triggered a security alert.",
+    "word_similarity": 0.929,
+    "seconds": 4.92
+  },
+  "P6_CHASE_POLICE2": {
+    "sha256": "4f057c943bb3d095dc90c21f66898fe19aea7fcdadeae5aa03a2675130637e86",
+    "expected": "Women reported that you copied their photographs, including their baby pictures, and kept copies in your wallet and stuck them on your wall.",
+    "recognised": "Women reported that you copied their photographs, including their baby pictures, and kept copies in your wallet and stuck them on your wall.",
+    "word_similarity": 1.0,
+    "seconds": 7.66
+  },
+  "P6_CHASE_POLICE3": {
+    "sha256": "613f0fd4803a2aa8884094883d4dde70cc2842a89d3cb9d9b46c12dcffd0ae6a",
+    "expected": "They repeatedly asked you to delete those pictures. You ignored them. Those are their lives and their privacy.",
+    "recognised": "They repeatedly asked you to delete those pictures, you ignored them, those are their lives and their privacy.",
+    "word_similarity": 1.0,
+    "seconds": 5.9
+  },
+  "P6_CHASE_POLICE4": {
+    "sha256": "7c1a8a44990c62fecf591260bf101267bbadcbfb73b6039c68c5b1803af7175a",
+    "expected": "The Canadian Criminal Record Bureau flagged your visitor pass. Take the wall pictures down and delete the copies. Stop running.",
+    "recognised": "The Canadian Criminal Record Bureau flagged your visitor pass. Take the wall pictures down and delete the copies. Stop running.",
+    "word_similarity": 1.0,
+    "seconds": 6.64
+  },
+  "P6_CHASE_POLICE5": {
+    "sha256": "30a358790181c74171bebf41c1c3b7768bc6dd80c58187de1a876957747bb1d3",
+    "expected": "He's heading for the Prime Minister's office. Close the side doors!",
+    "recognised": "He's heading for the Prime Minister's office. Close the side doors.",
+    "word_similarity": 1.0,
+    "seconds": 3.3
+  },
+  "P6_CHASE_PM": {
+    "sha256": "8f60f6bad8fd4cb2f3fe493ce54b0bbe754440c3d5b9d5d9d6eaf7f15854faf1",
+    "expected": "You're in my office, Chris. One round. Win and I call security off. Put your fists up.",
+    "recognised": "You're in my office, Chris. One round. When an I call security off, put your fists up.",
+    "word_similarity": 0.882,
+    "seconds": 4.73
+  },
+  "P3_SKI_TRAIN_IN": {
+    "sha256": "7c600b433451802466afb312c25cea8990673a444463563494ea44a618202a59",
+    "expected": "First run, dude. This is mental constitution training. Pick a clear line. If you fall, breathe and go again.",
+    "recognised": "First run dude, this is mental constitution training, pick a clear line, if you fall, breathe and go again.",
+    "word_similarity": 1.0,
+    "seconds": 5.71
+  },
+  "P3_SKI_TRAIN_OUT": {
+    "sha256": "77aadbc82d0d1a0659157a108dfae5afd9e7b9ed8ce16b50fba633534191b30c",
+    "expected": "You kept moving. Good. Now we do the course.",
+    "recognised": "You kept moving. Good. Now we do the course.",
+    "word_similarity": 1.0,
+    "seconds": 2.26
+  },
+  "P3_SKI_PROVE_IN": {
+    "sha256": "65b31b4c536f842af268b263e069c3a1a93dfa9b62bbcd75b20210af1479f7b9",
+    "expected": "Harder run. Keep your head when it gets fast. That's what you'll need when you face your demon.",
+    "recognised": "Harder run. Keep your head when it gets fast. That's what you'll need when you face your demon.",
+    "word_similarity": 1.0,
+    "seconds": 4.6
+  },
+  "P3_SKI_PROVE_OUT": {
+    "sha256": "e12286c48496604bc287ecc98f52668b9ff6552f597103dd2cb663c2ece5662f",
+    "expected": "See? You can handle pressure. Back to the breathing drill.",
+    "recognised": "See? You can handle pressure. Back to the breathing drill.",
+    "word_similarity": 1.0,
+    "seconds": 2.65
+  },
+  "P3_SKI_ESCAPE_IN": {
+    "sha256": "1e9b8fd7edc9cd43910355b46ae8f2094216c0d2ea787ba8d09d7f1940085052",
+    "expected": "Last run, dude. The bus is downhill. Use what I taught you. I'm right behind you.",
+    "recognised": "Last run, dude. The bus is downhill. Use what I taught you. I'm right behind you.",
+    "word_similarity": 1.0,
+    "seconds": 4.85
+  },
+  "P3_SKI_ESCAPE_OUT": {
+    "sha256": "968f9e71e8bb3bb716a58af4859000f23b60b915b66eb0b41b282cba6ebab68f",
+    "expected": "Sick. You made the bus. Go home and sort things out.",
+    "recognised": "Sick. You made the bus. Go home and sort things out.",
+    "word_similarity": 1.0,
+    "seconds": 2.51
+  }
+}

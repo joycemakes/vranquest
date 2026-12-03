@@ -1,0 +1,93 @@
+{
+  "vranak_chase.pk3": {
+    "size": 34987689,
+    "sha256": "23422ab0f598977a25693d2336c6a4b33655bd8087c16cac32d34ef16f5a1614",
+    "changes": [
+      "keyconf.arc",
+      "language.dp",
+      "language.p2",
+      "language.p3",
+      "language.p5",
+      "language.p6",
+      "language.pq",
+      "sndinfo.chase",
+      "sounds/lines/P3_SKI_ESCAPE_IN.ogg",
+      "sounds/lines/P3_SKI_ESCAPE_OUT.ogg",
+      "sounds/lines/P3_SKI_PROVE_IN.ogg",
+      "sounds/lines/P3_SKI_PROVE_OUT.ogg",
+      "sounds/lines/P3_SKI_TRAIN_IN.ogg",
+      "sounds/lines/P3_SKI_TRAIN_OUT.ogg",
+      "sounds/lines/P6_CHASE_PM.ogg",
+      "sounds/lines/P6_CHASE_POLICE1.ogg",
+      "sounds/lines/P6_CHASE_POLICE2.ogg",
+      "sounds/lines/P6_CHASE_POLICE3.ogg",
+      "sounds/lines/P6_CHASE_POLICE4.ogg",
+      "sounds/lines/P6_CHASE_POLICE5.ogg",
+      "vrklines.txt",
+      "zscript.zs",
+      "zscript/ktv_tv.zs",
+      "zscript/p3_chapter.zs",
+      "zscript/p6_actors.zs",
+      "zscript/p6_handler.zs",
+      "zscript/p6_scenes.zs",
+      "zscript/vrk_arcade.zs",
+      "zscript/vrk_handler.zs",
+      "zscript/vrk_home.zs",
+      "zscript/vrk_home_actors.zs",
+      "zscript/vrk_ski_resilience.zs"
+    ]
+  },
+  "vranak_chase_art.pk3": {
+    "size": 57273462,
+    "sha256": "8f3636914ba13d31f7e9c6eafdba27d404b3aace78ddbb30d4bfb63dc5289806",
+    "changes": [
+      "sprites/CSN2A0.png",
+      "sprites/CSN2B0.png",
+      "sprites/CSN2C0.png",
+      "sprites/CSN2D0.png",
+      "sprites/CSN2E0.png",
+      "sprites/CSN2F0.png",
+      "sprites/CSN2G0.png",
+      "sprites/CSN2H0.png",
+      "sprites/CSN2I0.png",
+      "sprites/CSN3A0.png",
+      "sprites/CSN3B0.png",
+      "sprites/CSN3C0.png",
+      "sprites/CSN3D0.png",
+      "sprites/CSN3E0.png",
+      "sprites/CSN3F0.png",
+      "sprites/CSN3G0.png",
+      "sprites/CSN3H0.png",
+      "sprites/CSN3I0.png"
+    ]
+  },
+  "vranak_chase_gfx.pk3": {
+    "size": 68283729,
+    "sha256": "baa0a9bbf57392704d8fb2912628b4bdd1cd82e20c0f80880c3f770b12cea601",
+    "changes": []
+  },
+  "vranak_chase_hires.pk3": {
+    "size": 49635817,
+    "sha256": "80dbd8ee5e6d83cec8d8213fdb27a8de8f24fa7ef9f8262e0bc4bc44c9d32725",
+    "changes": [
+      "hires/CSN2A0.webp",
+      "hires/CSN2B0.webp",
+      "hires/CSN2C0.webp",
+      "hires/CSN2D0.webp",
+      "hires/CSN2E0.webp",
+      "hires/CSN2F0.webp",
+      "hires/CSN2G0.webp",
+      "hires/CSN2H0.webp",
+      "hires/CSN2I0.webp",
+      "hires/CSN3A0.webp",
+      "hires/CSN3B0.webp",
+      "hires/CSN3C0.webp",
+      "hires/CSN3D0.webp",
+      "hires/CSN3E0.webp",
+      "hires/CSN3F0.webp",
+      "hires/CSN3G0.webp",
+      "hires/CSN3H0.webp",
+      "hires/CSN3I0.webp"
+    ]
+  }
+}

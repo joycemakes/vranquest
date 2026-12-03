@@ -1,0 +1,20 @@
+{
+  "actualFullRun": {
+    "bestCombo": 25,
+    "catches": 0,
+    "game": "chase",
+    "hits": 0,
+    "result": "good",
+    "score": 1155,
+    "seconds": 68
+  },
+  "pause": "pass",
+  "jumpSlideAndLanes": "pass",
+  "imagesMissing": [],
+  "retryAndAssistance": {
+    "catches": 3,
+    "checkpoint": 600,
+    "noInstantWin": true
+  },
+  "touchSwipeAndCompactPause": "pass"
+}

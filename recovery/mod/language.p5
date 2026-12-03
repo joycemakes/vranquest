@@ -1,0 +1,147 @@
+[enu default]
+
+// VRANQUEST Part 5, Truth to Power (dev5). Story lines exactly as DESIGN_PARTS.md "Part 5 in full" and "Rikki" have
+// them (no quotation marks on screen). NAME: lines are spoken in NAME's box; lines with no name are Vran narrating.
+// Lines marked INVENTED are this builder's, where the script is silent (listed in dev5/MERGE.md).
+
+P5_MAPNAME06 = "Truth to Power: Toronto";
+
+// ---- 0. the coal train
+P5_N_TIP_MANIFEST = "Five. Hold it. Think of a burrito.";                   // INVENTED tip
+
+// ---- 1. Quebec: the Bureau of Horns
+
+// ---- 2. the tower
+
+// ---- 3. Jeff
+P5_CHOICE_JEFF = "What do you say to Jeff?";                                  // INVENTED (the choice)
+P5_CHOICE_HINT = "A or D to choose. E to say it.";
+P5_JEFF_COMPLAIN = "VRAN: Enough of this fucking shit.";
+P5_JEFF_ASK = "VRAN: Has policy changed recently? That's all I asked.";
+
+// ---- 4. Toronto: the ballpark
+P5_CARD_TORONTO = "TORONTO\n\nLexie is waiting at the magazine tower. Find the Editor's own writing and expose the contradictions in his claims.";
+P5_VRAN_PITCH = "VRAN: Eighty-eight pitches in the ninth. That's amazing.";
+P5_LEXIE_FIRST = "LEXIE: You were the first person I asked.";
+P5_RIKKI_HI = "RIKKI: Hi. Don't ask which part.";
+P5_LEXIE_FRIEND = "LEXIE: We're going in together.";
+P5_RIKKI_JOB = "RIKKI: I'll handle the doors.";
+
+// ---- 5. the magazine tower
+P5_VRAN_BS = "VRAN: This guy is fucking bullshit, and I'm going to tell him that.";
+P5_SEC_1 = "SECURITY: Sorry, sir. Do you have an appointment, eh?";
+P5_SUB_1 = "SUB-EDITOR: That's a comma splice, bud.";
+P5_FACT_1 = "FACT-CHECKER: Source? Sorry. Source?";
+P5_N_CYNIC = "It went straight through. A Cynic. Show them something true first.";   // INVENTED
+P5_N_NOTYET = "Not yet. There's something on this floor he wrote. I want it.";       // INVENTED
+P5_LEXIE_THANKS = "LEXIE: Thank you for listening.";
+// Rikki at the doors (DESIGN_PARTS.md, Rikki)
+P5_VRAN_THINK = "VRAN: I could think it open.";
+P5_RK_CAN = "RIKKI: Can you?";
+P5_VRAN_NOTYET = "VRAN: Not yet.";
+P5_RK_LAPTOP = "RIKKI: Then I'll use the laptop.";
+P5_RK_ASK1 = "RIKKI: Give me a second.";
+P5_RK_ASK2 = "RIKKI: Hold my coffee. Don't drink it.";
+P5_RK_WORK1 = "RIKKI: It's a four-digit code. It's always the year the building opened.";
+P5_RK_WORK2 = "RIKKI: Don't say hacking. It's a password reset.";
+P5_RK_WORK3 = "RIKKI: Who set this up. Honestly.";
+P5_RK_JOST1 = "RIKKI: You're standing in my light.";
+P5_RK_JOST2 = "RIKKI: I need twenty seconds. Do the thing with your hands.";
+P5_RK_DONE1 = "RIKKI: I'm in.";
+P5_RK_DONE2 = "RIKKI: Door.";
+P5_RK_VEND = "RIKKI: It thinks you paid. Take the sushi.";
+
+// ---- 6. the Editor
+P5_ED_1 = "EDITOR: I have written at length about people like you.";
+P5_ED_2 = "EDITOR: With respect. And I say this with respect.";
+// the Letter, one line per piece found (INVENTED: the three lines are this builder's; the last is Chris's own)
+P5_LETTER_1 = "VRAN: You wrote that modesty is a quiet virtue. Your own memo asks for your photograph to be bigger.";
+P5_LETTER_2 = "VRAN: You wrote that we must all live within our means. You claimed four hundred and twelve dollars for one lunch.";
+P5_LETTER_3 = "VRAN: In 1998 you wrote the exact opposite. Has policy changed recently?";
+P5_VRAN_HORN = "VRAN: You do like to blow your own horn a little bit.";
+P5_VRAN_SHAMED = "VRAN: He knew it was over. I kind of shamed him.";
+P5_CARD_MONTH = "A MONTH LATER, HE STEPPED DOWN.";
+P5_JAKE_1 = "JAKE: Oh, you put him on his spiritual journey, didn't you?";
+P5_VRAN_SURE = "VRAN: Sure, yeah.";
+
+// ---- 7. the first Correction
+P5_N_CORR = "Something was different. It had always been different. I did that.";
+P5_RIKKI_WEB = "RIKKI: The website changed. The archive changed. I didn't touch it.";
+P5_CARD_END06 = "END OF PART FIVE: TRUTH TO POWER.";                          // INVENTED end card
+P5_CARD_OTTAWA = "NEXT: OTTAWA\n\nThe Prime Minister has read your letters. Take Jake's final lesson, then go to Parliament to speak to his office.";
+
+// ---- objectives (INVENTED, the plaque)
+P5_OBJ_STREET = "Meet Lexie at the magazine tower. She is helping you challenge the Editor.";
+P5_OBJ_GOIN = "Enter the magazine tower and find evidence to confront the Editor.";
+P5_OBJ_LOBBY = "Get Rikki to the turnstiles and hold E there. Keep security off her while she works.";
+P5_OBJ_F1 = "Find the Editor's memo somewhere on this floor and pick it up.";
+P5_OBJ_F2 = "Find the Editor's expenses claim somewhere on this floor and pick it up.";
+P5_OBJ_F3 = "Find the Editor's old column somewhere on this floor and pick it up.";
+P5_OBJ_UP = "Get Rikki to the keypad door (hold E there), then take the lift up (E).";
+P5_OBJ_EDITOR = "Read him the Letter: when he steps out from behind the masthead, look at him and click to beam him. Lines left: %d.";
+P5_OBJ_ROOF = "Up to the roof. Stand by the masthead and press E.";
+P5_LETTER_COUNT = "The Letter: %d of 3";
+
+// ---- prompts, the laptop, locks, pickups, knock-outs (INVENTED)
+P5_PROMPT_TALK = "E: talk";
+P5_PROMPT_READ = "E: pick one up";
+P5_PROMPT_LIFT = "E: up";
+P5_PROMPT_VEND = "E: Rikki, the vending machine";
+P5_PROMPT_SHOW = "E: show them something true";
+P5_PROMPT_BROADCAST = "E: Lexie's Broadcast";
+P5_PROMPT_THINK = "E: think about it";
+P5_PROMPT_HACK = "Hold E: Rikki opens it";
+P5_HACK_WORKING = "RIKKI'S LAPTOP  %d/%d";
+P5_HACK_STOPPED = "JOSTLED. CLEAR THEM OFF.";
+P5_HACK_HOLD = "Hold E";
+P5_LOCK_KEYPAD = "A keypad with a red light. I don't do keypads.";
+P5_LOCK_ROOF = "Locked.";
+P5_GOT_MEMO = "The memo. A line of the Letter.";
+P5_GOT_EXPENSES = "The expenses claim. A line of the Letter.";
+P5_GOT_COLUMN = "His own old column. A line of the Letter.";
+P5_TAG_STAFF = "The Oak Staff";
+P5_TAG_MANIFEST = "The Manifestation";
+P5_KO_SECURITY = "Vran was asked to leave by Security.";
+P5_KO_SUB = "Vran was struck out.";
+P5_KO_FACT = "Vran was fact-checked.";
+P5_KO_EDITOR = "Vran was edited.";
+P5_KO_GENERIC = "Vran was knocked out.";
+
+// ---- additions of 1 December, late evening (DESIGN_ADDITIONS.md): the exile, the mini-games, the unban, small things
+P5_VRAN_HEADGAME = "VRAN: Get your head in the game, kid.";
+P5_CLONG = "CLONG";
+P5_MG_HAND_TITLE = "Hold her hand?";
+P5_MG_HAND_HINT = "His hand is creeping across the seat. E pulls it back.";
+P5_MG_STOP = "Stop %d of 3";
+P5_MG_WHO = "The Letter. Who does it go to?";
+P5_MG_OPENS = "The Letter. How does it open?";
+P5_MG_SIGNED = "The Letter. How is it signed?";
+P5_LT_EDITOR = "The Editor himself.";
+P5_LT_LETTERS = "The letters page.";
+P5_LT_READERS = "Whoever reads it first.";
+P5_LT_SPECULATE = "VRAN: I couldn't possibly begin to speculate on such matters.";             // real (reference 13)
+P5_LT_SIGN1 = "Chris Wright, Adviser to the Prime Minister (acting)";
+P5_LT_SIGN2 = "Vranak";
+P5_LT_SIGN3 = "A concerned resident";
+P5_MG_AIM = "Aim the beam";
+P5_MG_AIM_HINT = "Hold E. Let go in the blue.";
+P5_N_FIZZLE = "It fizzled before the Rockies.";
+P5_N_BOUNCE = "Too rude. It bounced back on me.";                                            // INVENTED
+P5_PROMPT_SUSHI = "E: Sushi Wednesday";
+P5_MG_SUSHI = "Sushi Wednesday";
+P5_MG_SUSHI_HINT = "The unagi. E as it passes the line.";
+P5_PL_UNAGI = "UNAGI";
+P5_PL_SALMON = "SALMON TEMPURA";
+P5_PL_SCALLOP = "CHOPPED SCALLOP";
+P5_PL_SOUP = "SOUP";
+P5_N_SOUP = "It's not really a food.";
+P5_VRAN_SUSHI = "VRAN: I'd say overall, classically, sushi. Sushi.";                         // real (DESIGN.md, Lexie)
+P5_MG_TIP = "The tip";
+P5_TIP_12 = "12 per cent";
+P5_TIP_15 = "15 per cent";
+P5_TIP_25 = "25 per cent";
+P5_VRAN_FLOW = "VRAN: You just keep the flow moving and everybody wins.";                    // real (reference 13)
+P5_RIKKI_UNBAN = "RIKKI: You're unbanned. Don't post for a week.";
+P5_VRAN_POST = "VRAN: I don't post a whole lot, though.";
+// b12 (TEXT_CLARITY a): shown instead of the clip P5_N_TIP_MANIFEST ("Five. Hold it.")
+P5_TIP_MANIFEST_RING = "The Manifestation: hold Q and pick it from the ring, then hold the click. Think of a burrito.";

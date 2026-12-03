@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Run for the office · VRANQUEST</title>
+<style>
+@font-face{font-family:VPX;src:url('font/vpx-arcade.ttf');font-display:swap}
+:root{color-scheme:dark;--gold:#e4bd70;--ink:#13171b;--cream:#fff0d2;--mint:#9ae6cf}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--cream)}
+body{font-family:VPX,monospace}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;background:#25343b;border:1px solid #ae956a;border-radius:4px;padding:.52em .78em;box-shadow:0 3px 0 #090e12}button:hover{background:#344a52}button:active{transform:translateY(2px);box-shadow:0 1px 0 #090e12}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.55;cursor:wait}button[hidden],[hidden]{display:none!important}
+main{width:100%;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1800px;margin:auto}
+header{background:#152129;border-bottom:2px solid #806339;padding:10px 18px 8px;display:grid;grid-template-columns:1fr auto;gap:7px 20px;font-size:clamp(13px,1.8vw,22px)}
+.title{color:var(--gold);letter-spacing:.03em}#sector{font-size:.65em;color:#a7babd;margin-left:12px}#remaining{font-size:.84em;text-align:right}.progress{grid-column:1/-1;background:#374248;height:5px;border-radius:2px;overflow:hidden}.progress>i{display:block;width:0;height:100%;background:var(--mint);transition:width .1s linear}
+#viewport{position:relative;min-height:0;overflow:hidden;background:#22272a;touch-action:none}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none;text-shadow:2px 2px #111;font-size:clamp(13px,1.6vw,20px)}.pressure{background:#132027d9;border:1px solid #917d56;padding:9px 12px;width:min(28vw,250px)}.pressure small{font-size:.7em;color:#d4c7b1}.pressure .track{height:9px;background:#0b141a;margin:6px 0 4px;overflow:hidden}.pressure i{display:block;height:100%;width:20%;background:#a4d5b9;transition:width .1s linear}.pressure strong{font-size:.7em;color:#b8e4d1}#score{text-align:right;font-size:1.15em;color:var(--gold)}#combo{font-size:.65em;color:var(--mint);padding-top:7px;min-height:1.4em}
+#callout{position:absolute;left:10%;right:10%;top:20%;text-align:center;pointer-events:none;font-size:clamp(16px,2.9vw,36px);color:var(--mint);text-shadow:3px 3px #142129;opacity:0;transition:opacity .15s}#callout.show{opacity:1}#warning{position:absolute;left:50%;top:32%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;padding:.4em .8em;border:1px solid #e8ca85;background:#171c22db;color:#ffe4a0;font-size:clamp(13px,1.8vw,23px)}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#0b1528b8,#11212a66 45%,#0a1119bb);padding:20px}.card{width:min(720px,92vw);text-align:center;background:#15232bea;border:2px solid #b89758;padding:clamp(18px,3vw,34px);box-shadow:0 14px 70px #0008}.eyebrow{color:var(--mint);font-size:clamp(12px,1.4vw,16px);letter-spacing:.13em}.card h1{font-size:clamp(24px,4vw,46px);line-height:1.08;color:#ffe2a1;margin:15px 0}.card p{font:clamp(14px,1.8vw,20px)/1.5 system-ui,sans-serif;max-width:570px;margin:12px auto;color:#e5e9e5}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0}.control{padding:10px 14px;border:1px solid #5b7780;background:#20313b;color:#d7e9e7;font-size:clamp(12px,1.5vw,17px)}.control b{display:block;color:#ffdfa0;margin-bottom:6px}.primary{background:#a77735;border-color:#e4c47f;color:#fff4db;font-size:clamp(16px,2vw,24px);padding:.65em 1.4em}.primary:hover{background:#bb8941}.settings{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:16px;font:13px system-ui,sans-serif;color:#c5d6d7}.settings input{accent-color:#80cdb5;width:17px;height:17px}
+footer{background:#142129;border-top:2px solid #82653d;padding:9px 16px;display:flex;gap:12px;align-items:center;font-size:clamp(12px,1.5vw,18px);min-height:65px}#hint{flex:1;line-height:1.4;color:#dce7df}#buttons{display:flex;gap:6px;flex-shrink:0}#buttons button{min-width:45px}#pause{margin-left:7px;color:var(--gold)}
+@media(max-width:680px){header{padding:8px 10px}#sector{display:block;margin:4px 0 0}.hud{left:10px;right:10px;top:10px}.pressure{width:148px;padding:7px 9px}footer{flex-wrap:wrap;padding:7px 10px;gap:7px}#hint{flex-basis:100%;font-size:12px}#buttons{width:100%;justify-content:center}#buttons button{padding:10px 13px}.card{padding:17px}.card p{font-size:14px}.controls{margin:12px 0}.control{padding:8px}.overlay{padding:12px}#callout{top:29%}#warning{top:42%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <header><div class="title">RUN FOR THE OFFICE <span id="sector">CENTRAL LOBBY</span></div><div id="remaining">1,800 m to the office</div><div class="progress" role="progressbar" aria-label="Distance to the Prime Minister's office" aria-valuemin="0" aria-valuemax="1800" aria-valuenow="0"><i id="progress"></i></div></header>
+ <section id="viewport" aria-label="Three-lane security chase">
+  <canvas id="chase" width="960" height="540" aria-label="Vran runs through three lanes in Parliament. Avoid security carts. Jump crates and gaps, then slide under low barriers."></canvas>
+  <div class="hud"><div class="pressure"><small>SECURITY</small><div class="track"><i id="pressure"></i></div><strong id="pursuit">A little breathing room</strong></div><div><div id="score">0000</div><div id="combo"></div></div></div>
+  <div id="callout" aria-live="polite"></div><div id="warning" hidden></div>
+  <div id="overlay" class="overlay"><div class="card">
+   <div id="eyebrow" class="eyebrow">THREE LANES. ONE WAY OUT.</div>
+   <h1 id="heading">Security have spotted you.</h1>
+   <p id="description">Get through the hall to the Prime Minister's office. Read the obstacles, keep moving and put some distance between you and the guards.</p>
+   <div id="instructions" class="controls"><div class="control"><b>A / D or ← / →</b>Change lanes</div><div class="control"><b>SPACE or ↑</b>Jump</div><div class="control"><b>S or ↓</b>Slide</div></div>
+   <button id="primary" class="primary">Run for the office</button>
+   <label class="settings"><input id="reducedMotion" type="checkbox"> Reduce movement effects</label>
+  </div></div>
+ </section>
+ <footer><span id="hint" role="status">A/D change lanes · Space jumps · S slides · P pauses</span><div id="buttons"><button id="left" aria-label="Move one lane left">←</button><button id="jump">Jump</button><button id="slide">Slide</button><button id="right" aria-label="Move one lane right">→</button><button id="pause" aria-label="Pause the chase">P</button></div></footer>
+</main>
+<script type="module" src="chase.js"></script>
+</body>
+</html>

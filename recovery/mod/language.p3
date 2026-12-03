@@ -1,0 +1,360 @@
+[enu default]
+
+// VRANQUEST Part 3: Undisclosed Location: Scandinavia (MAP03). Story lines exactly as in DESIGN_PARTS.md ("Part 3 in
+// full") and DESIGN_ADDITIONS.md ("Jake, more"). NAME: lines get a speech box at NAME; lines with no speaker are Vran
+// narrating (captions). Lines added where the script is silent are listed in PUNANY_NOTES.md. Jake's lines during
+// play that both of his levels use are in language.pj.
+
+// ---- 0. the card
+P3_MAPNAME = "Undisclosed Location: Scandinavia";
+P3_CARD = "UNDISCLOSED LOCATION: SCANDINAVIA\n\nJake invited you here after the argument at home. Find his red cabin and learn to control your powers through his training.";
+P3_WHERE = "I can't say where. Scandinavia. That's all you're getting.";
+P3_CABIN = "There he is. Arms folded. Nobody mentioned the bear.";
+// ---- 1. the cabin
+P3_MEET_1 = "JAKE: Sick. You came, dude.";
+P3_MEET_2 = "JAKE: Online I'm Punany. Out here I'm Jake. Same guy, dude.";
+P3_MEET_3 = "VRAN: Vranak. Vran. Chris. Same.";
+P3_MEET_4 = "JAKE: Sick.";
+P3_BOARD = "PUNANY HAS NO WEAKNESS.";
+P3_MEET_5 = "JAKE: I have no weakness. It's on the mood board.";
+P3_MEET_6 = "VRAN: You've been hurt a few too many times.";
+P3_MEET_7 = "JAKE: Thank you. Thank you so much.";
+P3_MEET_8 = "JAKE: Let's get into it.";
+// ---- the walk out to the course (he talks as they go, in this order)
+P3_WALK_1 = "JAKE: I don't watch movies.";
+P3_WALK_2 = "JAKE: You stinky, dude? You got some pits going, dude?";
+P3_WALK_3 = "VRAN: No. I'm getting there.";
+P3_WALK_4 = "JAKE: I eat a beef meal twice a day and have done so for about two years.";
+P3_WALK_5 = "JAKE: I think I have a much more balanced life now.";
+P3_WALK_6 = "JAKE: If I took on male applicants, you'd have six to eight weeks in the basement, that's for sure.";
+// ---- 2. the course
+P3_COURSE_1 = "JAKE: Okay, so. Stumps. Log. The gorge. The net. Then you fight me, dude.";
+P3_COURSE_CHOP = "JAKE: Chop, chop.";
+P3_TIP_JUMP = "Space to jump. Run first if it's wide.";
+P3_C_STUMP_1 = "JAKE: Sick.";
+P3_C_STUMP_2 = "JAKE: That's sick, dude.";
+P3_C_BOURNE_1 = "JAKE: Jason Bourne, dude.";
+P3_C_LOG_1 = "JAKE: Chop, chop.";
+P3_C_LOG_2 = "JAKE: Don't take too long, though.";
+P3_C_FALL_1 = "JAKE: Ten thousand, dude?";
+P3_C_FALL_2 = "JAKE: It's also been proven that human beings don't live to 141.";
+P3_C_FALL_3 = "JAKE: You are probably going to die in your 70s.";
+P3_C_FALL_4 = "JAKE: Maybe that's why your spiritual power is low. You're not living according to the elves.";
+P3_C_GORGE_1 = "JAKE: Jason Bourne, dude.";
+P3_C_GORGE_2 = "JAKE: Sick.";
+P3_C_SKIP_1 = "JAKE: You've got to finish your sentences.";
+P3_C_SKIP_2 = "JAKE: Just restart it then.";
+P3_C_TOP_1 = "JAKE: That's sick, dude.";
+P3_C_TOP_2 = "JAKE: You're the best, dude. That's sick.";
+// ---- 3. sparring
+P3_SPAR_1 = "JAKE: People should be angry more than they are right now.";
+P3_SPAR_2 = "JAKE: Okay, so I come at you. You hit me. Hard, dude. Hold it back, then let it go.";
+P3_SPAR_C1 = "VRAN: I reverse judo chopped him. He's wondering what the hell just happened.";
+P3_SPAR_C2 = "JAKE: What do you mean, dude?";
+P3_SPAR_AGAIN = "JAKE: Okay, that's good. That's the first step, dude.";
+P3_COACH_1 = "JAKE: Hit me harder, dude.";
+P3_COACH_2 = "JAKE: You've got to finish your sentences.";
+P3_COACH_3 = "JAKE: Hold the click. Let it go on me.";
+P3_SPAR_END = "JAKE: Great chat, dude.";
+// ---- 4. beef
+P3_BEEF_1 = "JAKE: Beef. Twice a day. Eighteen dollars. The expensive shit.";
+P3_NOBURRITO = "There is no burrito in Scandinavia. I checked. I checked twice.";
+P3_MAN_1 = "VRAN: I let my cravings guide me.";
+P3_MAN_2 = "JAKE: That was in your pocket, dude.";
+P3_MAN_3 = "JAKE: Magic is not real.";
+P3_POCKET = "It was not in my pocket.";
+// ---- 5. by the fire
+P3_FIRE_1 = "JAKE: Do you think you're going to live to 141?";
+P3_FIRE_2 = "VRAN: Yes, certainly. Easy.";
+P3_FIRE_3 = "VRAN: That's child's play. Let's talk a thousand.";
+P3_FIRE_4 = "JAKE: You think you're going to live to a thousand?";
+P3_FIRE_5 = "VRAN: I'll live to ten thousand, buddy.";
+P3_FIRE_6 = "JAKE: Can you enlighten me on your strategy?";
+P3_FIRE_7 = "VRAN: It doesn't require a strategy. It requires spiritual purity.";
+P3_FIRE_8 = "JAKE: So the key is eating burritos and confronting your inner demons.";
+P3_FIRE_9 = "VRAN: Sure, yeah.";
+P3_FIRE_10 = "JAKE: Did the elves eat burritos and go for walks in Vancouver?";
+P3_FIRE_12 = "JAKE: You should really get into Indo-Europeanism, dude.";
+P3_FIRE_13 = "JAKE: I think that would be a good match for you.";
+P3_FIRE_11 = "JAKE: Go for a walk, dude.";
+// ---- 5b. the Punany Programme: Jake's pep talk before the walk west (asked for by the owner on 2 December 2026;
+// new lines written for the game, the basement adapted from his real line: see PUNANY_NOTES.md)
+P3_PROG_1 = "JAKE: Right. Listen. This is the Punany Programme.";
+P3_PROG_2 = "JAKE: Normally it's six to eight weeks in the basement. You're getting it in one night, in a forest, because I'm generous.";
+P3_PROG_3 = "JAKE: Step one. Breathe. In through the nose. You breathe like a man who's about to apologise.";
+P3_PROG_4 = "JAKE: Step two. Stand your ground. Your demon is you with a spine. When he comes at you, don't run. Fuck him. Plant your feet.";
+P3_PROG_5 = "JAKE: Step three. Hit him. Everything you've got, dude. Beating someone up is one of the most healthy things in the world.";
+P3_PROG_6 = "JAKE: You'll die a few times. That's the Programme working. Every time you get up, he's a bit weaker and you're a bit less pathetic.";
+// real, from "Vranak + Punany" (6 August 2020): 01:26:28 and 01:30:44 (trimmed)
+P3_PROG_R1 = "JAKE: Stop calling yourself a loser, dude.";
+P3_PROG_R2 = "JAKE: When someone tries to pull one on you, you gotta sock him in the face. Straight up.";
+P3_PROG_R3 = "JAKE: Come on, you need to get real.";
+P3_PROG_W = "JAKE: He's out in the old pines. West of here. You'll see a light. That's him.";
+P3_PROG_7 = "JAKE: Don't think. You're not good at it. Breathe. Stand. Hit. Go.";
+// Jake, talked to at any time: where the next thing is (new lines, 2 December, playtest five), and the offer
+P3_HELP_1 = "JAKE: The course, dude. Start at the two poles.";
+P3_HELP_2 = "JAKE: Drop into the ring. Then you fight me.";
+P3_HELP_3 = "JAKE: Dinner. In the cabin, dude.";
+P3_HELP_5 = "JAKE: He's in the old pines. West. Follow the light.";
+P3_HELP_6 = "JAKE: Breathe. Face him. Then hit him with everything, dude.";
+P3_HELP_7 = "JAKE: He's sat down? Then sit down with him, dude.";
+P3_HELP_8 = "JAKE: He's behind the big pine. Go and say it.";
+P3_HELP_9 = "JAKE: Think at the bears, dude. Click.";
+P3_HELP_10 = "JAKE: Stand in front of me. Do me, dude.";
+P3_OPT_OK = "Okay.";
+P3_OPT_TAKEME = "Take me there.";
+// ---- 5c. the Ice Bolt (the Doom pass, 2 December: Jake teaches the first spell Vran casts on purpose; new lines,
+// but for Magic is not real. and Chop, chop., which are his)
+P3_ICE_1 = "JAKE: One more. You've been cold since you got here. I can see it coming off you.";
+P3_ICE_2 = "JAKE: That's not magic, dude. Magic is not real. That's cold. Throw it.";
+P3_ICE_3 = "VRAN: Throw it.";
+P3_ICE_4 = "JAKE: At the snowman. Chop, chop.";
+P3_ICE_5 = "JAKE: Freeze it, then hit it. That's the Programme.";
+P3_ICE_6 = "VRAN: I did that on purpose.";
+P3_ICE_7 = "JAKE: Sick. Wolves.";
+P3_SHED_JAKE = "JAKE: Chainsaw's in the shed, dude. Shotgun too.";
+P3_CALL_THROW = "JAKE: Throw it.";
+P3_CALL_BREAK = "JAKE: Now break it.";
+P3_HUNTERS = "Eskimos. With rifles. Nobody mentioned the Eskimos either.";
+// his three calls, on screen in the drills and in the fight (his voice in Vran's head out in the pines)
+P3_CALL_BREATHE = "JAKE: Breathe.";
+P3_CALL_STAND = "JAKE: Stand.";
+P3_CALL_NOW = "JAKE: Now.";
+// ---- 6. the inner demon
+// What the demon shouts before each rush: Vran's own insecurities. 1 and 2 are the design's; 3 to 10 are his own
+// words from the recordings (reference\03 Vran himself.md and 13) turned on him, you for I; 11 is Jake's real line.
+P3_DEM_1 = "DEMON: You wrote a note. To a car.";
+P3_DEM_2 = "DEMON: A hundred and forty-one. You get winded on stairs.";
+P3_DEM_3 = "DEMON: Way too much time on the internet in your room by yourself. No friends. It was absolutely pathetic.";
+P3_DEM_4 = "DEMON: Your darkest secret is that you will never be enough.";
+P3_DEM_5 = "DEMON: You don't have a job. Podcasting? Yeah. I guess so.";
+P3_DEM_6 = "DEMON: Your name is just mud to too many people.";
+P3_DEM_7 = "DEMON: You were promptly kicked. After, like, five minutes.";
+P3_DEM_8 = "DEMON: Emotional paralysis. Oh my God, this is you.";
+P3_DEM_9 = "DEMON: You wish you had a father like that. My God.";
+P3_DEM_10 = "DEMON: Culinary school. You left partway.";
+P3_DEM_11 = "DEMON: You live in their house and eat their food, dude. Who's the villain?";
+P3_DEM_SAD = "DEMON: She was assigned to you. You know that.";
+P3_DONTBE = "VRAN: Don't be a pussy. It's okay. We'll all have a good laugh in the end.";
+P3_OPT_PAT = "Fine. (a pat answer: free)";
+P3_OPT_GOOD = "I know. I liked the bus anyway. (a good answer: it costs effort)";
+P3_DEM_PAT = "VRAN: Fine.";
+P3_DEM_GOOD = "VRAN: I know. I liked the bus anyway.";
+P3_SHAME_1 = "VRAN: That's anger. Under it there's sadness. Under that, shame. Planet's core.";
+P3_SHAME_2 = "VRAN: I'm being a bit of a dick. I'm sorry.";
+P3_CLOAK = "I apologised to myself. It was the hardest fight I have ever had. He gave me a cloak.";
+// ---- 7. morning: the bears
+P3_MORN_1 = "JAKE: Nice dress, dude.";
+P3_MORN_2 = "JAKE: That's the craziest thing I've heard in my life.";
+P3_MORN_3 = "JAKE: Polar bear. We'll see about your wolverine.";
+P3_BEARSAT_1 = "JAKE: That's not real.";
+P3_BEARSAT_2 = "JAKE: I'm trying to wrap my head around this one.";
+P3_BEARSAT_3 = "JAKE: Yeah, but that's a made-up story, dude.";
+P3_WOLV = "VRAN: Even bears won't mess with it.";
+// ---- 8. do me
+P3_DOME = "JAKE: Do me, dude.";
+P3_NOTREAL = "JAKE: That's not real.";
+P3_CYNIC = "It went straight through him. That's what a Cynic is. It does nothing until they're curious.";
+// ---- 9. goodbye
+P3_BYE_1 = "JAKE: Smiles all around, dude. No anger in here.";
+P3_BYE_2 = "VRAN: Keep at it and we'll see where that leads you.";
+P3_BYE_3 = "JAKE: Probably somewhere cool. Like prison.";
+P3_BYE_4 = "VRAN: I'll visit your grave in about sixty years.";
+P3_BYE_5 = "JAKE: Sick.";
+P3_CARD_MAP = "BACK TO THE PENINSULA\n\nYou made the bus. Return to the house and find out what has happened while you were away.";
+P3_CARD_END = "End of Part 3.";
+// ---- Jake, talked to at any other time
+P3_JAKE_L_1 = "JAKE: I'm me, dude.";
+P3_JAKE_L_2 = "JAKE: Let's get into it, dude. Let's hash it out.";
+P3_JAKE_L_3 = "JAKE: I'm already the best I can be.";
+P3_JAKE_L_4 = "JAKE: I do. I love flattering myself.";
+P3_JAKE_L_5 = "JAKE: Yeah, I love myself.";
+P3_JAKE_L_6 = "JAKE: Who is my enemy? Anyone who is not my friend.";
+P3_JAKE_L_7 = "JAKE: I feel emotions all the time.";
+P3_JAKE_L_8 = "JAKE: It's going to lead me to a glorious victory, dude.";
+P3_JAKE_L_9 = "JAKE: I think I like your company.";
+P3_JAKE_L_10 = "JAKE: My best deadlift is 265 kilograms. It's not that much.";    // real, "Vranak + Punany" 00:33:57 (gym talk: Chris, 2 Dec, "fine")
+
+// ---- the wild (the further from the cabin, the worse)
+P3_WILD_1 = "VRAN: I don't think it's necessarily the case that everybody has to die.";
+P3_WILD_2 = "VRAN: That's kind of defeatism.";
+P3_WILD_JAKE_1 = "JAKE: Stay near the cabin, dude.";
+P3_WILD_JAKE_2 = "JAKE: What are you looking at, dude?";
+P3_WILD_BIG = "VRAN: That's new. Somebody's changed the policy.";
+P3_WILD_BIGDOWN = "VRAN: I reverse judo chopped him. He's wondering what the hell just happened.";
+P3_TAG_DOG = "Wild dog";
+P3_TAG_WOLF = "Wolf";
+P3_TAG_HUNTER = "Eskimo";   // Chris, 2 Dec 21:00: people living an Eskimo way of life (British usage), his call
+P3_TAG_BIGFOOT = "Bigfoot";
+
+// ---- objectives, prompts, hints, pick-ups
+P3_OBJ_MEET = "Jake invited you to talk and train. Find his red cabin.";
+P3_OBJ_WALK = "Follow Jake to the course to begin your training.";
+P3_OBJ_COURSE = "Complete Jake's obstacle course before the sparring lesson.";
+P3_OBJ_COURSEALL = "The whole course: start at the two poles.";
+P3_OBJ_RING = "Drop into the ring.";
+P3_OBJ_SPAR = "Spar with Jake: knock the wind out of him (hold the click for a haymaker).";
+P3_OBJ_DINNER = "Dinner in the cabin.";
+P3_OBJ_BURRITO = "Press E anywhere in the cabin and think of a burrito. One appears on the chopping block.";
+P3_OBJ_DEMONS = "Confront your inner demons: walk west to the pale light in the old pines.";
+P3_OBJ_PROG = "Complete Jake's drills so you can confront your inner demon.";
+P3_OBJ_DEM_ANGER = "Hit him with everything you have. Face him when he rushes. Hold R to breathe.";
+P3_OBJ_DEM_SAD = "He's spent. Sit down with him (E).";
+P3_OBJ_DEM_SHAME = "He's hiding behind the big pine. Find him and say it (E).";
+P3_OBJ_PACK = "Kill the pack (%d left).";
+P3_OBJ_HUNTERS = "Kill the Eskimos (%d left).";
+P3_CUE_THROW = "Click: throw the Ice Bolt";
+P3_CUE_BREAK = "Key 1: fists. Hit it while it's frozen";
+P3_HINT_SHED = "The wood shed, east of the door: a chainsaw and a shotgun";
+P3_CUE_BREATHE = "Hold R and stand still: breathe";
+P3_TIP_RUN1 = "SHIFT IS RUN";
+P3_TIP_RUN2 = "Hold Shift and run at the gap, then jump (Space)";
+P3_BAR_ANGRY = "YOUR DEMON: ANGRY";
+P3_BAR_SHOUT = "YOUR DEMON: SHOUTING. STAND AND FACE HIM.";
+P3_BAR_TIRING = "YOUR DEMON: TIRING";
+P3_BAR_OPEN = "YOUR DEMON: WINDED";
+P3_BAR_KNEEL = "YOUR DEMON: KNEELING. SIT WITH HIM (E).";
+P3_BAR_HIDE = "YOUR DEMON: HIDING. FIND HIM (E).";
+P3_WAY_CABIN = "Walk north to the red cabin. Jake is at the door.";
+P3_WAY_COURSE = "Follow Jake east to the two poles.";
+P3_WAY_COURSEON = "Along the course to the next mark (Space jumps).";
+P3_WAY_GORGE = "The gorge: hold Shift, run at it, jump (Space).";
+P3_WAY_RING = "Drop off the top of the net into the ring.";
+P3_WAY_SPAR = "Hit Jake. Hold the click and let go for a haymaker.";
+P3_WAY_DINNER = "Go to the cabin door (south side) and press E.";
+P3_WAY_BURRITO = "Press E: think of a burrito.";
+P3_WAY_BREATHE = "Hold R and stand still.";
+P3_WAY_STAND = "Turn and face Jake as he comes.";
+P3_WAY_HIT = "Walk up to Jake and hit him (click).";
+P3_WAY_ICE = "Click at the snowman. Then 1 for fists and hit it.";
+P3_WAY_PINES = "Walk west to the light in the old pines.";
+P3_WAY_SAD = "Walk up to the demon and press E.";
+P3_WAY_SHAME = "Walk up to the big pine and press E at the demon.";
+P3_WAY_JAKE = "Walk east to Jake, behind the cabin.";
+P3_WAY_BEARS = "Look at a bear and click: the beam knocks it onto its backside.";
+P3_WAY_DOME = "Take the staff (hold Q, pick it from the ring), stand in front of Jake and click: the staff beams him.";   // b12 (QA2)
+P3_CUE_STAND = "Face him. Don't run.";
+P3_CUE_TURN = "TURN ROUND: face him";
+P3_CUE_WAIT = "He's talking. Wait.";
+P3_CUE_NOW = "Hit him (click)";
+P3_OBJ_MORNING = "Back to the cabin.";
+P3_OBJ_BEARS = "Beam the bears so they sit down (%d left).";
+P3_OBJ_DOME = "Beam Jake with the staff: hold Q, pick the staff, look at him and click.";   // b12 (QA2: nothing said the staff)
+P3_PROMPT_IN = "E: go in";
+P3_PROMPT_OUT = "E: go out";
+P3_PROMPT_HOLD = "E: think of a burrito";
+P3_PROMPT_SIT = "E: answer it";
+P3_PROMPT_SHAME = "E: say it";
+P3_HINT_COUNTER = "Hit him. Hold the click and let go: a haymaker";
+P3_HINT_BEAM = "Click while looking at it: your beam makes it sit";
+P3_HINT_ANGER = "Hit him with anything: every hit takes his anger";
+P3_HINT_WEST = "The old pines are to the west";
+P3_HINT_DOME = "Staff in hand (hold Q), face him, click";   // b12 (QA2)
+P3_HINT_WILD = "The wild: it gets worse further out";
+P3_HINT_WILD3 = "The far edge: Bigfoot's ground";
+P3_GOT_TEA = "Tea.";
+P3_GOT_DILL = "Dill.";
+P3_GOT_HOTCHOC = "Hot chocolate.";
+P3_GOT_BEEF = "Beef.";
+P3_GOT_COFFEE = "Coffee.";
+
+// =====================================================================================================================
+// The Punany Trials (MAP11): the duel with Jake, in the same forest, at night. The owner cut the Server level (the
+// chat hall, the Worms, the hearing) on 1 December 2026; these are the lines of the Trials that are left. The charge
+// is never read out: nothing says what he is guilty of.
+DU_MAPNAME = "The Punany Trials";
+DU_CARD = "THE PUNANY TRIALS";
+// ---- the betrayal, in Jake's basement (2 December; PUNANY_NOTES.md 3f: real lines marked there)
+DU_CARD_BASEMENT = "JAKE'S BASEMENT. THREE WEEKS LATER.";
+DU_BET_1 = "The emails on the basement wall were mine. I hadn't printed them.";
+DU_BET_2 = "JAKE: Okay guys. Interesting developments on the show today.";
+DU_BET_3 = "JAKE: You don't need to type it in the chat to make sure the audience knows.";
+DU_BET_4 = "VRAN: You read them out. On your show.";
+DU_BET_5 = "JAKE: Every one, dude. The whole community heard them.";
+DU_BET_6 = "JAKE: Yeah, this is going to be the claim to fame, dude.";
+DU_BET_7 = "JAKE: That's why the basement was free.";
+DU_BET_8 = "VRAN: I trusted you, Jake.";
+DU_BET_9 = "JAKE: I don't want to hear it.";
+DU_BET_10 = "JAKE: I have often considered solving problems by killing someone. I do it on a daily basis.";
+DU_BET_11 = "JAKE: I can't wait for this to play in the court of law, dude.";
+DU_BET_12 = "JAKE: Fuck you. You're going down.";
+// ---- what he says in a breather in the Duel: all his own words, exact (reference 17 section 4)
+DU_TALK_1 = "JAKE: I can connect to a character like fucking Jason Bourne, dude.";
+DU_TALK_2 = "JAKE: What if a gorilla insults your wife? That's what it has to do with.";
+DU_TALK_3 = "JAKE: Exactly. That's one of the most healthy things in the world.";
+DU_TALK_4 = "JAKE: God, these questions fucking suck.";
+DU_TALK_5 = "JAKE: There is no such thing as the spirit keeping you alive or whatever the fuck you're saying. This is insane.";
+DU_TALK_6 = "JAKE: You were getting a little angry for calling me a cunt, a fucking asshole, things like this.";
+DU_TALK_7 = "JAKE: Which is, if you don't stand in front of police officers, they can't shoot you with rubber bullets.";
+DU_TALK_8 = "JAKE: The bones will remain though.";
+DU_TALK_9 = "JAKE: I don't mind being like Mussolini. I think that sounds pretty good.";
+DU_TALK_10 = "JAKE: Honest question: who wins in a fist fight, mano a mano, me or Sauron?";
+DU_TALK_11 = "JAKE: Dual-wield maces. I like morning stars a lot.";
+DU_TALK_12 = "JAKE: I'm not a goat, I'm a man, dude.";
+DU_TALK_13 = "JAKE: You haven't had a job for 20 years, dude.";
+DU_TALK_14 = "JAKE: Top three virtues: pride, honor and glory, dude.";
+DU_TALK_15 = "JAKE: Laws are not real.";
+DU_TALK_16 = "JAKE: I enjoy winning.";
+DU_TALK_17 = "JAKE: My best deadlift is 265 kilograms. It's not that much.";      // real, "Vranak + Punany" 00:33:57
+DU_BASEMENT = "The basement was free. That should have told me something.";
+DU_STAFF = "I still had the staff the demon gave me. A good stick. You think at things with it.";
+DU_CARD_STAFF = "THE OAK STAFF. CLICK: A BEAM FROM YOUR FOREHEAD; WHOEVER IT HITS SITS DOWN HARD. RIGHT CLICK: HIT THEM WITH THE STICK.";
+// ---- the duel: at the cabin
+DU_JAKE_DEFENSE = "JAKE: What do you have to say for us in defense?";
+DU_VRAN_INSTIGATE = "VRAN: When I think about what happened last year, Punany is not the instigating factor you might consider it to be.";
+DU_JAKE_THANKYOU = "JAKE: Thank you. Thank you so much.";
+DU_JAKE_GUILTY = "JAKE: Guilty, dude.";
+// ---- the duel: during the fight
+DU_JAKE_SWEDISH = "JAKE: Should we do this in Swedish instead?";
+DU_READ_1 = "VRAN: A strong, capable, good looking Swedish guy.";
+DU_READ_2 = "VRAN: So real for this.";
+DU_READ_3 = "VRAN: King.";
+DU_READ_4 = "VRAN: Ur so funny, Jake.";
+DU_READ_5 = "VRAN: Punany has no weakness.";
+DU_VRAN_HURT = "VRAN: You've been hurt a few too many times.";
+DU_JAKE_WHATDOYOU = "JAKE: What do you mean, dude?";
+// a compliment read back to him: he stops, and says one of these
+DU_FLATTER_1 = "JAKE: Thank you. Thank you so much.";
+DU_FLATTER_2 = "JAKE: Thank you, dude.";
+DU_FLATTER_3 = "JAKE: Yeah, I love that shit, man.";
+DU_FLATTER_4 = "JAKE: I do. I love flattering myself.";
+DU_FLATTER_5 = "JAKE: That's funny, dude.";
+// ---- the duel: knocked down, not reformed; exile
+DU_JAKE_MUSSOLINI = "JAKE: I don't mind being like Mussolini. I think that sounds pretty good.";
+DU_JAKE_SICK = "JAKE: Sick.";
+DU_JAKE_NOBEST = "JAKE: Yeah, I don't wish you the best anymore.";
+DU_CARD_END = "BANISHED. SIX OR SEVEN MONTHS.";
+DU_VRAN_ROAD = "VRAN: Seeing what happens if I go hit the road for a week, for two weeks.";
+DU_MUD = "My name is just mud to too many people in that community.";
+DU_OUTCOMES = "I shouldn't be too attached to outcomes. Maybe it'd be a good thing.";
+// ---- afterwards, in every other level: the only reply to any question about the Trials
+TR_OPT_REFILL = "Refill water glass";
+TR_VRAN_REFILL = "VRAN: Let me refill my water glass, okay? I'll be right back.";
+
+// the mood board: every compliment anyone ever paid him, and the line that opens him
+DU_BOARD_1 = "strong capable good looking Swedish guy";
+DU_BOARD_2 = "so real for this";
+DU_BOARD_3 = "king";
+DU_BOARD_4 = "ur so funny jake";
+DU_BOARD_5 = "PUNANY HAS NO WEAKNESS";
+DU_OBJ_ARRIVE = "Jake is waiting at the cabin.";
+DU_OBJ_BOSS = "Beat Jake: the staff, your spells, and the chainsaw and shotgun in the wood shed east of the cabin.";
+DU_CARD_BOSS = "BEAT JAKE: THE STAFF, YOUR SPELLS, AND THE CHAINSAW AND SHOTGUN FROM THE WOOD SHED EAST OF THE CABIN. HE STOPS TO TALK, AND AFTER A DASH OR A JUMP HE IS OPEN.";
+DU_BOSS_NAME = "JAKE (PUNANY)";
+P3_SPAR_NAME = "JAKE (SPARRING)";
+DU_BOSS_DOWN = "DOWN ON ONE KNEE";
+DU_BOSS_OPEN = "OPEN";
+DU_BOSS_YIELD = "YIELDS";
+DU_OBJ_DARK = "Something is coming out of the trees.";
+DU_OBJ_WAVES = "Kill them (%d left).";
+
+// Three ski sessions: a controlled lesson, a night-time test and the final run to the bus.
+P3_CARD_SKI_TRAIN = "THE PUNANY PROGRAMME: KEEP YOUR HEAD\n\nFirst run. Follow the markers and practise turning and jumping. At the bottom, return to Jake's obstacle course.\n\nComplete this run to recover 1 Focus every two seconds for the rest of the game.";
+P3_CARD_SKI_PROVE = "THE PUNANY PROGRAMME: UNDER PRESSURE\n\nA tougher night-time run. Stay calm and read the slope. Afterwards, Jake's breathing drill prepares you for the old pines.\n\nComplete another course to improve your permanent Focus recovery.";
+P3_CARD_SKI_ESCAPE = "THE LAST RUN: CATCH THE BUS\n\nUse the skills you practised. Keep ahead of Jake and reach the bus back to the Peninsula.\n\nFinish all three courses to recover 3 Focus every two seconds.";
+P3_SKI_TRAIN_IN = "JAKE: First run, dude. This is mental constitution training. Pick a clear line. If you fall, breathe and go again.";
+P3_SKI_TRAIN_OUT = "JAKE: You kept moving. Good. Now we do the course.";
+P3_SKI_PROVE_IN = "JAKE: Harder run. Keep your head when it gets fast. That's what you'll need when you face your demon.";
+P3_SKI_PROVE_OUT = "JAKE: See? You can handle pressure. Back to the breathing drill.";
+P3_SKI_ESCAPE_IN = "JAKE: Last run, dude. The bus is downhill. Use what I taught you. I'm right behind you.";
+P3_SKI_ESCAPE_OUT = "JAKE: Sick. You made the bus. Go home and sort things out.";

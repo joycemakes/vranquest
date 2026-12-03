@@ -1,0 +1,88 @@
+{
+  "lines": [
+    {
+      "id": "P6_CHASE_POLICE1",
+      "key": "P6_CHASE_POLICE1",
+      "speaker": "POLICE",
+      "text": "Chris Wright. Also known as Vranak. Your visitor pass has triggered a security alert.",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P6_CHASE_POLICE2",
+      "key": "P6_CHASE_POLICE2",
+      "speaker": "POLICE",
+      "text": "Women reported that you copied their photographs, including their baby pictures, and kept copies in your wallet and stuck them on your wall.",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P6_CHASE_POLICE3",
+      "key": "P6_CHASE_POLICE3",
+      "speaker": "POLICE",
+      "text": "They repeatedly asked you to delete those pictures. You ignored them. Those are their lives and their privacy.",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P6_CHASE_POLICE4",
+      "key": "P6_CHASE_POLICE4",
+      "speaker": "POLICE",
+      "text": "The Canadian Criminal Record Bureau flagged your visitor pass. Take the wall pictures down and delete the copies. Stop running.",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P6_CHASE_POLICE5",
+      "key": "P6_CHASE_POLICE5",
+      "speaker": "POLICE",
+      "text": "He's heading for the Prime Minister's office. Close the side doors!",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P6_CHASE_PM",
+      "key": "P6_CHASE_PM",
+      "speaker": "TRUDEAU",
+      "text": "You're in my office, Chris. One round. Win and I call security off. Put your fists up.",
+      "when": "Parliament pursuit and confrontation"
+    },
+    {
+      "id": "P3_SKI_TRAIN_IN",
+      "speaker": "JAKE",
+      "text": "First run, dude. This is mental constitution training. Pick a clear line. If you fall, breathe and go again.",
+      "key": "P3_SKI_TRAIN_IN",
+      "when": "Three skiing sessions"
+    },
+    {
+      "id": "P3_SKI_TRAIN_OUT",
+      "speaker": "JAKE",
+      "text": "You kept moving. Good. Now we do the course.",
+      "key": "P3_SKI_TRAIN_OUT",
+      "when": "Three skiing sessions"
+    },
+    {
+      "id": "P3_SKI_PROVE_IN",
+      "speaker": "JAKE",
+      "text": "Harder run. Keep your head when it gets fast. That's what you'll need when you face your demon.",
+      "key": "P3_SKI_PROVE_IN",
+      "when": "Three skiing sessions"
+    },
+    {
+      "id": "P3_SKI_PROVE_OUT",
+      "speaker": "JAKE",
+      "text": "See? You can handle pressure. Back to the breathing drill.",
+      "key": "P3_SKI_PROVE_OUT",
+      "when": "Three skiing sessions"
+    },
+    {
+      "id": "P3_SKI_ESCAPE_IN",
+      "speaker": "JAKE",
+      "text": "Last run, dude. The bus is downhill. Use what I taught you. I'm right behind you.",
+      "key": "P3_SKI_ESCAPE_IN",
+      "when": "Three skiing sessions"
+    },
+    {
+      "id": "P3_SKI_ESCAPE_OUT",
+      "speaker": "JAKE",
+      "text": "Sick. You made the bus. Go home and sort things out.",
+      "key": "P3_SKI_ESCAPE_OUT",
+      "when": "Three skiing sessions"
+    }
+  ]
+}
