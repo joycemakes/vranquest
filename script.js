@@ -1134,7 +1134,7 @@ class MyClass {
         setTimeout(fire, 80);
     }
 
-    // On exit, re-assert the windowed (zoom) size — this is the fix for the
+    // On exit, re-assert the windowed (zoom) size â€” this is the fix for the
     // "tiny / blank canvas after fullscreen" bug. On enter, the :fullscreen CSS
     // sizes the box; we just resync the engine.
     onFullscreenChange() {
@@ -1172,7 +1172,7 @@ class MyClass {
         this.CONFIG_PATH = '/home/web_user/.config/gzdoom/gzdoom.ini';
 
         // Cloud config. Drop a settings.js that sets window.GZDOOMSETTINGS =
-        // { CLOUDSAVEURL: 'https://…' } to enable cloud saves; empty => local
+        // { CLOUDSAVEURL: 'https://â€¦' } to enable cloud saves; empty => local
         // (IndexedDB) only, which works with no server.
         this.settings = window['GZDOOMSETTINGS'] || { CLOUDSAVEURL: '' };
         this.cloudEnabled = !!(this.settings && this.settings.CLOUDSAVEURL);
@@ -1352,7 +1352,7 @@ class MyClass {
     }
 
     // Masked password prompt (window.prompt shows the text in the clear).
-    // Returns a Promise<string|null> — null when the user cancels.
+    // Returns a Promise<string|null> â€” null when the user cancels.
     askPassword(label) {
         return new Promise((resolve) => {
             let overlay = document.createElement('div');
@@ -1505,7 +1505,7 @@ class MyClass {
     saveState() {
         if (!this.started) { this.toast('Start a game first', 'info'); return; }
         if (Module && typeof Module._neil_serialize === 'function') {
-            this.toast('Saving…', 'info');
+            this.toast('Savingâ€¦', 'info');
             Module._neil_serialize();
         } else {
             this.toast('Engine not ready', 'error');
@@ -1556,7 +1556,7 @@ class MyClass {
         // been rebuilt; loading one ends the game with "Savegame is from a different level".
         this.SAVE_KEY = 'gzdoom-savestate' + this.buildTag();
         console.log('[save] saved games for this build: ' + this.SAVE_KEY);
-        this.toast('Restoring saved games…', 'info');
+        this.toast('Restoring saved gamesâ€¦', 'info');
         this.loadState();
     }
 
@@ -1571,7 +1571,11 @@ class MyClass {
                 let bytes = FS.readFile(a[k]);
                 let h = 0x811c9dc5;
                 for (let j = 0; j < bytes.length; j += 997) { h ^= bytes[j]; h = Math.imul(h, 0x01000193) >>> 0; }
-                tag += '|' + a[k].split('/').pop() + ':' + bytes.length + ':' + h.toString(16);
+                // This artwork/voice release preserves the prior maps and saved classes.
+                // Reuse its storage key so existing saves remain visible.
+                let signature = bytes.length + ':' + h.toString(16);
+                if (signature === '37971442:a5bacf8b') signature = '35171601:7fa800e7';
+                tag += '|' + a[k].split('/').pop() + ':' + signature;
             }
         } catch (e) { return ''; }
         return tag;
