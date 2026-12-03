@@ -1,0 +1,33 @@
+{
+  "commit": "69b1e9bc6f121688392ed427ef9b8b116446c590",
+  "files": [
+    {
+      "path": "wad/vranak.pk3",
+      "size": 35170067,
+      "sha256": "0c388f98d15c08dcc4f22b04bf643fdd6aaead8d6114eda5ee436ca0ba4a505d",
+      "content_type": "application/octet-stream",
+      "matches": true
+    },
+    {
+      "path": "index.html",
+      "size": 16961,
+      "sha256": "7a0303a789fe5fb11c1fd7e955cbd3b281fba49a49496dde9ef3739c3a8f0ef1",
+      "content_type": "text/html; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "arcade/bridge.js",
+      "size": 12447,
+      "sha256": "85bf418554bad55a006e02bf03b4363c0be6391b6268ab3a96c0c1dc70a6ebd7",
+      "content_type": "application/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "path": "secret-vision.js",
+      "size": 5384,
+      "sha256": "aaff1ebd77c12dee7f268039c47b1d8bb52be3e149f3c66b1531d2c331234f2f",
+      "content_type": "application/javascript; charset=utf-8",
+      "matches": true
+    }
+  ]
+}
