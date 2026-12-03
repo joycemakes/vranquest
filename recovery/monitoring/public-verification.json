@@ -1,0 +1,29 @@
+{
+  "commit": "0c9fea8d6d995455503f07fdbfe473a61fa625e1",
+  "files": [
+    {
+      "path": "index.html",
+      "match": true
+    },
+    {
+      "path": "script.js",
+      "match": true
+    },
+    {
+      "path": "player-analytics.js",
+      "match": true
+    },
+    {
+      "path": "visitors/index.html",
+      "match": true
+    },
+    {
+      "path": "visitors/visitors.js",
+      "match": true
+    },
+    {
+      "path": "visitors/visitors.css",
+      "match": true
+    }
+  ]
+}

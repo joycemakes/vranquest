@@ -105,7 +105,7 @@ async function request(path, options={}) {
 }
 function summary() {
  const s=data.summary||{}, active=percent(s.focused_ms,s.elapsed_ms);
- const at=amount(data.generatedAt)||Date.now()/1000;
+ const at=amount(data.generatedAt)?amount(data.generatedAt)+Math.max(0,Date.now()-reportLoadedAt)/1000:Date.now()/1000;
  const livePlayers=new Set((data.visits||[]).filter(v=>v.status==='playing' && at-amount(v.last_seen)<=60).map(v=>v.player_id).filter(Boolean));
  const cards=[['Playing now',formatNumber(livePlayers.size),'Gameplay signal within 60 seconds'],['Recognised players',formatNumber(s.players),'Distinct browser IDs'],['Returning players',formatNumber(s.returning_players),'More than one visit'],['Visits',formatNumber(s.sessions),'Recorded sessions'],['Playing time',playTime(s.play_ms),'Across recorded players'],['Active window',active===null?'No time yet':Math.round(active)+'%','Focused: '+recordedTime(s.focused_ms)],['Page open',recordedTime(s.elapsed_ms),'Total recorded visit time']];
  $('summary').replaceChildren();
@@ -207,7 +207,7 @@ for(const button of document.querySelectorAll('[data-tab]')){
  button.addEventListener('click',()=>tab(button.dataset.tab));
  button.addEventListener('keydown',event=>{const tabs=['leaderboard','players','visits'];let index=tabs.indexOf(activeTab);if(event.key==='ArrowRight')index=(index+1)%3;else if(event.key==='ArrowLeft')index=(index+2)%3;else if(event.key==='Home')index=0;else if(event.key==='End')index=2;else return;event.preventDefault();tab(tabs[index],true);});
 }
-setInterval(()=>{if(token&&!document.hidden){if(data)render();refresh(true);}},30000);
+setInterval(()=>{if(token&&!document.hidden){if(data){summary();render();}refresh(true);}},30000);
 document.addEventListener('visibilitychange',()=>{if(token&&!document.hidden)refresh(true);});
 if(token)refresh();
 }());
