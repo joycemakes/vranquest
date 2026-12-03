@@ -1,6 +1,7 @@
 from pathlib import Path
-import zipfile,json,hashlib,shutil
-r=Path.cwd();w=r/'build/takeover_20261203/asset-finish';base=r/'site_publish/wad/vranak.pk3';target=r/'web/engine/wad/vranak_difficulty.pk3'
+import zipfile,json,hashlib,shutil,subprocess
+r=Path.cwd();w=r/'build/takeover_20261203/asset-finish';base=w/'release-baseline.pk3';target=r/'web/engine/wad/vranak_difficulty.pk3'
+if not base.exists(): base.write_bytes(subprocess.check_output(['git','-C',str(r/'site_publish'),'show','ea49b3edc6988eb62782d593486b3d7202ef8e50:wad/vranak.pk3']))
 patches={p.relative_to(w/'patch').as_posix():p.read_bytes() for p in (w/'patch').rglob('*') if p.is_file()}
 vp=w/'voicepatch'
 if vp.exists():

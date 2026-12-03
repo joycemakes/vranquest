@@ -5,10 +5,10 @@ def sig(p):
  b=p.read_bytes();h=0x811c9dc5
  for x in b[::997]:h=((h^x)*0x01000193)&0xffffffff
  return str(len(b))+':'+format(h,'x')
-base=sig(r/'site_publish/wad/vranak.pk3');candidate=sig(r/'web/engine/wad/vranak_difficulty.pk3')
+base='35171601:7fa800e7';candidate=sig(r/'web/engine/wad/vranak_difficulty.pk3')
 backup=w/'baseline-script.js'
 if not backup.exists():backup.write_bytes((r/'web/engine/script.js').read_bytes())
-s=backup.read_text();needle="tag += '|' + a[k].split('/').pop() + ':' + bytes.length + ':' + h.toString(16);";assert s.count(needle)==1
+s=backup.read_text(encoding='utf-8');needle="tag += '|' + a[k].split('/').pop() + ':' + bytes.length + ':' + h.toString(16);";assert s.count(needle)==1
 replacement=f'''// This artwork/voice release preserves the prior maps and saved classes.
                 // Reuse its storage key so existing saves remain visible.
                 let signature = bytes.length + ':' + h.toString(16);
