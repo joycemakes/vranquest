@@ -2,7 +2,8 @@
   "desktop": true,
   "mobileFits": true,
   "enterStarts": true,
-  "counter": "06",
+  "flashingCharacterCursor": true,
+  "visiblePrompt": "ENTER YOUR NAME HERE",
   "arcadeTones": [
     523.25,
     783.989990234375,
