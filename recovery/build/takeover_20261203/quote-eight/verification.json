@@ -9,5 +9,7 @@
   "size": 35170067,
   "sha256": "826931e9c004eaa262addf2ca08c7a76da30e9ed4766117a7bdb4ca335879e2d",
   "archive_integrity": true,
-  "other_members_unchanged": true
+  "other_members_unchanged": true,
+  "public_matches": true,
+  "published_commit": "321f9b62cfdfa492b7f67dd6be4cac58102fb522"
 }
