@@ -1,0 +1,515 @@
+--- a/tools/build_p2_assets.py
++++ b/tools/build_p2_assets.py
+@@ -6,6 +6,7 @@
+ import os, json, math
+ import numpy as np
+ from PIL import Image, ImageDraw, ImageFilter
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ CELLS8 = ['front', 'frontleft', 'left', 'backleft', 'back', 'backright', 'right', 'frontright']
+ ROT = {'front': 1, 'frontleft': 2, 'left': 3, 'backleft': 4, 'back': 5, 'backright': 6, 'right': 7, 'frontright': 8}
+@@ -258,6 +259,7 @@
+             p = B.tex_source(t['src'][0], t['src'][1], t['size'])
+             im = Image.open(p).convert('RGB').resize(t['size'], Image.BOX) if p else \
+                 B.placeholder(t['lump'], t['src'], t['size'], kind).convert('RGB')
++            if HR.ON and p: HR.put(folder, t['lump'], HR.resized(p, t['size']), 'cut ' + t['src'][0])     # dev26: 1.5x twin
+             B.write(os.path.join(B.MOD, folder, t['lump'] + '.png'), B.png_bytes(im))
+ 
+ 
+@@ -271,10 +273,13 @@
+     for name, glass, slat in (('VWINDOW', (16, 20, 44), (200, 200, 205)), ('VWNDOWB', (40, 70, 200), (170, 190, 255))):
+         im = Image.new('RGB', (64, 128), (190, 180, 160))
+         if os.path.exists(wall): im.paste(Image.open(wall).convert('RGB').crop((0, 0, 64, 128)), (0, 0))
++        w15 = HR.get('textures', 'VHWALL') if HR.ON and os.path.exists(wall) else None     # dev26: the wall at 1.5x
++        art1 = im.copy() if w15 is not None else None
+         d = ImageDraw.Draw(im)
+         d.rectangle([6, 30, 57, 88], fill=(235, 235, 230)); d.rectangle([9, 33, 54, 85], fill=glass)
+         for y in range(36, 84, 5): d.line([(10, y), (53, y)], fill=slat)
+         d.line([(31, 33), (31, 85)], fill=(235, 235, 230), width=2)
++        if w15 is not None: HR.put('textures', name, HR.overlay(art1, im, w15.crop((0, 0, 96, 192))), 'VHWALL + drawn window')
+         T(name, im)
+     # white panel door with a brass handle
+     im = Image.new('RGB', (64, 128), (232, 230, 222)); d = ImageDraw.Draw(im)
+--- a/tools/build_p3_assets.py
++++ b/tools/build_p3_assets.py
+@@ -15,6 +15,7 @@
+ import os, json, math
+ import numpy as np
+ from PIL import Image, ImageDraw, ImageFilter
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ B = None            # the build_pk3 module
+ GAME = SPR = MOD = DEV = None
+@@ -366,7 +367,19 @@
+     return Image.open(p).convert('RGB').resize(size, Image.BOX) if p else None
+ 
+ 
+-def save(folder, name, im, what):
++def tex15(sid, size):
++    """dev26: tex()'s 1.5x twin, from the full-size cut."""
++    p = B.tex_source(sid, 'tex', size)
++    return HR.resized(p, size) if p else None
++
++
++def arr15(fn, im15):
++    """dev26: a pixel-wise recolouring applied to the 1.5x twin (None stays None)."""
++    return None if im15 is None else Image.fromarray(np.clip(fn(np.array(im15).astype(np.float32)), 0, 255).astype(np.uint8))
++
++
++def save(folder, name, im, what, hi=None):
++    if hi is not None: HR.put(folder, name, hi, what)          # dev26: its 1.5x twin (only computed when HR.ON)
+     B.write(os.path.join(MOD, folder, name + '.png'), B.png_bytes(im.convert('RGB'))); made.append(f'{name} ({what})')
+ 
+ 
+@@ -399,18 +412,24 @@
+         x, y = rng.integers(0, 128, 2); a[y, x] = (255, 255, 255)
+     real = tex('TEX_SNOW', (128, 128))
+     snow = real if real is not None else Image.fromarray(a)
+-    save('flats', 'P3SNOW', snow, 'snow (TEX_SNOW)' if real is not None else 'snow')
++    snow15 = tex15('TEX_SNOW', (128, 128)) if HR.ON and real is not None else None     # dev26: 1.5x (None: no twin)
++    save('flats', 'P3SNOW', snow, 'snow (TEX_SNOW)' if real is not None else 'snow', snow15)
+     # trodden snow (paths, the yard, the ring): the same, greyer, with boot marks
+     t = np.array(snow).astype(np.float32) * np.array([0.86, 0.88, 0.92])
+     tr = Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(tr)
++    tr1 = tr.copy() if snow15 is not None else None
+     for _ in range(26):
+         x, y = rng.integers(4, 120, 2)
+         d.ellipse([int(x), int(y), int(x) + 5, int(y) + 9], fill=(176, 184, 198))
+-    save('flats', 'P3TROD', tr, 'trodden snow')
++    save('flats', 'P3TROD', tr, 'trodden snow',
++         HR.overlay(tr1, tr, arr15(lambda a: a * np.array([0.86, 0.88, 0.92]), snow15)) if snow15 is not None else None)
+     # the side of a snow drift (the low steps in the open ground)
+     dr = np.array(snow).astype(np.float32) * np.array([0.90, 0.93, 0.98])
+     dr[96:] *= 0.94
+-    save('textures', 'P3DRIFT', Image.fromarray(np.clip(dr, 0, 255).astype(np.uint8)), 'snow drift side')
++
++    def drift15(a):                                           # dev26: the same at 1.5x (row 96 -> 144)
++        a = a * np.array([0.90, 0.93, 0.98]); a[HR.hs(96):] *= 0.94; return a
++    save('textures', 'P3DRIFT', Image.fromarray(np.clip(dr, 0, 255).astype(np.uint8)), 'snow drift side', arr15(drift15, snow15))
+     # ice: pale blue-grey with cracks
+     ice = noise_flat(128, (170, 196, 214), (14, 14, 12), 4, 3)
+     d = ImageDraw.Draw(ice)
+@@ -423,9 +442,11 @@
+         x, y = rng.integers(4, 124, 2); r = rng.integers(1, 4)
+         d.ellipse([int(x - r), int(y - r), int(x + r), int(y + r)], outline=(210, 228, 240))
+     real = tex('TEX_ICE', (128, 128))
+-    save('flats', 'P3ICE', real if real is not None else ice, 'frozen stream (TEX_ICE)' if real is not None else 'frozen stream')
++    save('flats', 'P3ICE', real if real is not None else ice, 'frozen stream (TEX_ICE)' if real is not None else 'frozen stream',
++         tex15('TEX_ICE', (128, 128)) if HR.ON and real is not None else None)
+     # pines in snow: the spruce wall, whitened at the top of each tree and on the ground
+     sp = tex('TEX_SPRUCEWALL', (128, 128))
++    sp15 = tex15('TEX_SPRUCEWALL', (128, 128)) if HR.ON and sp is not None else None    # dev26
+     if sp is None: sp = noise_flat(128, (30, 60, 40), (10, 20, 10), 5)
+     a = np.array(sp).astype(np.float32)
+     lum = a.mean(axis=2)
+@@ -433,7 +454,12 @@
+     snowc = np.array([232, 238, 246], np.float32)
+     a = a * (1 - 0.65 * mask[..., None]) + snowc * 0.65 * mask[..., None]
+     a[112:] = a[112:] * 0.3 + snowc * 0.7
+-    save('textures', 'P3PINES', Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), 'snowy pines (from TEX_SPRUCEWALL)')
++
++    def pines15(b, thr=float(np.percentile(lum, 70))):       # dev26: the 1x threshold, row 112 -> 168
++        m = (b.mean(axis=2) > thr).astype(np.float32)[..., None]
++        b = b * (1 - 0.65 * m) + snowc * 0.65 * m; b[HR.hs(112):] = b[HR.hs(112):] * 0.3 + snowc * 0.7; return b
++    save('textures', 'P3PINES', Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), 'snowy pines (from TEX_SPRUCEWALL)',
++         arr15(pines15, sp15))
+     # red cabin: the log wall painted Falun red, white corner trim, snow on the bottom
+     lw = tex('TEX_LOGWALL', (128, 128))
+     if lw is None: lw = noise_flat(128, (110, 70, 40), (20, 14, 8), 6)
+@@ -444,18 +470,20 @@
+     d.rectangle([0, 0, 5, 127], fill=(236, 232, 222)); d.rectangle([122, 0, 127, 127], fill=(236, 232, 222))
+     real = tex('TEX_CABINRED', (128, 128))
+     if real is not None: im = real
+-    save('textures', 'P3REDCB', im, 'red cabin wall (TEX_CABINRED)' if real is not None else 'red cabin wall (from TEX_LOGWALL)')
++    red15 = tex15('TEX_CABINRED', (128, 128)) if HR.ON and real is not None else None   # dev26
++    save('textures', 'P3REDCB', im, 'red cabin wall (TEX_CABINRED)' if real is not None else 'red cabin wall (from TEX_LOGWALL)', red15)
+     # the cabin door on the red wall
+     dr = im.copy(); d = ImageDraw.Draw(dr)
+     d.rectangle([28, 24, 99, 127], fill=(70, 44, 26)); d.rectangle([28, 24, 99, 127], outline=(236, 232, 222), width=3)
+     for x in (44, 62, 80): d.line([(x, 28), (x, 127)], fill=(52, 32, 18))
+     d.ellipse([84, 78, 90, 84], fill=(190, 170, 120))
+-    save('textures', 'P3DOOR', dr, 'cabin door')
++    save('textures', 'P3DOOR', dr, 'cabin door', HR.overlay(im, dr, red15) if red15 is not None else None)
+     # inside the cabin: the log wall, warm
+     a = np.array(lw).astype(np.float32) * np.array([1.08, 0.98, 0.86]) + 8
+     real = tex('TEX_CABININ', (128, 128))
+     save('textures', 'P3CABIN', real if real is not None else Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)),
+-         'cabin inside (TEX_CABININ)' if real is not None else 'cabin inside (TEX_LOGWALL warm)')
++         'cabin inside (TEX_CABININ)' if real is not None else 'cabin inside (TEX_LOGWALL warm)',
++         tex15('TEX_CABININ', (128, 128)) if HR.ON and real is not None else None)
+     # bark for the stump sides, rings for the tops, log top
+     bark = noise_flat(64, (92, 64, 40), (22, 16, 10), 7, 0.8).resize((64, 64))
+     d = ImageDraw.Draw(bark)
+@@ -471,8 +499,9 @@
+     save('flats', 'P3LOGF', snowify(logf, 0.3), 'log top')
+     # ravine rock
+     mr = tex('TEX_MOSSROCK', (128, 128))
++    mr15 = tex15('TEX_MOSSROCK', (128, 128)) if HR.ON and mr is not None else None       # dev26
+     if mr is None: mr = noise_flat(128, (110, 110, 110), (20, 20, 20), 8)
+-    save('textures', 'P3ROCK', snowify(mr, 0.18), 'ravine rock (TEX_MOSSROCK)')
++    save('textures', 'P3ROCK', snowify(mr, 0.18), 'ravine rock (TEX_MOSSROCK)', snowify(mr15, 0.18) if mr15 is not None else None)
+     # the rope net on the climbing posts
+     net = Image.new('RGB', (64, 64), (60, 46, 32)); d = ImageDraw.Draw(net)
+     for k in range(-64, 64, 12):
+@@ -497,13 +526,18 @@
+         d.polygon([(x - 7, H), (x + 7, H), (x, H - h)], fill=(40, 62, 56))
+         d.polygon([(x - 3, H - h + 8), (x + 3, H - h + 8), (x, H - h)], fill=(226, 232, 240))
+     save('textures', 'P3DSKY', sk, 'winter day sky')
+-    ns = tex('TEX_AURORANIGHT', (256, 256))
+-    if ns is None: ns = tex('TEX_NORDICSKY', (256, 256))
++    ns = tex('TEX_AURORANIGHT', (256, 256)); ns_sid = 'TEX_AURORANIGHT'
++    if ns is None: ns = tex('TEX_NORDICSKY', (256, 256)); ns_sid = 'TEX_NORDICSKY'
++    ns15 = None
+     if ns is not None:
+         ns = ns.resize((512, 256), Image.BOX).crop((0, 64, 512, 256)).resize((512, 128), Image.BOX)
++        if HR.ON:                                              # dev26: the same stretch and crop at 1.5x
++            F = HR.framed(B.tex_source(ns_sid, 'tex', (256, 256)))
++            if F is not None:
++                ns15 = F.convert('RGB').resize((768, 384), Image.BOX).crop((0, 96, 768, 384)).resize((768, 192), Image.BOX)
+     else:
+         ns = noise_flat(128, (10, 20, 40), (6, 20, 10), 11).resize((512, 128))
+-    save('textures', 'P3NSKY', ns, 'northern lights (TEX_NORDICSKY)')
++    save('textures', 'P3NSKY', ns, 'northern lights (TEX_NORDICSKY)', ns15)
+     # the mood board as a wall texture too (beside the cabin door) is drawn as a sprite instead (it can go crooked)
+ 
+ 
+--- a/tools/build_p4_assets.py
++++ b/tools/build_p4_assets.py
+@@ -12,6 +12,7 @@
+ import garage_assets
+ import numpy as np
+ from PIL import Image, ImageDraw, ImageFilter, ImageOps
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ CELLS8 = ['front', 'frontleft', 'left', 'backleft', 'back', 'backright', 'right', 'frontright']
+ ROT = {'front': 1, 'frontleft': 2, 'left': 3, 'backleft': 4, 'back': 5, 'backright': 6, 'right': 7, 'frontright': 8}
+@@ -446,26 +447,36 @@
+                             ('P4SMELY', 'TEX_SMELLYDOOR', (64, 128)), ('P4SONW', 'TEX_SONROOM', (128, 128))):
+         im = _tex(B, sid, size)
+         if im is None: im = B.placeholder(lump, (sid, 'tex'), size, 'texture').convert('RGB')
++        elif HR.ON: HR.put('textures', lump, HR.resized(B.tex_source(sid, 'tex', size), size), 'cut ' + sid)   # dev26
+         T(lump, im)
+     for lump, sid, size in (('P4HFLOR', 'TEX_HOMEFLOOR', (128, 128)), ('P4KFLOR', 'TEX_TILE', (128, 128)),
+                             ('P4GRASS', 'TEX_TURF', (128, 128))):
+         im = _tex(B, sid, size)
+         if im is None: im = B.placeholder(lump, (sid, 'tex'), size, 'flat').convert('RGB')
++        elif HR.ON: HR.put('flats', lump, HR.resized(B.tex_source(sid, 'tex', size), size), 'cut ' + sid)      # dev26
+         F(lump, im)
+     # garden fence (ITEMS_GARDEN fence when cut, else TEX_FENCE) and the hedge
+     g = _cell(B, 'ITEMS_GARDEN', 'fence')
++    if HR.ON:                                                  # dev26: the same cut (resize's default filter) at 1.5x
++        if g is not None: f15 = HR.resized(os.path.join(B.GAME, 'ITEMS_GARDEN', 'fence.png'), (128, 64), None)
++        else: f15 = HR.get('textures', 'P4FENCE'); f15 = f15.crop((0, 0, 192, 96)) if f15 is not None else None
++        HR.put('textures', 'P4FNCE', f15, 'ITEMS_GARDEN fence' if g is not None else 'P4FENCE crop')
+     T('P4FNCE', g.convert('RGB').resize((128, 64)) if g is not None else Image.open(os.path.join(B.MOD, 'textures', 'P4FENCE.png')).convert('RGB').crop((0, 0, 128, 64)))
+     g = _cell(B, 'ITEMS_GARDEN', 'hedge')
+-    if g is not None: T('P4HEDG', g.convert('RGB').resize((128, 128)))
++    if g is not None:
++        if HR.ON: HR.put('textures', 'P4HEDG', HR.resized(os.path.join(B.GAME, 'ITEMS_GARDEN', 'hedge.png'), (128, 128), None), 'ITEMS_GARDEN hedge')
++        T('P4HEDG', g.convert('RGB').resize((128, 128)))
+     else:
+         a = rng.integers(0, 40, (128, 128, 1)) + np.array([30, 80, 30]); im = Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))
+         T('P4HEDG', im); B.placeholders.append(('P4HEDG', 'ITEMS_GARDEN/hedge (drawn stand-in)'))
+     # a window at night with blinds (home wall round it)
+     wall = Image.open(os.path.join(B.MOD, 'textures', 'P4HWALL.png')).convert('RGB')
++    wall15 = HR.get('textures', 'P4HWALL') if HR.ON else None    # dev26: the wall at 1.5x; the drawn trim laid over it
+     im = wall.crop((0, 0, 64, 128)).copy(); d = ImageDraw.Draw(im)
+     d.rectangle([6, 30, 57, 88], fill=(235, 235, 230)); d.rectangle([9, 33, 54, 85], fill=(18, 22, 46))
+     for y in range(36, 84, 5): d.line([(10, y), (53, y)], fill=(190, 190, 196))
+     d.line([(31, 33), (31, 85)], fill=(235, 235, 230), width=2)
++    if wall15 is not None: HR.put('textures', 'P4WIND', HR.overlay(wall.crop((0, 0, 64, 128)), im, wall15.crop((0, 0, 96, 192))), 'P4HWALL + drawn window')
+     T('P4WIND', im)
+     # the printed photographs on his wall
+     im = wall.copy()
+@@ -473,6 +484,7 @@
+         photo = _cell(B, 'PHOTOS_BABY', f'baby{1 + i % 4}')
+         photo = photo.crop(photo.getchannel('A').getbbox()).resize((26, 32), Image.Resampling.BOX)
+         im.paste(photo, (x, y), photo)
++    if wall15 is not None: HR.put('textures', 'P4PHOT', HR.overlay(wall, im, wall15), 'P4HWALL + printed photographs')
+     T('P4PHOT', im)
+     # white panel door; the garage door (ribbed metal)
+     im = Image.new('RGB', (64, 128), (232, 230, 222)); d = ImageDraw.Draw(im)
+--- a/tools/build_p6_assets.py
++++ b/tools/build_p6_assets.py
+@@ -13,6 +13,7 @@
+ from PIL import Image, ImageDraw, ImageFont
+ 
+ import build_assets as A
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ T = os.path.dirname(os.path.abspath(__file__)); DEV = os.path.dirname(T); SHARED = DEV   # live copy: the art is under the project root
+ GAME = os.path.join(SHARED, 'art', 'game'); HIRES = os.path.join(SHARED, 'art', 'sprites')
+@@ -167,6 +168,7 @@
+         if drawn is not None:
+             f = os.path.join(GAME, drawn[0], drawn[1])
+             if os.path.exists(f):
++                if HR.ON and folder in ('textures', 'flats'): HR.put(folder, name, HR.resized(f, im.size, Image.LANCZOS), 'cut ' + drawn[0])   # dev26
+                 B.write(os.path.join(B.MOD, folder, name + '.png'), B.png_bytes(Image.open(f).convert('RGB').resize(im.size, Image.LANCZOS), grab))
+                 return
+         B.write(os.path.join(B.MOD, folder, name + '.png'), B.png_bytes(im.convert('RGB') if rgb else im, grab))
+--- a/tools/build_pk3.py
++++ b/tools/build_pk3.py
+@@ -22,6 +22,7 @@
+ import build_p6_assets as P6  # noqa: E402  (P6: appends Part 6's sprites, stills and textures to A's lists on import)
+ import build_dp_assets as DP  # noqa: E402  (DP: the Doom pass (dev12): appends its sprites, textures and still on import)
+ import build_pq_assets as PQ  # noqa: E402  (PQ: Part Five remade, Quebec (dev14): appends its textures and stills on import)
++import hires15 as HR  # noqa: E402  (dev26: --hires-src also makes 1.5x twins of the composed walls/flats in build/hires_src)
+ 
+ GAME = os.path.join(ROOT, 'art', 'game'); MOD = os.path.join(ROOT, 'mod'); BUILD = os.path.join(ROOT, 'build')   # dev22: ROOT is dev22 (art, voice, music, web are junctions to the shared folders)
+ MUSIC_SRC = os.path.join(ROOT, 'music', 'out')
+@@ -53,6 +54,7 @@
+ def write(path, data):
+     os.makedirs(os.path.dirname(path), exist_ok=True)
+     with open(path, 'wb') as f: f.write(data)
++    if HR.ON: HR.wrote(path, data)          # dev26: binds a 1.5x twin to these exact bytes (or drops a stale one)
+ 
+ 
+ # ---------------------------------------------------------------- anchors (same rules as tools/slice.py)
+@@ -875,6 +877,7 @@
+             p = tex_source(t['src'][0], t['src'][1], t['size'])
+             if p:
+                 im = Image.open(p).convert('RGB').resize(t['size'], Image.BOX)
++                if HR.ON: HR.put(folder, t['lump'], HR.resized(p, t['size']), 'cut ' + t['src'][0])
+             else:
+                 im = placeholder(t['lump'], t['src'], t['size'], kind).convert('RGB')
+             write(os.path.join(MOD, folder, t['lump'] + '.png'), png_bytes(im))
+@@ -883,22 +886,37 @@
+     for t in A.POSTERS:
+         w, h = t['size']
+         base = Image.new('RGB', (w, h), (205, 190, 150))
++        base15 = Image.new('RGB', HR.hsize((w, h)), (205, 190, 150)) if HR.ON else None        # dev26: the 1.5x twin
+         if wall_p:
+             wt = Image.open(wall_p).convert('RGB').resize((64, 64), Image.BOX)
+             for y in range(0, h, 64):
+                 for x in range(0, w, 64): base.paste(wt, (x, y))
++            wt15 = HR.resized(wall_p, (64, 64)) if HR.ON else None
++            if wt15 is not None:
++                for y in range(0, h, 64):
++                    for x in range(0, w, 64): base15.paste(wt15, (HR.hs(x), HR.hs(y)))
++            else: base15 = None
++        else: base15 = None
+         # half as big again as before (84 x 165), as low as the wall allows: the middle is about 90 units up, the
+         # bottom 6 above the floor (the walls are 192 high; the texture hangs from the ceiling)
+         PW, PH, PY = 84, 165, 192 - 6 - 165
+         p = os.path.join(GAME, t['src'][0], t['src'][1] + '.png')
+         if os.path.exists(p):
+-            po = Image.open(p).convert('RGBA'); po = po.crop(po.getbbox() or (0, 0, po.width, po.height))
++            po = Image.open(p).convert('RGBA'); bb = po.getbbox() or (0, 0, po.width, po.height); po = po.crop(bb)
+             s = min(PW / po.width, PH / po.height)
+             po = po.resize((max(1, round(po.width * s)), max(1, round(po.height * s))), Image.LANCZOS)
+-            base.paste(po, ((w - po.width) // 2, PY + (PH - po.height) // 2), po)
++            px, py = (w - po.width) // 2, PY + (PH - po.height) // 2
++            base.paste(po, (px, py), po)
++            F = HR.framed(p) if base15 is not None else None
++            if F is not None:                                   # the same poster area, from the full-size cut
++                g = Image.open(p).size; rx, ry = F.width / g[0], F.height / g[1]
++                HR.paste_mapped(base15, F, (bb[0] * rx, bb[1] * ry, bb[2] * rx, bb[3] * ry),
++                               (px * 1.5, py * 1.5, (px + po.width) * 1.5, (py + po.height) * 1.5), Image.LANCZOS)
++            else: base15 = None
+         else:
+             ph = placeholder(t['lump'], t['src'], (PW, PH), 'texture')
+-            base.paste(ph, ((w - PW) // 2, PY))
++            base.paste(ph, ((w - PW) // 2, PY)); base15 = None
++        if base15 is not None: HR.put('textures', t['lump'], base15, 'TEX_WALL tiles + ' + t['src'][0])
+         write(os.path.join(MOD, 'textures', t['lump'] + '.png'), png_bytes(base))
+     procedural_textures()
+ 
+@@ -974,16 +992,24 @@
+     # the lit green running-figure sign over the alcove (80 wide, 256 tall: the sign at the bottom, wall above)
+     wall_png = os.path.join(MOD, 'textures', 'VAUDWAL.png')
+     sg = Image.new('RGB', (80, 256), (30, 30, 60))
++    sg15 = None
+     if os.path.exists(wall_png):
+         wt = Image.open(wall_png).convert('RGB')
+         for yy in range(0, 256, wt.height):
+             for xx in range(0, 80, wt.width): sg.paste(wt, (xx, yy))
++        wt15 = HR.get('textures', 'VAUDWAL') if HR.ON else None             # dev26: the wall tiled at 1.5x
++        if wt15 is not None:
++            sg15 = Image.new('RGB', HR.hsize((80, 256)), (30, 30, 60))
++            for yy in range(0, 256, wt.height):
++                for xx in range(0, 80, wt.width): sg15.paste(wt15, (HR.hs(xx), HR.hs(yy)))
++            sg1 = sg.copy()
+     d2 = ImageDraw.Draw(sg)
+     d2.rectangle([4, 214, 75, 252], fill=(18, 150, 60), outline=(200, 255, 210), width=2)
+     d2.ellipse([12, 218, 20, 226], fill=(245, 255, 245))
+     d2.line([(16, 226), (22, 236), (14, 246)], fill=(245, 255, 245), width=3); d2.line([(22, 236), (30, 246)], fill=(245, 255, 245), width=3)
+     d2.line([(10, 230), (28, 228)], fill=(245, 255, 245), width=2)
+     d2.rectangle([34, 226, 48, 236], fill=(245, 255, 245)); d2.polygon([(48, 220), (66, 231), (48, 242)], fill=(245, 255, 245))
++    if sg15 is not None: HR.put('textures', 'VEXITSG', HR.overlay(sg1, sg, sg15), 'VAUDWAL tiles + drawn sign')
+     save('textures', 'VEXITSG', sg, 'lit fire exit sign over the alcove')
+     save('textures', 'VFIRE', im, 'fire exit door')
+     # store-room shelves with boxes and tins
+@@ -1044,6 +1070,7 @@
+                             ('VTOILD', 'TEX_TOILETDOOR', (80, 112)), ('VCUBIC', 'TEX_CUBICLE', (128, 128))):
+         p = os.path.join(GAME, sid, 'tex.png')
+         if os.path.exists(p):
++            if HR.ON: HR.put('textures', name, HR.resized(p, size, Image.LANCZOS), 'cut ' + sid)
+             save('textures', name, Image.open(p).convert('RGB').resize(size, Image.LANCZOS), sid + ' (drawn)')
+         elif name in ('VTOILD', 'VCUBIC'):
+             save('textures', name, placeholder(name, (sid, 'tex'), size, 'texture').convert('RGB'), sid + ' (placeholder)')
+@@ -1053,6 +1080,9 @@
+         c = Image.open(p).convert('RGBA'); bb = c.getbbox(); c = c.crop(bb) if bb else c
+         face = c.crop((0, c.height // 3, c.width, c.height)).convert('RGB').resize((64, 64), Image.LANCZOS)
+         top = c.crop((0, 0, c.width, c.height // 3)).convert('RGB').resize((64, 64), Image.LANCZOS)
++        if HR.ON and bb:                                             # dev26: the same crops of the full-size cut
++            HR.put('textures', 'VCRATE', HR.resized(p, (64, 64), Image.LANCZOS, box1=(bb[0], bb[1] + c.height // 3, bb[2], bb[3])), 'cut ITEMS_CRATES')
++            HR.put('flats', 'VCRATEF', HR.resized(p, (64, 64), Image.LANCZOS, box1=(bb[0], bb[1], bb[2], bb[1] + c.height // 3)), 'cut ITEMS_CRATES')
+         save('textures', 'VCRATE', face, 'ITEMS_CRATES crate (drawn)'); save('flats', 'VCRATEF', top, 'ITEMS_CRATES crate top (drawn)')
+ 
+ 
+@@ -1384,7 +1414,10 @@
+         if os.path.isdir(d): shutil.rmtree(d)
+     for f in GENERATED_FILES:
+         if os.path.exists(os.path.join(MOD, f)): os.remove(os.path.join(MOD, f))
+-    import inbuild_art; inbuild_art.main()                                         # b8: the 17 refused sheets made in the build (art/game/<ID>/MADE_IN_BUILD.txt)
++    # dev26: --hires-src also writes 1.5x twins of the walls and flats the builders compose to build/hires_src (read by
++    # tools/make_hires.py through tools/build_hires_pk3.py); without it nothing extra is computed and mod/ is the same
++    if '--hires-src' in sys.argv: HR.enable(ROOT, MOD, os.path.join(BUILD, 'hires_src'))
++    import inbuild_art; inbuild_art.main()                                        # b8: the 17 refused sheets made in the build (art/game/<ID>/MADE_IN_BUILD.txt)
+     build_sprites(); build_graphics(); build_textures()
+     import oa_assets; oa_assets.build(sys.modules[__name__])                      # OA: On Air (MAP09), Lexie and Rikki (data in tools/onair)
+     import build_p2_assets; build_p2_assets.build(sys.modules[__name__])          # P2: Part 2 sprites, graphics, textures
+@@ -1420,6 +1453,7 @@
+                     os.path.join(ROOT, 'third_party', 'fonts', 'caveat', 'Caveat-VariableFont_wght.ttf'), MOD], check=True)
+     import b22_cards; b22_cards.build(sys.modules[__name__])                      # dev22: handwritten cards (CARD_<KEY>, only the ones checked word for word)
+     import build_hot_assets; build_hot_assets.main(MOD)                           # dev28: the hotline's pictures (batch 25) cut from art/raw
++    HR.finish()                                                                     # dev26: build/hires_src/manifest.json (only with --hires-src)
+     names = lump_names()
+     errors, used = check_references(names)
+     if errors:
+--- a/tools/make_hires.py
++++ b/tools/make_hires.py
+@@ -86,9 +86,49 @@
+     return idx
+ 
+ 
++def load_twins(mod):
++    """dev26: the 1.5x twins the asset builders made with build_pk3.py --hires-src (build/hires_src beside mod/).
++    Returns {'sub/LUMP': twin path} for every twin whose recorded 1x bytes are exactly the lump now in mod/."""
++    d = os.path.join(os.path.dirname(os.path.abspath(mod)), 'build', 'hires_src')
++    try: man = json.load(open(os.path.join(d, 'manifest.json'), encoding='utf-8'))
++    except Exception: return {}
++    out = {}
++    for k, v in man.get('lumps', {}).items():
++        sub, lump = k.split('/')
++        tp = os.path.join(d, sub, lump + '.png')
++        lp = os.path.join(mod, sub, lump + '.png')
++        if not (os.path.exists(tp) and os.path.exists(lp)): continue
++        if hashlib.sha1(open(lp, 'rb').read()).hexdigest() != v['sha1']: continue      # stale: the 1x changed since
++        out[k] = tp
++    return out
++
++
++def make_twin(lump, out, tp, fmt, q):
++    """dev26: encode a builder-made twin as it is (it is already 1.5x the lump; GZDoom shows it at the lump's size)."""
++    data_t = open(tp, 'rb').read()
++    ck = hashlib.sha1(open(lump, 'rb').read() + data_t + f'|twin|{fmt}|{q}'.encode()).hexdigest()
++    cache = os.path.join(CACHE, ck[:2], ck + '.' + fmt)
++    if os.path.exists(cache):
++        data = open(cache, 'rb').read()
++    else:
++        im = Image.open(io.BytesIO(data_t)); im.load()
++        buf = io.BytesIO()
++        if fmt == 'webp': im.save(buf, 'WEBP', quality=q, method=6, alpha_quality=100)
++        else: im.save(buf, 'PNG', optimize=True)
++        data = buf.getvalue()
++        try:
++            os.makedirs(os.path.dirname(cache), exist_ok=True)
++            with open(cache + '.tmp', 'wb') as f: f.write(data)
++            os.replace(cache + '.tmp', cache)
++        except OSError: pass
++    with open(out, 'wb') as f: f.write(data)
++    return out, len(data)
++
++
+ def make_one(job):
+     """job: (lump path, out path, sid, base, transform, kind, size, scale) -> (out, bytes) or (None, reason)."""
+     lump, out, sid, base, tr, kind, (w, h), scale, fmt, q = job
++    if sid == '@twin': return make_twin(lump, out, base, fmt, q)
+     # cache (build/hires_cache): the same lump, cut, scale and format give the same picture, so a rebuild only encodes
+     # what changed (a full WebP encode of every picture takes about 11 minutes on this PC)
+     sp = os.path.join(SPR, sid, base + '.png')
+@@ -144,6 +184,8 @@
+         for f in os.listdir(hd): os.remove(os.path.join(hd, f))
+     os.makedirs(hd, exist_ok=True)
+     jobs, unmatched, skipped, seen = [], [], [], set()
++    twins = load_twins(mod)                                         # dev26: builder-made 1.5x twins (composed walls/flats)
++    log(f'{len(twins)} current builder twins in build/hires_src')
+     for sub in LUMP_DIRS:
+         d = os.path.join(mod, sub)
+         if not os.path.isdir(d): continue
+@@ -154,6 +196,8 @@
+             try: im = Image.open(p); im.load()
+             except Exception: unmatched.append((sub, lump, 'unreadable')); continue
+             m = idx.get(key(norm(im)))
++            if not m and f'{sub}/{lump}' in twins:                  # dev26: no cut matches, the builder made a twin
++                m = ('@twin', twins[f'{sub}/{lump}'], 'twin', 'texture')
+             if not m: unmatched.append((sub, lump, f'{im.width}x{im.height}')); continue
+             sid, base, tr, kind = m
+             cat = CATS.get(kind, 'other')
+--- a/tools/oa_assets.py
++++ b/tools/oa_assets.py
+@@ -11,6 +11,7 @@
+ import os, sys, json, math
+ import numpy as np
+ from PIL import Image, ImageDraw, ImageFont
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(T); DEV = os.path.join(T, 'onair')   # live: On Air's own data (quiz, voice lists, cut art) in tools/onair
+ GAME = os.path.join(ROOT, 'art', 'game'); RAW = os.path.join(ROOT, 'art', 'raw')
+@@ -717,6 +718,14 @@
+     if p and os.path.exists(p): return Image.open(p).convert('RGB').resize(size, Image.BOX), True
+     if d and os.path.exists(os.path.join(d, 'tex.png')): return Image.open(os.path.join(d, 'tex.png')).convert('RGB').resize(size, Image.BOX), True
+     return draw(size), False
++
++
++def tex_or15(sid, size):
++    """dev26: tex_or()'s 1.5x twin, from the full-size cut beside the game copy it used (None if drawn here)."""
++    d = sheet_dir(sid) if sid else None
++    for c in ('tex_128.png', 'tex.png'):
++        if d and os.path.exists(os.path.join(d, c)): return HR.resized(os.path.join(d, c), size)
++    return None
+ 
+ 
+ def t_keypad(size):
+@@ -969,6 +978,7 @@
+     # textures and flats
+     for name, sid, size, fn in TEXTURES:
+         im, real = tex_or(name, sid, size, fn)
++        if HR.ON and real: HR.put('textures', name, tex_or15(sid, size), 'cut ' + sid)      # dev26: 1.5x twin
+         B.write(os.path.join(MOD, 'textures', name + '.png'), B.png_bytes(im))
+         B.procedural.append(f'{name} ({"from " + sid if real else "procedural"})')
+     for name, sid, size, fn in FLATS:
+--- a/tools/po_assets.py
++++ b/tools/po_assets.py
+@@ -12,6 +12,7 @@
+ from PIL import Image, ImageDraw, ImageFilter
+ 
+ import build_p2_assets as P2
++import hires15 as HR        # dev26: 1.5x twins (only with build_pk3.py --hires-src)
+ 
+ QUEUERS = [('POQ1', 'PO_QUEUE1_STAND'), ('POQ2', 'PO_QUEUE2_STAND'), ('POQ3', 'PO_QUEUE3_STAND'),
+            ('POQ4', 'PO_QUEUE4_STAND'), ('POQ5', 'PO_QUEUE5_STAND')]
+@@ -173,6 +174,7 @@
+             p = B.tex_source(t['src'][0], t['src'][1], t['size'])
+             im = Image.open(p).convert('RGB').resize(t['size'], Image.BOX) if p else proc_surface(B, t['lump'], t['size'])
+             if not p: B.placeholders.append((t['lump'], f"{t['src'][0]}/{t['src'][1]} (procedural meanwhile)"))
++            elif HR.ON: HR.put(folder, t['lump'], HR.resized(p, t['size']), 'cut ' + t['src'][0])         # dev26: 1.5x twin
+             B.write(os.path.join(B.MOD, folder, t['lump'] + '.png'), B.png_bytes(im.convert('RGB')))
+     Tw = lambda n, im: B.write(os.path.join(B.MOD, 'textures', n + '.png'), B.png_bytes(im.convert('RGB')))
+     Fw = lambda n, im: B.write(os.path.join(B.MOD, 'flats', n + '.png'), B.png_bytes(im.convert('RGB')))
+@@ -221,8 +223,14 @@
+         p = os.path.join(root, 'PM_FACES', 'smile.png')
+         if os.path.exists(p): face = Image.open(p).convert('RGBA'); break
+     if face is not None:
++        full = face
+         face = face.resize((42, max(1, round(face.height * 42 / face.width))), Image.LANCZOS).crop((0, 0, 42, 54))
++        if HR.ON and os.path.dirname(os.path.dirname(p)).endswith('sprites'):
++            # dev26: the code-drawn wall and frame at 1.5x (nearest), the full-size smile mapped over the same area
++            hh = max(1, round(full.height * 42 / full.width))
++            ph15 = HR.paste_mapped(HR.up(im), full, (0, 0, full.width, 54 * full.height / hh), (16.5, 25.5, 79.5, 106.5), Image.LANCZOS)
+         im.paste(face, (11, 17), face)
++        if HR.ON and os.path.dirname(os.path.dirname(p)).endswith('sprites'): HR.put('textures', 'VPOPHOT', ph15, 'drawn wall + PM_FACES smile')
+     else:
+         B.placeholders.append(('VPOPHOT', 'PM_FACES/smile'))
+     Tw('VPOPHOT', im)
