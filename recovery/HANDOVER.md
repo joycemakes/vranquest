@@ -119,4 +119,4 @@ The name-entry stylesheet now loads from index.html before the name-entry script
 
 The difficulty portraits' expression cycle and breathing movement now run at exactly half their previous speed. The cycle is 210 menu ticks instead of 105, with expression timing divided by two. Selection remains immediate. The focused muted menu check passed compilation, hover animation, A/D navigation, wraparound and Enter, Space and E confirmation. Only zscript/vrk_menu.zs changes inside the core archive; all other members and menu classes are verified unchanged. Candidate core SHA-256: e338e0155530b1d6a37df54d9f82c5be4fb9f9b71d21ef889b3d3dc0a3ce4efe.
 
-Next step for both fixes: publish index.html, visitors.js and the tested core archive, then verify Pages and all three public file hashes.
+Both fixes are live. Main commit 64c21aa45efe47c80082aacc0577a16f93061bdb was pushed and remote-verified. Pages workflow 47195858929 succeeded. index.html, visitors.js and the full core archive all match their committed public-file hashes. No unfinished work remains for these two fixes.
