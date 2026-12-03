@@ -1,0 +1,141 @@
+// HUD (dev19): the new bar, the weapon ring, the tutorial and the Arsenal brochure (DESIGN_HUD.md). Vran's notes
+// (_VRAN) and the what-for lines (_FOR) are DESIGN_HUD.md section 3 word for word; the facts (_FACTS) are written for
+// the game from the numbers in zscript/vrk_arsenal.zs and vrk_spells.zs.
+[enu default]
+
+HUD_HEALTH = "HEALTH";
+HUD_FOCUSCOST = "%d FOCUS";
+HUD_LEAVE = "LEAVE ONE BEHIND";
+HUD_LEAVE_NEW = "Leave the new one on the floor";
+HUD_LEAVE_HOW = "Point and click: leave that one. Right click: leave the new one.";
+HUD_RELEARNED = "Relearned: %s (rank kept)";
+HUD_JAKE_LEND = "JAKE: You'll want this back for this one. Try not to forget it twice.";
+HUD_TUT_TITLE = "EVERYTHING YOU CARRY IS ON ONE RING";
+HUD_TUT_1 = "Hold Q: the ring. Point, let go of Q.";
+HUD_TUT_2 = "Tap Q: swap back.";
+HUD_TUT_3 = "Scroll wheel or 1 to 9: choose.";
+HUD_HOWTO_TITLE = "HOW TO CARRY IT";
+HUD_HOWTO_4 = "Every level starts with fists and spells.";
+HUD_HOWTO_VRAN = "Read this before the fight, not during. - V.";
+HUD_NOTYET = "Not yet found";
+HUD_NOTYET_LINE = "Not found yet. Each level has a weapon or two lying about; spells are learned along the way.";
+HUD_KEYLINE = "Key %d";
+HUD_KEYWHEEL = "On the ring: hold Q";
+HUD_NOTCARRIED = "Not carried now";
+HUD_RANKLINE = "Rank %s: %d kills. Next rank at %d.";
+HUD_RANKTOP = "Rank III: %d kills. As good as it gets.";
+HUD_EQUIPKEYS = "E: equip";
+HUD_LEFTBEHIND = "Left behind. It will be on the floor where you stand.";
+
+HUD_A_FISTS = "Fists";
+HUD_A_FISTS_FACTS = "Tap Fire: jab. Hold Fire, then release: haymaker. No ammunition.";
+HUD_A_FISTS_FOR = "Short reach. The heavy punch takes time to charge.";
+HUD_A_FISTS_VRAN = "Free, reusable, and they've never once asked me for rent.";
+
+HUD_A_SPARKFIST = "Spark Fist";
+HUD_A_SPARKFIST_FACTS = "Fire punches with lightning. No Focus cost. Rank II arcs to three foes; III adds a thunderclap.";
+HUD_A_SPARKFIST_FOR = "Close range. A stronger punch still needs a clear opening.";
+HUD_A_SPARKFIST_VRAN = "It started in a cinema. I'd like to think it was the film.";
+
+HUD_A_KNIFE = "Carving knife";
+HUD_A_KNIFE_FACTS = "Hold Fire to stab: 30-36 damage. No ammunition.";
+HUD_A_KNIFE_FOR = "Fast and quiet, but you must get close.";
+HUD_A_KNIFE_VRAN = "It came with the house. So did a lot of things. I kept this.";
+
+HUD_A_CLEAVER = "Cleaver";
+HUD_A_CLEAVER_FACTS = "Hold Fire to chop: 60-72 damage. No ammunition.";
+HUD_A_CLEAVER_FOR = "Heavy damage at close range. Slow recovery leaves an opening.";
+HUD_A_CLEAVER_VRAN = "Heavy. Somebody's kitchen is missing it. It wants using properly.";   // b12 (TEXT_CLARITY c): the Cook drops nothing now
+
+HUD_A_CHAINSAW = "Chainsaw";
+HUD_A_CHAINSAW_FACTS = "Hold Fire to cut: 12-18 damage per bite. Uses fuel; holds 100.";
+HUD_A_CHAINSAW_FOR = "Close contact only. It pulls you towards the target and drains fuel.";
+HUD_A_CHAINSAW_VRAN = "Jake keeps it in the shed next to the self-help books.";
+
+HUD_A_NAILGUN = "Nail gun";
+HUD_A_NAILGUN_FACTS = "Hold Fire to fire nails: 14-18 damage each. Holds 120 nails.";
+HUD_A_NAILGUN_FOR = "Steady aim, but nails travel to the target. Lead moving enemies.";
+HUD_A_NAILGUN_VRAN = "Seventy-two nails. I counted. Somebody had to.";   // b12 (TEXT_CLARITY c): the pickup gives 72
+
+HUD_A_PISTOL = "Pistol";
+HUD_A_PISTOL_FACTS = "Fire shoots for 15-20 damage. One bullet per shot; holds 200.";
+HUD_A_PISTOL_FOR = "Release Fire between aimed shots. Holding it adds spread. Shares bullets with rifle and SMG.";
+HUD_A_PISTOL_VRAN = "Off a guard. He was very polite about it.";
+
+HUD_A_SHOTGUN = "Shotgun";
+HUD_A_SHOTGUN_FACTS = "Fire shoots seven pellets, 12-16 damage each. One shell per shot; holds 40.";
+HUD_A_SHOTGUN_FOR = "Strong up close. Wide spread loses damage at range; slow pump between shots.";
+HUD_A_SHOTGUN_VRAN = "From Jake's shed. He said take it. He says a lot of things.";   // b12 (TEXT_CLARITY c): the shed, not the Landlord
+
+HUD_A_RIFLE = "Hunting rifle";
+HUD_A_RIFLE_FACTS = "Fire shoots straight for 85-110 damage. One bullet per shot.";
+HUD_A_RIFLE_FOR = "Accurate at long range. Slow bolt cycle; shares bullets with pistol and SMG.";
+HUD_A_RIFLE_VRAN = "Borrowed. I'll give it back. I've said that before.";   // b12 (TEXT_CLARITY c): no Eskimo drops one now
+
+HUD_A_SMG = "Submachine gun";
+HUD_A_SMG_FACTS = "Hold Fire for rapid bursts: 9-13 damage per bullet.";
+HUD_A_SMG_FOR = "Wide spread and fast ammunition use. Shares bullets with pistol and rifle.";
+HUD_A_SMG_VRAN = "Tower security. Every floor had one. I now have several.";
+
+HUD_A_MORTAR = "Fireworks mortar";
+HUD_A_MORTAR_FACTS = "Fire lobs one firework: up to 160 blast damage. Holds 20.";
+HUD_A_MORTAR_FOR = "Slow arcing shot. The blast can hurt you: keep away from nearby walls.";
+HUD_A_MORTAR_VRAN = "Canada Day. I'd have preferred a parade.";
+
+HUD_A_BEAM = "Force Lightning";
+HUD_A_BEAM_FACTS = "Hold fire for long-range lightning. Reach 2560. Uses 1 Focus every 2 tics and drains 3 health per second. Stops at 1 health. Rank II pierces enemies; rank III hits harder.";
+HUD_A_BEAM_FOR = "Sustained long-range lightning. Find food before it leaves you weak.";
+HUD_A_BEAM_VRAN = "Power comes at a cost. Apparently the cost is mine.";
+
+HUD_A_ICE = "Ice Bolt";
+HUD_A_ICE_FACTS = "Fire freezes a target. Non-ice hits shatter it. Costs 10 Focus; rank II fires three for 12.";
+HUD_A_ICE_FOR = "Rank III: hold Fire for Blizzard, draining Focus. Switch to a punch to shatter ice.";
+HUD_A_ICE_VRAN = "Jake taught me this one. He said I was already cold. He meant it as a compliment.";
+
+HUD_A_EMBER = "Ember";
+HUD_A_EMBER_FACTS = "Fire launches a splash fireball for 15 Focus. Rank II leaves burning ground.";
+HUD_A_EMBER_FOR = "Rank III launches a slower arcing Meteor for 25 Focus. Aim ahead of moving targets.";
+HUD_A_EMBER_VRAN = "Like the burrito place at two in the morning. Hot, sudden, regrettable.";
+
+HUD_A_STORM = "Storm";
+HUD_A_STORM_FACTS = "Fire chains lightning through five foes for 20 Focus. Rank II reaches ten and stuns.";
+HUD_A_STORM_FOR = "Rank III makes a following thundercloud for 35 Focus. Expensive against a lone enemy.";
+HUD_A_STORM_VRAN = "Serious matters lightly. Small matters seriously. This is a serious matter.";
+
+HUD_A_WORD = "Telekinesis";
+HUD_A_WORD_FACTS = "Hold fire to grab an enemy and drag with your aim. Release to drop; right-click throws. 8 Focus, then 1 per 12 tics. Only impacts hurt. Ranks extend holds and strengthen throws. Boss holds last two seconds.";
+HUD_A_WORD_FOR = "Lift enemies, throw them into each other or drop them into hazards.";
+HUD_A_WORD_VRAN = "I have decided that you should stand over there.";
+
+HUD_A_CORRECTION = "The Correction";
+HUD_A_CORRECTION_FACTS = "Fire unmakes visible foes ahead. No Focus cost. One charge per arena; ranks II/III give two/three.";
+HUD_A_CORRECTION_FOR = "Limited charges. Bosses resist; the finale follows its own wards and charge rules.";
+HUD_A_CORRECTION_VRAN = "I don't like to use it. That's not true. I love to use it.";
+
+HUD_A_FOB = "The car fob";
+HUD_A_FOB_FOR = "Shown in the tray while he carries it: the car it opens is waiting.";
+HUD_A_FOB_VRAN = "Not my car. Not my fob. My decision.";
+
+HUD_A_NOTE = "The note in the Ziploc bag";
+HUD_A_NOTE_FOR = "Shown in the tray while he carries it.";
+HUD_A_NOTE_VRAN = "Waterproof. I think of everything.";
+
+HUD_A_LETTER = "The Letter";
+HUD_A_LETTER_FOR = "Sent, and sent back stamped.";
+HUD_A_LETTER_VRAN = "The only thing I've ever sent that came back stamped.";
+
+HUD_A_PASS = "The server-room pass";
+HUD_A_PASS_FOR = "Shown in the tray while he carries it: the doors that want it open.";
+HUD_A_PASS_VRAN = "Rikki says don't touch anything. I'm holding it, not touching it.";
+
+HUD_A_BINBAG = "The bin bag";
+HUD_A_BINBAG_FOR = "Everything he owns.";
+HUD_A_BINBAG_VRAN = "It's not a bag. It's a portfolio.";
+
+HUD_A_BURRITO = "A half-burrito";
+HUD_A_BURRITO_FOR = "Health. Eaten on the spot.";
+HUD_A_BURRITO_VRAN = "Half a burrito is still more burrito than most people get.";
+// b10 (DESIGN_SHALOM.md SHALOM_4): the postcard from Taipei, kept from his Blue Light bedroom (dev21's VrkPostcard)
+HUD_A_POSTCARD = "A postcard from Taipei";
+HUD_A_POSTCARD_FOR = "Kept from his bedroom in The Blue Light. Pinned among the photographs.";
+HUD_A_POSTCARD_VRAN = "I used to have a little HEPA air filter. I gave it to Shalom, though.";
