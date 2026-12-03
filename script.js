@@ -1574,7 +1574,7 @@ class MyClass {
                 // This artwork/voice release preserves the prior maps and saved classes.
                 // Reuse its storage key so existing saves remain visible.
                 let signature = bytes.length + ':' + h.toString(16);
-                if (signature === '37971442:a5bacf8b') signature = '37971442:a5bacf8b';
+                if (signature === '37971442:a5bacf8b') signature = '35171601:7fa800e7';
                 tag += '|' + a[k].split('/').pop() + ':' + signature;
             }
         } catch (e) { return ''; }
