@@ -1,4 +1,4 @@
-// One visit per page load, followed by the player name. No play-time tracking.
+// One visit per page load, attached to a returning browser's signed player ID.
 (function () {
     'use strict';
     const live = window.top === window.self && ['vranquest.com', 'www.vranquest.com', 'joycemakes.github.io'].includes(location.hostname);
@@ -10,9 +10,17 @@
         if (token) headers.Authorization = 'Bearer ' + token;
         return fetch(api + path, {method: 'POST', headers, body: JSON.stringify(data), credentials: 'omit', keepalive: true, signal: controller.signal}).finally(() => clearTimeout(timer));
     }
-    const visit = live ? post('/collect', {}).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+    async function collect() {
+        let playerToken = '';
+        try { playerToken = localStorage.getItem('vrq:playerToken') || ''; } catch (_) {}
+        const response = await post('/collect', {playerToken});
+        const record = response.ok ? await response.json() : null;
+        if (record?.playerToken) { try { localStorage.setItem('vrq:playerToken', record.playerToken); } catch (_) {} }
+        return record;
+    }
+    const visit = live ? (navigator.locks ? navigator.locks.request('vrq-player-identity', collect) : collect()).catch(() => null) : Promise.resolve(null);
     let begin;
-    window.VrkVisitor = {ready: new Promise(resolve => { begin = resolve; })};
+    window.VrkVisitor = {ready: new Promise(resolve => { begin = resolve; }), record: visit};
     const gate = document.createElement('section');
     gate.id = 'vrkNameGate';
     gate.setAttribute('role', 'dialog');

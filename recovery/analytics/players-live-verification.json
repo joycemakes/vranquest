@@ -1,0 +1,11 @@
+{
+  "url": "https://vranquest-analytics.chrisgroz.chatgpt.site",
+  "unauthorisedReportRejected": true,
+  "visitTokenCannotReadReport": true,
+  "returningBrowserMerged": true,
+  "sessionCount": 2,
+  "duplicateHeartbeatIdempotent": true,
+  "storedTimeVerified": true,
+  "adminReport": true,
+  "testName": "Analytics deployment check"
+}

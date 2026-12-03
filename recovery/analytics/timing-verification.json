@@ -1,0 +1,12 @@
+{
+  "focusedTime": true,
+  "backgroundExcluded": true,
+  "pausedExcluded": true,
+  "miniGameIncluded": true,
+  "idleTimeout": true,
+  "inputResumesPlay": true,
+  "completedNotUnlocked": true,
+  "diaryScores": true,
+  "stickyAssisted": true,
+  "pageExitKeepalive": true
+}

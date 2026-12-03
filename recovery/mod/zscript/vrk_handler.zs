@@ -3299,9 +3299,23 @@ class VrkStaticHandler : StaticEventHandler
 	ui int sayTics;
 	ui String doneSeen;
 	ui bool doneInit;
+	ui int analyticsTics, analyticsLastWorldTic;
+	ui String analyticsLastMap;
 
 	override void UiTick()
 	{
+		if (++analyticsTics >= 35)
+		{
+			analyticsTics = 0;
+			bool inLevel = gamestate == GS_LEVEL && players[consoleplayer].mo != null;
+			bool advancing = inLevel && (analyticsLastMap != level.MapName || analyticsLastWorldTic != level.maptime);
+			let conduct = VrkConduct.Get();
+			bool assisted = VrkConduct.CV("vrk_awards_blocked") > 0 || (conduct != null && conduct.blocked);
+			Console.PrintfEx(PRINT_NONOTIFY, "VRKANALYTICS map=%s playing=%d assisted=%d",
+				inLevel ? level.MapName : "NONE", advancing && menuactive == Menu.Off, assisted);
+			analyticsLastMap = level.MapName;
+			analyticsLastWorldTic = level.maptime;
+		}
 		// The Chapters page's progress (vrk_done, vrk_reached) must survive closing the browser: print it whenever it
 		// changes, and the web page stores it and passes it back at the next start.
 		let dc = CVar.FindCVar("vrk_done");

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const work=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(work,'../../..');
+let now=0,focused=true,mini=false;const events={},intervals=[],requests=[];
+const storage=new Map([['vranak:vrk_done','MAP01,MAP12,HUDTUT'],['vranak:vrk_diary','a3_450_0_30,g1_9000_0_20,m1_99_999']]);
+const window={VrkVisitor:{record:Promise.resolve({token:'test-receipt'})},addEventListener(name,fn){(events[name]??=[]).push(fn);}};
+const context={window,document:{hidden:false,hasFocus:()=>focused,querySelector:()=>mini?{}:null,addEventListener:window.addEventListener},performance:{now:()=>now},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},AbortController,setTimeout:()=>0,clearTimeout:()=>{},setInterval(fn,ms){intervals.push({fn,ms});},fetch:async(url,options)=>{requests.push({url,payload:JSON.parse(options.body),options});return {ok:true};}};
+vm.runInNewContext(await readFile(path.join(root,'web/engine/player-analytics.js'),'utf8'),context);
+const settle=()=>new Promise(resolve=>setImmediate(resolve));await settle();
+const engine=(play,assisted=0)=>window.VrkMetrics.observe(`VRKANALYTICS map=MAP01 playing=${play} assisted=${assisted}`);
+async function advance(seconds,play=1){for(let i=0;i<seconds;i++){now+=1000;engine(play);for(const timer of intervals)if(now%timer.ms===0)timer.fn();await settle();}}
+engine(1);await advance(15);
+let p=requests.at(-1).payload;assert.equal(p.elapsedMs,15000);assert.equal(p.focusedMs,15000);assert.equal(p.playMs,15000);assert.deepEqual(p.levels,[{map:'MAP01',score:450}]);
+focused=false;for(const fn of events.blur)fn();await settle();await advance(15);
+p=requests.at(-1).payload;assert.equal(p.elapsedMs,30000);assert.equal(p.focusedMs,15000);assert.equal(p.playMs,15000);
+focused=true;for(const fn of events.focus)fn();engine(0);await advance(15,0);
+p=requests.at(-1).payload;assert.equal(p.focusedMs,30000);assert.equal(p.playMs,15000);
+mini=true;await advance(15,0);mini=false;p=requests.at(-1).payload;assert.equal(p.playMs,30000);
+await advance(45,1);const idlePlay=requests.at(-1).payload.playMs;await advance(15,1);assert.equal(requests.at(-1).payload.playMs,idlePlay);
+for(const fn of events.keydown)fn();engine(1,1);await advance(15,1);assert.ok(requests.at(-1).payload.playMs>idlePlay);assert.equal(storage.get('vrq:assisted'),'1');
+window.VrkMetrics.observe('VRKPERSIST vrk_done=MAP01,MAP02,MAP12');window.VrkMetrics.observe('VRKPERSIST vrk_diary=a3_450_0_30,b1_850_0_80');
+await advance(15);assert.equal(requests.at(-1).payload.levels.length,2);
+for(const fn of events.pagehide)fn();await settle();assert.equal(requests.at(-1).options.keepalive,true);
+await writeFile(path.join(work,'timing-verification.json'),JSON.stringify({focusedTime:true,backgroundExcluded:true,pausedExcluded:true,miniGameIncluded:true,idleTimeout:true,inputResumesPlay:true,completedNotUnlocked:true,diaryScores:true,stickyAssisted:true,pageExitKeepalive:true},null,2));
+console.log('PASS: focused/background/paused/idle/mini-game timing, progress parsing and exit flush');

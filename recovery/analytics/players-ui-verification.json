@@ -1,0 +1,13 @@
+{
+  "login": true,
+  "summaryCards": 6,
+  "tabs": true,
+  "search": true,
+  "playerDetails": true,
+  "completionTiles": 2,
+  "textInjectionSafe": true,
+  "activePercent": true,
+  "mobileFits": true,
+  "logoutClearsData": true,
+  "staleResponseCannotReopenReport": true
+}
