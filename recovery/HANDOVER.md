@@ -134,3 +134,9 @@ TypeScript and production builds passed. Existing API/security checks and real S
 Sites version 3 is deployed successfully: source 3d82d228e43e009b132b2115c41c1135c052eb93, deployment appgdep_6b11e86badfc81919deb6c718ab8978e, project appgprj_6b11c06601c48191bd9be93601321905. Live checks confirmed stored timings, two visits merging under one browser ID, duplicate protection, password report access and rejection of unauthorised reads. Two labelled Analytics deployment check visits were created with no level completions or score.
 
 The update is live. Main commit ea49b3edc6988eb62782d593486b3d7202ef8e50 is pushed and remote-verified. Pages workflow 47214881930 completed successfully. All eight public release files, including the full core archive, match their committed hashes. A real browser login at https://vranquest.com/visitors/ displayed the populated new report; logout cleared the report and access token. No unfinished work remains for this analytics update.
+
+## Password access on the direct analytics site
+
+The direct Sites homepage now serves the same password-protected report interface as vranquest.com/visitors. It uses the existing server-side VISITOR_PASSWORD secret and adds the direct Site origin to the permitted login origins. Both report APIs now require a password-issued report token for every caller, including the signed-in owner. The old account-authenticated server-rendered visitor page has been replaced with a data-free fallback. The collector and game heartbeat endpoints keep their existing behaviour.
+
+TypeScript and API tests passed. Checks include correct and incorrect passwords, direct-origin login, signed-token scope/expiry and rejection of account identity headers without a report token. Existing returning-player and SQL tests still pass. Next step: publish the Sites build and verify a real browser password login and logout on the direct URL. No game or GitHub Pages release changes are needed.

@@ -1,8 +1,8 @@
-import { isOwner, readVisits, type VisitorEnv } from "./visitors";
+import { readVisits, type VisitorEnv } from "./visitors";
 import { readAnalytics, recordActivity } from "./player-analytics";
 export type AnalyticsEnv = VisitorEnv & { VISITOR_PASSWORD?: string; TOKEN_SECRET?: string };
 type Claim = { scope: "visit" | "report" | "player"; id: string; exp: number };
-const origins = new Set(["https://vranquest.com", "https://www.vranquest.com", "https://joycemakes.github.io"]);
+const origins = new Set(["https://vranquest.com", "https://www.vranquest.com", "https://joycemakes.github.io", "https://vranquest-analytics.chrisgroz.chatgpt.site"]);
 const enc = new TextEncoder();
 const now = () => Math.floor(Date.now() / 1000);
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
@@ -81,7 +81,7 @@ export async function visitorApi(request: Request, env: AnalyticsEnv): Promise<R
   const bearer = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   if (route === "/api/visits" || route === "/api/analytics") {
     if (request.method !== "GET") return reply(null, 405);
-    if (!isOwner(request.headers, env) && !await verifyToken(bearer, "report", env)) return reply({ error: "Sign in to view visitors" }, 401);
+    if (!await verifyToken(bearer, "report", env)) return reply({ error: "Enter the report password to view visitors" }, 401);
     return reply(route === "/api/analytics" ? await readAnalytics(env) : { visits: await readVisits(env) });
   }
   if (request.method !== "POST") return reply(null, 405);
