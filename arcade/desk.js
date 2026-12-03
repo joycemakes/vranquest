@@ -72,11 +72,6 @@ function choose(choice) {
 }
 
 for (const button of buttons) button.addEventListener('click', () => choose(button.id));
-tray.addEventListener('click', () => choose('sign'));
-main.addEventListener('contextmenu', event => event.preventDefault());
-main.addEventListener('pointerup', event => {
-    if (event.button === 2 && event.isPrimary) choose('beam');
-});
 addEventListener('keydown', event => {
     const choice = { KeyA: 'sign', KeyD: 'beam' }[event.code];
     if (choice) {

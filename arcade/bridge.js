@@ -56,6 +56,22 @@
     const CLOSE_DELAY_MS = 3500;  // the game's closing line stays on screen this long after its result message
 
     let frame = null, current = null, watchdog = 0;
+    const misses = new Map();
+
+    function campaignResult(result)
+    {
+        if (!['aim', 'beam', 'paws'].includes(current.game)) return result;
+        const encounter = current.game === 'paws' ? 'paws' : 'beam-' + current.which.toLowerCase();
+        if (result === 'miss')
+        {
+            const count = (misses.get(encounter) || 0) + 1;
+            if (count < 3) { misses.set(encounter, count); return result; }
+            result = 'good';
+            log('third miss at ' + encounter + ': passed');
+        }
+        misses.delete(encounter);
+        return result;
+    }
 
     function log(s) { console.log('VRKARCADE-BRIDGE ' + s); }
 
@@ -162,13 +178,14 @@
         const d = e.data;
         if (!d || (d.type !== 'vrq-minigame' && d.type !== 'vrk-arcade')) return;
         if (current && current.answered) return;                    // the first answer counts
-        const r = RESULTS[d.result];
+        if (!Object.hasOwn(RESULTS, d.result)) return;
+        const r = campaignResult(RESULTS[d.result]);
         log('message ' + JSON.stringify(d) + ' -> ' + r);
         if (current) current.answered = true;
         // the pages post the moment the result is decided, just as their closing line comes up: leave the overlay
         // up long enough to read it, then close and answer
         const f = frame;
-        setTimeout(() => { if (frame === f) close(); if (r) deliver(r); }, CLOSE_DELAY_MS);
+        setTimeout(() => { if (frame === f) { close(); deliver(r); } }, CLOSE_DELAY_MS);
     });
 
     window.VrkArcadeBridge = {onPrint, open, close, deliver, press, isOpen: () => !!frame, current: () => current};

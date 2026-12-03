@@ -13,3 +13,7 @@ The full Quebec rebuild matches the tested b12e scripts and maps. The ski test i
 ## Resume
 
 Continue with the corrected Quebec run, verify the garage in both maps and complete the asset sweep. Publish tested releases in order. Further staged work includes the boss disarm mechanic, first-person weapon art, hotline, Toronto, cutscenes, mounted notices, shed, radios and plaques.
+
+## Verified in the browser
+
+The corrected Quebec resignation test passed on the full package. It spawned 30 people plus eight guards on difficulty 2, with 13 short or held mouse clicks in a 145-second run. In a separate 170-second Quebec boss test the player picked up the dropped pistol twice, after 16.3 and 2.4 seconds. The classic mini-game pages, bridge, accessibility styles and ski adjustments in this checkpoint are the reviewed browser files used for the next release. The larger release packages await publication approval. The integrated maps, notices, hotline, Toronto and cutscenes have passed the local build's resource checks. Garage camera tests are in progress.
