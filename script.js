@@ -102,6 +102,7 @@ class MyClass {
             let m = /VRKPERSIST (vrk_[a-z_]+)=([A-Za-z0-9_,]*)/.exec(text.slice(i));
             if (m) { try { localStorage.setItem('vranak:' + m[1], m[2]); } catch (e) { /* storage off: progress lasts this session only */ } }
         }
+        try { window.VrkMetrics?.observe(text); } catch (_) { /* Analytics must never interrupt gameplay. */ }
         // DIARY (dev20): "VRKDIARYSHOT <name>" -> the diary page is saved as <name>.png (read right after the frame that drew it)
         if (typeof text === 'string' && text.indexOf('VRKDIARYSHOT ') >= 0 && text.indexOf('VRKDIARYSHOT saved') < 0) vrkDiaryShot(text);
     }

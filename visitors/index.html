@@ -1,7 +1,65 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>VRANQUEST visitors</title><link rel="stylesheet" href="visitors.css"></head>
-<body><main><header><div><p class="eyebrow">VRANQUEST</p><h1>Website visitors</h1></div><div id="actions" hidden><button id="refresh">Refresh</button><button id="logout">Log out</button></div></header>
-<form id="login"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required autofocus><button type="submit">View visitors</button></form>
-<p id="status" role="status" aria-live="polite"></p>
-<section id="report" hidden><p>Names are entered by players. Locations are approximate.</p><div class="table-wrap"><table><thead><tr><th>Visit time (UK)</th><th>Player name</th><th>IP address</th><th>Country</th><th>City / region</th><th>Browser / device</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Latest 500 visits from the last 90 days. An IP address can be shared by several people.</p></section>
-</main><script src="visitors.js?v=20261203"></script></body></html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>VRANQUEST player analytics</title>
+  <link rel="stylesheet" href="visitors.css?v=20261203players">
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><p class="eyebrow">VRANQUEST <span>PRIVATE REPORT</span></p><h1>Player analytics</h1><p class="subtitle">Follow each player's progress across their visits.</p></div>
+    <div id="actions" hidden><button id="refresh" type="button">Refresh</button><button id="logout" class="quiet" type="button">Log out</button></div>
+  </header>
+  <form id="login">
+    <h2>Open the visitor report</h2>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required autofocus>
+    <button type="submit">View analytics</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="report" hidden aria-label="Player analytics report">
+    <div id="summary" class="summary-grid"></div>
+    <div class="report-toolbar">
+      <div class="tabs" role="tablist" aria-label="Report view">
+        <button id="tab-leaderboard" type="button" role="tab" aria-selected="true" aria-controls="panel-leaderboard" data-tab="leaderboard">Leaderboard</button>
+        <button id="tab-players" type="button" role="tab" aria-selected="false" aria-controls="panel-players" data-tab="players" tabindex="-1">Players</button>
+        <button id="tab-visits" type="button" role="tab" aria-selected="false" aria-controls="panel-visits" data-tab="visits" tabindex="-1">Visit log</button>
+      </div>
+      <div class="search"><label for="search">Find a player</label><input id="search" type="search" placeholder="Name, player ID or IP" autocomplete="off"></div>
+    </div>
+    <section id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard">
+      <div class="section-heading"><h2>The leaderboard</h2><p>Ranked by completed levels, then best campaign score.</p></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Levels</th><th scope="col">Best campaign score</th><th scope="col">Playing time</th><th scope="col">Active window</th><th scope="col">Last seen (UK)</th></tr></thead><tbody id="leaderboard-rows"></tbody></table></div>
+    </section>
+    <section id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
+      <div class="section-heading"><h2>Returning players</h2><p>One record per recognised browser, across its visits.</p></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Player</th><th scope="col">Visits</th><th scope="col">Playing time</th><th scope="col">Active window</th><th scope="col">First seen (UK)</th><th scope="col">Last seen (UK)</th><th scope="col">Country</th><th scope="col">Latest IP</th></tr></thead><tbody id="player-rows"></tbody></table></div>
+    </section>
+    <section id="panel-visits" role="tabpanel" aria-labelledby="tab-visits" hidden>
+      <div class="section-heading"><h2>Visit log</h2><p>Individual sessions, including earlier visits recorded before play-time tracking.</p></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Visit time (UK)</th><th scope="col">Player</th><th scope="col">Playing time</th><th scope="col">Active window</th><th scope="col">Window open</th><th scope="col">Last level</th><th scope="col">IP address</th><th scope="col">Location</th><th scope="col">Browser / device</th></tr></thead><tbody id="visit-rows"></tbody></table></div>
+    </section>
+    <p id="result-count" class="note"></p>
+    <section id="player-detail" class="player-detail" aria-labelledby="detail-title" hidden>
+      <div class="detail-heading"><div><p class="eyebrow">PLAYER RECORD</p><h2 id="detail-title" tabindex="-1"></h2><p id="detail-id" class="mono"></p></div><button id="close-detail" type="button" class="quiet">Close record</button></div>
+      <div id="detail-summary" class="detail-summary"></div>
+      <h3>Completed levels</h3>
+      <div id="detail-levels" class="level-grid"></div>
+      <h3>Recent visits</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Visit time (UK)</th><th scope="col">Playing time</th><th scope="col">Active window</th><th scope="col">Window open</th><th scope="col">Last level</th><th scope="col">IP address</th></tr></thead><tbody id="detail-visits"></tbody></table></div>
+    </section>
+    <footer class="report-notes">
+      <p><strong>Active window</strong> is the share of visit time with the game visible and focused. Playing time excludes pauses, background tabs and 90 seconds without input. Focused mini-games count as play.</p>
+      <p>Player IDs recognise browsers, not verified identities. Clearing browser storage or using another browser creates a new ID. Names are entered by players and locations are approximate.</p>
+      <p>Scores and progress are reported by the game. The assisted badge marks reported cheat use. The Basement is a hub and is excluded from the 11-level total.</p>
+      <p>Player totals persist across visits. The visit log contains the latest 1,000 visits from the last 90 days. Earlier visits have no play-time measurements.</p>
+    </footer>
+  </section>
+</main>
+<script src="visitors.js?v=20261203players"></script>
+</body>
+</html>
