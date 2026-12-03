@@ -1,0 +1,14 @@
+{
+  "index.html": {
+    "matches": true,
+    "sha256": "999d59bb47bee54d08084face2ad45206f2b3ab70b928386338c3d77185f002c"
+  },
+  "visitors.js": {
+    "matches": true,
+    "sha256": "cbf15b6b1b593b18694fee470ea63791a04ceca811267cd5cdad1dcbe5af8e21"
+  },
+  "visitor-entry.css": {
+    "matches": true,
+    "sha256": "278760fcddbc403dc6a1b22d42fda1c030ff27692b9b897bc758f127e67e5b3b"
+  }
+}
