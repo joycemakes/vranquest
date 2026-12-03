@@ -1,0 +1,145 @@
+[enu default]
+
+// dev28: the VranChat hotline (zscript/hot_*.zs, DESIGN_HOTLINE.md). Jake's lines are his own words from Jake
+// session II and VranChat II (reference/17 How Jake speaks.md, section 6); Audrey's follow reference/10 Audrey.md;
+// Vran's answers are his own words from the recordings. No quotation marks on screen.
+
+HOT_SHOW = "VRANCHAT II";
+HOT_ONAIR = "ON THE LINE";
+HOT_KEY = "G";
+HOT_NEXT = "Next caller: %s";
+HOT_NOBODY = "Nobody on the line yet";
+HOT_BUSY = "The line is busy (%d s)";
+HOT_TWO = "Two on the line already";
+HOT_NOTHERE = "No calls here";
+HOT_DOWN = "DOWN: hold E beside them";
+HOT_REVIVE = "Hold E: getting %s up";
+HOT_HOLD = "On hold till it's quiet";
+HOT_NOWEAK = "NO WEAKNESS %d";
+HOT_STEADY = "STEADY %d";
+
+HOT_NAME_JAKE = "JAKE";
+HOT_NAME_AUDREY = "AUDREY";
+HOT_NAME_LEXIE = "LEXIE";
+HOT_NAME_RIKKI = "RIKKI";
+HOT_NAME_SOMMER = "SOMMER";
+HOT_NAME_JEFF = "JEFF";
+HOT_ROLE_JAKE = "Producer. Soundboard.";
+HOT_ROLE_AUDREY = "The weekly check-in.";
+HOT_ROLE_LEXIE = "Goes live.";
+HOT_ROLE_RIKKI = "Hacks their guns.";
+HOT_ROLE_SOMMER = "Owner of the server. Referee.";
+HOT_ROLE_JEFF = "The authority on train horns.";
+
+// ---- Jake
+HOT_JAKE_IN1 = "JAKE: What are you looking at, dude?";
+HOT_JAKE_IN2 = "JAKE: Actually, I'm like the producer. I do the sound effects and everything.";
+HOT_JAKE_IN3 = "JAKE: Let's get into it, dude. Let's hash it out.";
+HOT_JAKE_BELIEVE = "JAKE: We believe in you.";
+HOT_JAKE_HORN = "JAKE: I'm having a good time with the soundboard here.";
+HOT_JAKE_BEEF = "JAKE: I like beef. Eat a lot of beef.";
+HOT_JAKE_NOWEAK = "JAKE: Punany has no weakness.";
+HOT_JAKE_KILL1 = "JAKE: Sick.";
+HOT_JAKE_KILL2 = "JAKE: That's the first step, dude.";
+HOT_JAKE_KILL3 = "JAKE: You're the best, dude. That's sick.";
+HOT_JAKE_KILL4 = "JAKE: Smiles all around, dude. No anger in here.";
+HOT_JAKE_DOWN = "JAKE: We'll see about that.";
+HOT_JAKE_UP = "JAKE: And he's back in the game, folks.";
+HOT_JAKE_OUT1 = "JAKE: Great chat, dude.";
+HOT_JAKE_OUT2 = "JAKE: Always a pleasure having you on my podcast.";
+
+// ---- Audrey: the check-in
+HOT_AUD_IN = "AUDREY: I'm obliged to ask. I'd ask anyway.";
+HOT_AUD_HOLD = "AUDREY: I'll come when it's quiet. I've got my clipboard.";
+HOT_AUD_GOODKEY = "A proper answer (30 Focus)";
+HOT_AUD_PATKEY = "Fine.";
+HOT_AUD_NOFOCUS = "Not enough Focus for a proper answer";
+HOT_AUD_KEYS = "Left click or Y          Right click or N";
+HOT_AUD_Q1 = "AUDREY: Right. This week's question. Is it quiet at night?";
+HOT_AUD_G1 = "VRAN: The train was blaring its horn over and over. I emailed him and then it was completely silent.";
+HOT_AUD_Q2 = "AUDREY: Right. This week's question. What have you been eating?";
+HOT_AUD_G2 = "VRAN: I let my cravings guide me. I like to put dill on top of almost everything.";
+HOT_AUD_Q3 = "AUDREY: Right. This week's question. Have you been getting out of the house?";
+HOT_AUD_G3 = "VRAN: Sometimes I go into like a brunch mode. I probably went to brunch like ten times in January.";
+HOT_AUD_Q4 = "AUDREY: Right. This week's question. How are you getting on with people?";
+HOT_AUD_G4 = "VRAN: They thought they had me in a corner. But I kind of reverse judo chopped them.";
+HOT_AUD_Q5 = "AUDREY: Right. This week's question. Where do you see yourself in five years?";
+HOT_AUD_G5 = "VRAN: I would enjoy the same blessings of the creator as the elves would.";
+HOT_AUD_PAT = "VRAN: Fine.";
+HOT_AUD_PATR = "AUDREY: Fine. I'll put fine. Again.";
+HOT_AUD_GOODR1 = "AUDREY: That was a proper answer. I've run out of box.";
+HOT_AUD_GOODR2 = "AUDREY: For your memory. You said. Twice.";
+HOT_AUD_GOODR5 = "AUDREY: I'll need a bigger form.";
+HOT_AUD_KILL1 = "AUDREY: I'm writing that down.";
+HOT_AUD_KILL2 = "AUDREY: Is that on the form?";
+HOT_AUD_DOWN = "AUDREY: Sorry, Chris. I panicked.";
+HOT_AUD_UP = "AUDREY: I've got so many plasters.";
+HOT_AUD_OUT = "AUDREY: See you later, Chris.";
+HOT_AUD_AWAY = "AUDREY: I'll put fine.";
+
+// ---- the brochure's ALLIES tab (hot_page.zs)
+HOT_TAB = "ALLIES";
+HOT_HOWTO_TITLE = "THE VRANCHAT HOTLINE";
+HOT_HOWTO_1 = "G takes a call: the next caller in the line-up comes on, does their thing and hangs up.";
+HOT_HOWTO_2 = "Two on the field at most. Nothing you do hurts them.";
+HOT_HOWTO_3 = "They never die. Knocked out, they wait: hold E beside them.";
+HOT_HOWTO_4 = "The line-up is Jake, Audrey, Lexie and Rikki. Callers join once you have met them.";
+HOT_HOWTO_VRAN = "JAKE: It's great when we get a call-in to the show.";
+HOT_ST_READY = "Ready: press G.";
+HOT_ST_ON = "On the line now.";
+HOT_ST_WAIT = "Ready again in %d s.";
+HOT_ST_USED = "Not again in this place.";
+HOT_ST_NOTHERE = "Already here, or no line in this place.";
+HOT_LOCK_JAKE = "Not met yet: he is in Scandinavia.";
+HOT_LOCK_AUDREY = "Not met yet.";
+HOT_LOCK_LEXIE = "Not met yet: On Air.";
+HOT_LOCK_RIKKI = "Not met yet: On Air.";
+HOT_LOCK_SOMMER = "Not met yet: she comes into the argument in Scandinavia.";
+HOT_LOCK_JEFF = "Only if Jeff was left alive in Quebec.";
+HOT_PAGE_JAKE = "45 seconds at your side, fists up. The soundboard: We believe in you (health, Focus), then the air horn (everyone near you stunned). Beef when you are low. Once a place, Punany has no weakness: 10 seconds when nothing hurts you.";
+HOT_PAGE_AUDREY = "Once a place, when it is quiet: this week's question. A proper answer costs 30 Focus: 40 health (past full) and a minute at half damage. A pat answer is free: 10 health.";
+HOT_NOTE_JAKE = "A strong, capable, good looking Swedish guy.";
+HOT_NOTE_AUDREY = "I don't like giving just like pat answers. I want to give a good answer. But it takes effort.";
+
+// ---- phase 2: Lexie (her own words from the podcast with Vran, reference/15 Lexie.md section 6)
+HOT_LEX_IN = "LEXIE: Well, I'm glad you wanted to page me.";
+HOT_LEX_LIVE1 = "LEXIE: We're finally doing it.";
+HOT_LEX_LIVE2 = "LEXIE: Is this a date?";
+HOT_LEX_LIVE3 = "LEXIE: Can girls with podcasts have any mystique?";
+HOT_LEX_KILL1 = "LEXIE: Number one victory royale.";
+HOT_LEX_KILL2 = "LEXIE: Still think I'm pretty cool.";
+HOT_LEX_DOWN = "LEXIE: Did I do something wrong?";
+HOT_LEX_UP = "LEXIE: I'm heartbroken right now, so I'm a little off my game.";
+HOT_LEX_OUT = "LEXIE: Thank you for listening, and thank you for being a guest.";
+// ---- Rikki (in the voice of her On Air lines)
+HOT_RIK_IN = "RIKKI: You called. I'm billing for it.";
+HOT_RIK_HACK1 = "RIKKI: Their guns are on the same network. Don't ask.";
+HOT_RIK_HACK2 = "RIKKI: Don't say hacking. It's a firmware update.";
+HOT_RIK_KILL1 = "RIKKI: I'm still billing for it.";
+HOT_RIK_KILL2 = "RIKKI: Do the thing with your hands.";
+HOT_RIK_DOWN = "RIKKI: You're standing in my light.";
+HOT_RIK_UP = "RIKKI: I'm in.";
+HOT_RIK_OUT = "RIKKI: That's me done.";
+// ---- Sommer, the referee (she is never heard: Vran appeals to her, in his own words from Jake session II)
+HOT_SOM_1 = "VRAN: Sommer, would you care to comment?";
+HOT_SOM_2 = "VRAN: Girls are experts of emotion, so let's have an outside opinion.";
+HOT_SOM_3 = "VRAN: Do I look angry to you?";
+HOT_SOM_CARD = "Everyone appeals to the referee.";
+// ---- Jeff (Vran's own words from Jake session II)
+HOT_JEFF_1 = "VRAN: Who's the authority in Canada? Some guy in Quebec called Jeff.";
+HOT_JEFF_2 = "VRAN: I emailed him and then it was completely silent.";
+HOT_JEFF_CARD = "Every alarm in the place goes quiet.";
+HOT_PAGE_LEXIE = "Walks with you for 40 seconds. In a fight she goes live: everyone near her stops to look at her phone for three seconds.";
+HOT_PAGE_RIKKI = "Walks with you for 40 seconds. In a fight she gets into their guns: nobody near you can shoot for six seconds (they come at you with fists).";
+HOT_PAGE_SOMMER = "Once a place: the whole fight stops for four seconds while everyone appeals to her. She is never seen.";
+HOT_PAGE_JEFF = "Once a place: one call and every alarm goes quiet. Anyone who has not seen you stops listening, and anyone coming for you who cannot see you loses the trail.";
+HOT_NOTE_LEXIE = "Oh, I guess we're going on a date right now, of sorts.";
+HOT_NOTE_RIKKI = "She works in tech. Don't ask which part.";
+HOT_NOTE_SOMMER = "The owner of our server.";
+HOT_NOTE_JEFF = "Then it was completely silent for like the next two days.";
+HOT_JAMMED = "GUNS JAMMED %d";
+
+// ---- Jake's soundboard on the HUD (batch 25 pictures)
+HOT_SB_TITLE = "JAKE'S SOUNDBOARD";
+HOT_SB_BELIEVE = "WE|BELIEVE|IN YOU";
+HOT_SB_HORN = "AIR|HORN";

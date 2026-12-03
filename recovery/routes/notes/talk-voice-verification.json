@@ -1,0 +1,142 @@
+{
+  "TALK_QUEUE_OPEN": {
+    "sha256": "dd899613301b7f4101352269f118753fa1d635c564944edc40e0d11ab616770e",
+    "expected": "Everyone wants the front of the queue. Tell me why you should have it.",
+    "recognised": "Everyone wants the front of the queue. Tell me why you should have it.",
+    "word_similarity": 1.0,
+    "seconds": 3.58
+  },
+  "TALK_QUEUE_KIND": {
+    "sha256": "0126f71a5cf2cf021c3d05f07bd0b0adf4e4103ea71d92ff277b1d1d64de0be2",
+    "expected": "Fair enough. Let the person with the walking stick go first. Take this for the wait.",
+    "recognised": "Fair enough, let the person with the walking stick go first. Take this for the wait.",
+    "word_similarity": 1.0,
+    "seconds": 5.39
+  },
+  "TALK_QUEUE_PRESS": {
+    "sha256": "15f38a523ac096b4507796ee20f11255f00f24ce604987fc8d64a813fd391707",
+    "expected": "I can hear you perfectly. Shouting does not make your appointment earlier.",
+    "recognised": "I can hear you perfectly. Shouting does not make your appointment earlier.",
+    "word_similarity": 1.0,
+    "seconds": 3.95
+  },
+  "TALK_QUEUE_PROOF": {
+    "sha256": "3cdc8df9c27fe7f777cbaba800f6717510ab0bc1ff95d2475cd7f08b1203f117",
+    "expected": "You noticed the appointment time. Good. I will tell the clerk you are here.",
+    "recognised": "You noticed the appointment time. Good, I will tell the clerk you are here.",
+    "word_similarity": 1.0,
+    "seconds": 3.99
+  },
+  "TALK_ESCORT_OPEN": {
+    "sha256": "0d8deffaafb3b58000cd4a3b340b3f159a385a9b9542c1cdc026c67ce60051ed",
+    "expected": "There is a Parliament car leaving. I can put you in it, but I need a reason to trust you.",
+    "recognised": "There is a parliament car leaving. I can put you in it, but I need a reason to trust you.",
+    "word_similarity": 1.0,
+    "seconds": 4.23
+  },
+  "TALK_ESCORT_KIND": {
+    "sha256": "da27cc48170e4328e2a5c432a2799e47933456d6d4f468668defbd007f631597",
+    "expected": "Word gets around. You let people get back up. I will vouch for you.",
+    "recognised": "Word gets around, you let people get back up, I will vouch for you.",
+    "word_similarity": 1.0,
+    "seconds": 3.16
+  },
+  "TALK_ESCORT_SKILL": {
+    "sha256": "8e1ce27e7473c57e510a770f74ee35b8928d6cdd48d3aef6a25249eac3088a0b",
+    "expected": "You can stop a fight without ending someone. That is the sort of control I need.",
+    "recognised": "You can stop a fight without ending someone. That is the sort of control I need.",
+    "word_similarity": 1.0,
+    "seconds": 3.9
+  },
+  "TALK_ESCORT_NO": {
+    "sha256": "d4fb6762c5c9ad404ce3388b0954a986a5429cf301b06464c5633b34640d663d",
+    "expected": "Not yet. Help somebody, or learn to control that ice spell. The front entrance is still open.",
+    "recognised": "Not yet. Help somebody or learn to control that ice spell. The front entrance is still open.",
+    "word_similarity": 1.0,
+    "seconds": 4.85
+  },
+  "TALK_ESCORT_GO": {
+    "sha256": "3c52dea98a8bdf5235dfb7271fd94da23886c563b9facc979e6558b90ad5230d",
+    "expected": "Stay beside me. We will take the service gate.",
+    "recognised": "Stay beside me. We will take the service gate.",
+    "word_similarity": 1.0,
+    "seconds": 2.37
+  },
+  "TALK_LEAVE": {
+    "sha256": "4e0f8eee4343ec2717cdc2459963bb3e383b1252fc0482bfaf245577bc3864be",
+    "expected": "All right. The usual way is yours.",
+    "recognised": "Alright, the usual way is yours.",
+    "word_similarity": 0.769,
+    "seconds": 2.04
+  },
+  "TALK_HILL_OPEN": {
+    "sha256": "d5d7589ee289cafbf567b8da9092b0554a326cd231a3438c4a18ee4fecb9baf4",
+    "expected": "Before you go in: is anyone behind you going to need an ambulance?",
+    "recognised": "Before you go in, is anyone behind you going to need an ambulance?",
+    "word_similarity": 1.0,
+    "seconds": 5.06
+  },
+  "TALK_HILL_KIND": {
+    "sha256": "82b9d8a468f59de2f03b2a94a3007462b518c891e496bdb878bd1b2d541c3a6e",
+    "expected": "Then let us keep it that way. Take a breather. There is tea here.",
+    "recognised": "Then let us keep it that way. Take a breather. There is tea here.",
+    "word_similarity": 1.0,
+    "seconds": 5.94
+  },
+  "TALK_WAIT": {
+    "sha256": "e853d7eea4c739e7983daa6f84ad1ce08dc9bbf97bfce761c08565ae15f75425",
+    "expected": "I will wait here. Stay close when you are ready.",
+    "recognised": "I will wait here. Stay close when you're ready.",
+    "word_similarity": 0.842,
+    "seconds": 2.6
+  },
+  "TALK_CLEAR": {
+    "sha256": "b731992a78ce6d9b2167d579ec2fc85659243487c3c490abc840aad4d644272a",
+    "expected": "I have opened the gate. Follow me through.",
+    "recognised": "I have opened the gate. Follow me through.",
+    "word_similarity": 1.0,
+    "seconds": 2.18
+  },
+  "TALK_HILL_HONEST2": {
+    "sha256": "f574b67805a1378495fb66a094450bd645e0e6558e76776f5fcca8b2ec4ce5e1",
+    "expected": "An honest answer. Take these supplies, then give the next person a chance.",
+    "recognised": "An honest answer, take these supplies, then give the next person a chance.",
+    "word_similarity": 1.0,
+    "seconds": 5.71
+  },
+  "TALK_CACHE2": {
+    "sha256": "a27e4f57f1695f97c0f0a41622f785d28ad7c5d1a5e7055d9da7ec98e1db4ad5",
+    "expected": "Your supplies are by my feet. Take what you need.",
+    "recognised": "Your supplies are by my feet. Take what you need.",
+    "word_similarity": 1.0,
+    "seconds": 2.88
+  },
+  "TALK_PASS2": {
+    "sha256": "0fa539fdc4be70e4e6949531fedbf36fb52f6fda7a37240d402a51cbdceb25d5",
+    "expected": "That pass checks out. I can arrange the car and some supplies.",
+    "recognised": "That pass checks out. I can arrange the car and some supplies.",
+    "word_similarity": 1.0,
+    "seconds": 3.11
+  },
+  "TALK_HILL_HELP": {
+    "sha256": "f0d9215f6f623d529a8f8957286eb88598d87ddfb0ed0f780b554897f7a2d510",
+    "expected": "I can draw the next patrol away for a few seconds. Want me to help?",
+    "recognised": "I can draw the next patrol away for a few seconds, want me to help?",
+    "word_similarity": 1.0,
+    "seconds": 4.27
+  },
+  "TALK_HILL_THREAT2": {
+    "sha256": "5eb5e641556a21e7e5a3092abc9a069a7ed505cebed4878647aad61d9be702a9",
+    "expected": "Threatening people will not help. These supplies are staying with me.",
+    "recognised": "Threatening people will not help these supplies are staying with me",
+    "word_similarity": 1.0,
+    "seconds": 4.6
+  },
+  "TALK_ESCORT_CONFIRM2": {
+    "sha256": "d7b89c31a4bbbf0000abc38b6ca892893f53b73fe564c7db4a1148eb1adc8caa",
+    "expected": "The car takes you to Parliament. This route skips the newsroom and the Editor.",
+    "recognised": "The car takes you to Parliament. This route skips the newsroom and the editor.",
+    "word_similarity": 1.0,
+    "seconds": 4.18
+  }
+}

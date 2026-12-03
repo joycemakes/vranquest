@@ -1,0 +1,31 @@
+// The Doom pass (dev12): magic keys. Q next spell; hold R to Breathe (stand still: Focus comes back fast).
+// dp_spell1..7 select a spell directly; they are offered in the controls menu and not bound by default (F1 is the help
+// screen, F2 and F3 save and load, and F5 reloads the page in a browser).
+alias dp_spellnext "netevent dp_spellnext"
+alias dp_spellprev "netevent dp_spellprev"
+alias +dp_breathe "netevent dp_breathe 1"
+alias -dp_breathe "netevent dp_breathe 0"
+alias dp_spell1 "netevent dp_spell 1"
+alias dp_spell2 "netevent dp_spell 2"
+alias dp_spell3 "netevent dp_spell 3"
+alias dp_spell4 "netevent dp_spell 4"
+alias dp_spell5 "netevent dp_spell 5"
+alias dp_spell6 "netevent dp_spell 6"
+alias dp_spell7 "netevent dp_spell 7"
+
+addkeysection "VRANQUEST magic" vranquest_magic
+addmenukey "Next spell" dp_spellnext
+addmenukey "Previous spell" dp_spellprev
+addmenukey "Breathe (hold, stand still)" +dp_breathe
+addmenukey "Spark Fist" dp_spell1
+addmenukey "Force Lightning" dp_spell2
+addmenukey "Ice Bolt" dp_spell3
+addmenukey "Ember" dp_spell4
+addmenukey "Storm" dp_spell5
+addmenukey "Telekinesis" dp_spell6
+addmenukey "The Correction" dp_spell7
+defaultbind q dp_spellnext
+defaultbind r +dp_breathe
+
+addmenukey "Throw held body" +altattack
+defaultbind mouse2 +altattack

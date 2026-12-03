@@ -24,6 +24,9 @@ def main():
     import build_wall_tv; print('Wall-mounted CRT hires:', build_wall_tv.install_hires(MOD, scale))
     import build_finishers; print('Finisher artwork hires:', build_finishers.install_hires(MOD, scale))
     import build_enemy_tactics; print('Enemy tactic hires:', build_enemy_tactics.install_hires(MOD, scale))
+    import build_vent_routes; print('Vent hires:', build_vent_routes.install_hires(MOD, scale))
+    import build_utility_items; print('Utility item hires:', build_utility_items.install_hires(MOD, scale))
+    import build_pm_bout_art; print('PM bout hires:', build_pm_bout_art.install_hires(MOD, scale))
     hd = os.path.join(MOD, 'hires')
     dest = os.path.join(ROOT, 'web', 'engine', 'wad', out)
     tmp = dest + '.tmp'

@@ -276,7 +276,7 @@ class VrkArsenalMenu : GenericMenu
 			y = Para(StringTable.Localize("$HUD_NOTYET_LINE"), tx, y + lh * 0.4, tw, ds, Font.CR_DARKGRAY, a);
 			return;
 		}
-		if (e == VrkHudArs.NALL - 1 && !dyShalom4Sent) { dyShalom4Sent = true; if (!(VrkDiary.CoverField(VrkDiary.Raw(), 1) & 8)) EventHandler.SendNetworkEvent("vrkdiary_shalom", 4); }   // DIARY (b11): the postcard's ITEMS page shown
+		if (VrkHudArs.Id(e) == "postcard" && !dyShalom4Sent) { dyShalom4Sent = true; if (!(VrkDiary.CoverField(VrkDiary.Raw(), 1) & 8)) EventHandler.SendNetworkEvent("vrkdiary_shalom", 4); }   // DIARY (b11): the postcard's ITEMS page shown
 		if (e < VrkHudArs.NARS)
 		{
 			int key = KeyOf(e);

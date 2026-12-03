@@ -181,6 +181,7 @@ class VrkChaptersMenu : OptionMenu
 	{
 		String done = CVar.FindCVar("vrk_done").GetString();
 		String reached = CVar.FindCVar("vrk_reached").GetString();
+		let skipCV = CVar.FindCVar("vrk_skipped"); String skipped = skipCV != null ? skipCV.GetString() : "";
 		String merged = MERGED;      // a local copy: calling IndexOf on the constant itself aborted the web build's VM
 		desc.mItems.Clear();
 		desc.mItems.Push(new("OptionMenuItemStaticText").Init(" ", 0));
@@ -205,6 +206,7 @@ class VrkChaptersMenu : OptionMenu
 			if (interior.Length() > 0 && (reached.IndexOf(interior) >= 0 || done.IndexOf(interior) >= 0))
 			{
 				String label = interior == "MAP06" ? "Toronto" : "The Chamber";
+				if (skipped.IndexOf(interior) >= 0 && done.IndexOf(interior) < 0) label = label .. " (skipped by escort)";
 				desc.mItems.Push(new("OptionMenuItemCommand").Init(label, "map " .. interior .. "; closemenu", false, true));
 			}
 			prev = i;

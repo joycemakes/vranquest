@@ -103,8 +103,8 @@ HUD_A_STORM_FOR = "Rank III makes a following thundercloud for 35 Focus. Expensi
 HUD_A_STORM_VRAN = "Serious matters lightly. Small matters seriously. This is a serious matter.";
 
 HUD_A_WORD = "Telekinesis";
-HUD_A_WORD_FACTS = "Hold Left Click to grab and drag with your aim. Release to drop; Right Click throws. Costs 8 Focus, then about 3 per second. Only impacts hurt. Bosses escape after two seconds.";
-HUD_A_WORD_FOR = "Lift enemies, throw them into each other or drop them into hazards.";
+HUD_A_WORD_FACTS = "Hold Left Click to grab and drag with your aim. Release to drop; Right Click throws. Costs 8 Focus, then about 3 per second. Only impacts hurt. Ordinary bosses escape after two seconds.";
+HUD_A_WORD_FOR = "Lift enemies, throw them into each other or drop them into hazards. The dark wizard breaks your grip and rises for a counter-volley. Move from your original position or take cover during the violet warning; he lands again afterwards.";
 HUD_A_WORD_VRAN = "I have decided that you should stand over there.";
 
 HUD_A_CORRECTION = "The Correction";
@@ -139,3 +139,13 @@ HUD_A_BURRITO_VRAN = "Half a burrito is still more burrito than most people get.
 HUD_A_POSTCARD = "A postcard from Taipei";
 HUD_A_POSTCARD_FOR = "Kept from his bedroom in The Blue Light. Pinned among the photographs.";
 HUD_A_POSTCARD_VRAN = "I used to have a little HEPA air filter. I gave it to Shalom, though.";
+
+HUD_A_DECOY = "Pocket decoy";
+HUD_A_DECOY_FOR = "Use [ and ] to select it in your inventory, then Enter to deploy. Ordinary hostile enemies within sight and 512 units investigate it for 12 seconds. It follows normal walls and paths. Bosses and companions ignore it. One use; one active decoy at a time.";
+HUD_A_DECOY_VRAN = "Something else can be the centre of attention for twelve seconds.";
+HUD_A_GLOVES = "Insulated gloves";
+HUD_A_GLOVES_FOR = "Picking these up activates them for 20 seconds. Force Lightning costs 1 health per second instead of 3. Its Focus cost is unchanged and it still stops at 1 health. The protection ends when the timer runs out or you change chapter.";
+HUD_A_GLOVES_VRAN = "A little insulation between conviction and consequence.";
+HUD_A_BACKSTAGE = "Backstage pass";
+HUD_A_BACKSTAGE_FOR = "A permanent keepsake. It stays with you between chapters and can open an extra response when speaking politely to a guard. It is shown through dialogue, so it needs no inventory-use key. It cannot open required quest doors by itself.";
+HUD_A_BACKSTAGE_VRAN = "The lanyard does rather more of the talking than I expected.";

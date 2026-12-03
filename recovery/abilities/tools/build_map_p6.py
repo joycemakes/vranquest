@@ -97,6 +97,21 @@ def map07():
     door('ROOFDOOR', (480, 1504, 544, 1520), 128, face='P6OAKD', tag=609, lock=LOCK)
     S('ROOF', M.rect(320, 1520, 832, 1808), 128, 512, ftex='P6COPRF', light=160, wall='P6PARAP', **SKY)
     S('PARAPET', M.rect(320, 1808, 832, 1840), 168, 512, ftex='P6SNOWF', light=160, wall='P6PARAP', riser='P6PARAP', **SKY)
+    # The bout can spill into two connected rooms. Existing story exits stay in place.
+    OF = dict(ftex='P6REDCF', ctex='VCEIL', light=192, wall='P6PMOFF', color=WARM)
+    S('OFFICE_ARCH', M.rect(592, 1232, 704, 1248), 0, 192, **OF)
+    S('CONFERENCE', M.rect(576, 1248, 1200, 1504), 0, 192, **OF)
+    S('SIDE_ARCH', M.rect(1200, 1312, 1216, 1440), 0, 192, **OF)
+    S('SIDE_OFFICE', M.rect(1216, 1088, 1600, 1504), 0, 192, **OF)
+    # Open window: the player stays inside while the carried PM passes through.
+    S('FINAL_WINDOW', M.rect(1600, 1248, 1616, 1376), 0, 144,
+      ftex='VWOODF', ctex='VCEIL', light=200, wall='P6STONE', riser='P6STONE', header='P6STONE', color=WARM)
+    S('FINAL_COURTYARD', M.rect(1616, 1088, 2016, 1504), -256, 512,
+      ftex='P6SNOWF', light=184, wall='P6STONE', riser='P6STONE', **SKY)
+    M.LINERULES += [((1600,1248),(1600,1376), {'blockplayers': True})]
+    SPLITS += [(800,1504),(928,1504),(1216,1152),(1216,1216)]
+    TEXRULES += [('CONFERENCE',(800,1504),(928,1504),'mid','P6PORTR'),
+                 ('SIDE_OFFICE',(1216,1152),(1216,1216),'mid','P6PORTR')]
     # ---- the side corridor: out of the office, out onto the lawn; the way back in is further north
     S('CORR1S', M.rect(176, 912, 304, 1136), 0, 176, ftex='P6GCARP', ctex='VCEIL', light=160, wall='P6STONE', color=STONE)
     SPLITS += [(176, 1080), (176, 1120)]
@@ -141,13 +156,14 @@ def map07():
                     ((1408, 2752), (1536, 2752), NOUSE), ((1408, 2768), (1536, 2768), NOUSE),
                     ((1408, 3024), (1536, 3024), NOUSE), ((1408, 3040), (1536, 3040), NOUSE)]
 
+    THINGS += [decor(3, 1456, 1448, 270, 1)]
     # ---------------------------------------------------------------- things
     THINGS += [('PLAYER1', 512, 96, 90), ('VrkP6Snow', 256, 256, 0), ('VrkP6Snow', 768, 256, 0), ('VrkP6Snow', 512, 400, 0),
                ('VrkBurrito', 200, 420, 0), ('VrkLamp', 400, 480, 0), ('VrkLamp', 624, 480, 0)]
     THINGS += [('VrkP6Receptionist', 640, 768, 270), decor(3, 288, 720, 0), ('VrkP6Rikki', 320, 720, 180),
                ('VrkP6Lexie', 330, 600, 0), ('VrkLamp', 288, 864, 0), ('VrkLamp', 736, 864, 0), ('VrkNigiri', 720, 580, 0)]
     THINGS += [('VrkP6PM', 512, 1140, 270), decor(0, 512, 1192, 270), decor(1, 368, 1196, 0, 0), decor(1, 656, 1196, 0, 0),
-               spot(60, 512, 980, 90), spot(61, 512, 1120, 270), ('VrkP6Bell', 660, 960, 135),
+               spot(60, 736, 1360, 0), spot(61, 928, 1376, 180), ('VrkP6Bell', 660, 960, 135),
                ('VrkBurrito', 360, 950, 0), ('VrkBurrito', 664, 1100, 0), ('VrkSushiRoll', 360, 1100, 0)]
     THINGS += [('VrkP6AdviserDesk', 840, 1072, 180), spot(63, 780, 1072, 0), ('VrkBurritoHalf', 760, 1000, 0)]
     # the lawn: the player comes out at the east; the riot line is spawned behind the barriers by the handler (group 101)

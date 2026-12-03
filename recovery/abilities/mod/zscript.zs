@@ -93,3 +93,11 @@ version "4.14"
 
 #include "zscript/vrk_finishers.zs"
 #include "zscript/vrk_achievements.zs"
+
+#include "zscript/vrk_vents.zs"
+
+#include "zscript/vrk_utility_items.zs"
+
+#include "zscript/vrk_talk.zs"
+
+#include "zscript/vrk_tk_aerial.zs"

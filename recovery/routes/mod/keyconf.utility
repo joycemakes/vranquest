@@ -1,0 +1,3 @@
+defaultbind "[" "invprev"
+defaultbind "]" "invnext"
+defaultbind "enter" "invuse"

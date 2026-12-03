@@ -1,0 +1,144 @@
+{
+  "lines": [
+    {
+      "id": "TALK_QUEUE_OPEN",
+      "key": "TALK_QUEUE_OPEN",
+      "speaker": "GUARD",
+      "text": "Everyone wants the front of the queue. Tell me why you should have it.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_QUEUE_KIND",
+      "key": "TALK_QUEUE_KIND",
+      "speaker": "GUARD",
+      "text": "Fair enough. Let the person with the walking stick go first. Take this for the wait.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_QUEUE_PRESS",
+      "key": "TALK_QUEUE_PRESS",
+      "speaker": "GUARD",
+      "text": "I can hear you perfectly. Shouting does not make your appointment earlier.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_QUEUE_PROOF",
+      "key": "TALK_QUEUE_PROOF",
+      "speaker": "GUARD",
+      "text": "You noticed the appointment time. Good. I will tell the clerk you are here.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_ESCORT_OPEN",
+      "key": "TALK_ESCORT_OPEN",
+      "speaker": "SECURITY",
+      "text": "There is a Parliament car leaving. I can put you in it, but I need a reason to trust you.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_ESCORT_KIND",
+      "key": "TALK_ESCORT_KIND",
+      "speaker": "SECURITY",
+      "text": "Word gets around. You let people get back up. I will vouch for you.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_ESCORT_SKILL",
+      "key": "TALK_ESCORT_SKILL",
+      "speaker": "SECURITY",
+      "text": "You can stop a fight without ending someone. That is the sort of control I need.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_ESCORT_NO",
+      "key": "TALK_ESCORT_NO",
+      "speaker": "SECURITY",
+      "text": "Not yet. Help somebody, or learn to control that ice spell. The front entrance is still open.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_ESCORT_GO",
+      "key": "TALK_ESCORT_GO",
+      "speaker": "SECURITY",
+      "text": "Stay beside me. We will take the service gate.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_LEAVE",
+      "key": "TALK_LEAVE",
+      "speaker": "SECURITY",
+      "text": "All right. The usual way is yours.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_HILL_OPEN",
+      "key": "TALK_HILL_OPEN",
+      "speaker": "COMMISSIONAIRE",
+      "text": "Before you go in: is anyone behind you going to need an ambulance?",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_HILL_KIND",
+      "key": "TALK_HILL_KIND",
+      "speaker": "COMMISSIONAIRE",
+      "text": "Then let us keep it that way. Take a breather. There is tea here.",
+      "when": "Optional guard conversation"
+    },
+    {
+      "id": "TALK_WAIT",
+      "key": "TALK_WAIT",
+      "speaker": "SECURITY",
+      "text": "I will wait here. Stay close when you are ready.",
+      "when": "Optional guard assistance"
+    },
+    {
+      "id": "TALK_CLEAR",
+      "key": "TALK_CLEAR",
+      "speaker": "SECURITY",
+      "text": "I have opened the gate. Follow me through.",
+      "when": "Optional guard assistance"
+    },
+    {
+      "id": "TALK_HILL_HONEST2",
+      "key": "TALK_HILL_HONEST2",
+      "speaker": "COMMISSIONAIRE",
+      "text": "An honest answer. Take these supplies, then give the next person a chance.",
+      "when": "Additional guard assistance"
+    },
+    {
+      "id": "TALK_CACHE2",
+      "key": "TALK_CACHE2",
+      "speaker": "SECURITY",
+      "text": "Your supplies are by my feet. Take what you need.",
+      "when": "Additional guard assistance"
+    },
+    {
+      "id": "TALK_PASS2",
+      "key": "TALK_PASS2",
+      "speaker": "SECURITY",
+      "text": "That pass checks out. I can arrange the car and some supplies.",
+      "when": "Additional guard assistance"
+    },
+    {
+      "id": "TALK_HILL_HELP",
+      "key": "TALK_HILL_HELP",
+      "speaker": "COMMISSIONAIRE",
+      "text": "I can draw the next patrol away for a few seconds. Want me to help?",
+      "when": "Additional guard assistance"
+    },
+    {
+      "id": "TALK_HILL_THREAT2",
+      "key": "TALK_HILL_THREAT2",
+      "speaker": "COMMISSIONAIRE",
+      "text": "Threatening people will not help. These supplies are staying with me.",
+      "when": "Optional guard conversation clarity revision"
+    },
+    {
+      "id": "TALK_ESCORT_CONFIRM2",
+      "key": "TALK_ESCORT_CONFIRM2",
+      "speaker": "SECURITY",
+      "text": "The car takes you to Parliament. This route skips the newsroom and the Editor.",
+      "when": "Optional guard conversation clarity revision"
+    }
+  ]
+}

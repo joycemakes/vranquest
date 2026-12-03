@@ -300,7 +300,7 @@ class VrkSpellBeam : VrkSpell
 			if (h != null) h.Announce("Too weak to sustain lightning. Find food.", 70, false);
 			return ResolveState("BeamOut");
 		}
-		if (invoker.held / 35 != (invoker.held - 2) / 35) A_SetHealth(max(1, health - 3));
+		if (invoker.held / 35 != (invoker.held - 2) / 35) A_SetHealth(max(1, health - (FindInventory("PowerVrkInsulated") != null ? 1 : 3)));
 		VrkSpells.BeamTick(self, r, false);
 		return null;
 	}

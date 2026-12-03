@@ -1037,8 +1037,8 @@ class VrkHandler : EventHandler
 
 	void CrowdBark(VrkCrowd c, bool hit = false)
 	{
-		if (c == null || c.health <= 0) return;
-		Bark(CrowdLine(c, hit), false, c);
+		if (c == null || c.health <= 0 || NarBusy() || SceneOpen()) return;
+		if (Bark(CrowdLine(c, hit), false, c)) barkCooldown = max(barkCooldown, 420);
 	}
 
 	// Locked doors that are not the way out say so once the key has dropped.
@@ -1647,6 +1647,7 @@ class VrkHandler : EventHandler
 
 	Actor SpeakerActor(String who)
 	{
+		let talk = VrkTalk.Get(); if ((who == "GUARD" || who == "SECURITY" || who == "COMMISSIONAIRE") && talk != null && talk.waiting > 0 && talk.guard != null) return talk.guard;
 		{ Actor oa = VrkOALevel.SpeakerHook(who); if (oa != null) return oa; }   // OA: Lexie, Rikki and the Foundry
 		let p6x = VrkP6Handler.Find(); if (p6x != null) { Actor xa = p6x.SpeakerFor(who); if (xa != null) return xa; }   // P6:
 		if (ext != null && ext.chapter != null) { Actor xa = ext.chapter.Speaker(who); if (xa != null) return xa; }   // P2:

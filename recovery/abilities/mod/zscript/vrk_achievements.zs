@@ -4,6 +4,11 @@ class VrkConductMark : Inventory
     Default { Inventory.MaxAmount 1; +INVENTORY.UNDROPPABLE +INVENTORY.UNTOSSABLE }
 }
 
+class VrkMercyCache : VrkBurrito
+{
+    Default { Inventory.PickupMessage "Food left by someone you spared."; }
+}
+
 class VrkConduct : StaticEventHandler
 {
     int earned, brutality, sadism, mercy, finFamilies, hitFamilies, visited, powers, finishes, spared;
@@ -108,6 +113,19 @@ class VrkConduct : StaticEventHandler
         h.Save();
         Console.PrintfEx(PRINT_NONOTIFY, "VRKCONDUCT finish brutality=%d sadism=%d mercy=%d", h.brutality, h.sadism, h.mercy);
     }
+    static void RecordChoice(Actor p, String choiceId, int mercyDelta, int brutalityDelta)
+    {
+        let h = Get(); if (h == null || !h.Allowed(p)) return;
+        String token = "C_" .. level.MapName .. "_" .. choiceId;
+        if (("," .. h.ledger .. ",").IndexOf("," .. token .. ",") >= 0) return;
+        h.ledger = h.ledger.Length() > 0 ? h.ledger .. "," .. token : token;
+        let c = CVar.FindCVar("vrk_conduct_seen"); if (c != null) c.SetString(h.ledger);
+        Console.PrintfEx(PRINT_NONOTIFY, "VRKPERSIST vrk_conduct_seen=%s", h.ledger);
+        h.mercy = clamp(h.mercy + mercyDelta, 0, 100);
+        h.brutality = clamp(h.brutality + brutalityDelta, 0, 100);
+        h.Save();
+        Console.PrintfEx(PRINT_NONOTIFY, "VRKCONDUCT choice %s mercy=%d brutality=%d", choiceId, h.mercy, h.brutality);
+    }
     static void RecordBodyCollision(Actor p, Actor other)
     {
         let h = Get(); if (h != null && h.Allowed(p) && other != null) h.Award(4);
@@ -155,6 +173,17 @@ class VrkConduct : StaticEventHandler
         if (hitFamilies == 15) Award(6);
         if (old != hitFamilies || powers != oldPowers) Save();
     }
+    void LeaveMercyCache(Actor sparedPerson)
+    {
+        String key = "R_" .. level.MapName;
+        if (("," .. ledger .. ",").IndexOf("," .. key .. ",") >= 0) return;
+        let cache = Actor.Spawn("VrkMercyCache", sparedPerson.pos);
+        if (cache == null) return;
+        ledger = ledger.Length() > 0 ? ledger .. "," .. key : key;
+        let c = CVar.FindCVar("vrk_conduct_seen"); if (c != null) c.SetString(ledger);
+        Console.PrintfEx(PRINT_NONOTIFY, "VRKPERSIST vrk_conduct_seen=%s", ledger);
+        Console.PrintfEx(PRINT_NONOTIFY, "VRKMERCY cache left on %s", level.MapName);
+    }
     void MercyTick(Actor p)
     {
         let it = BlockThingsIterator.Create(p, 640);
@@ -173,7 +202,7 @@ class VrkConduct : StaticEventHandler
                 if (watchAge[i] >= 35 && Claim(a, "S"))
                 {
                     resolved.Push(a); a.GiveInventory("VrkConductMark", 1); spared++; mercy = min(100, mercy + 3);
-                    if (spared >= 3) Award(9); Save();
+                    if (spared >= 3) Award(9); Save(); LeaveMercyCache(a);
                     Console.PrintfEx(PRINT_NONOTIFY, "VRKCONDUCT spared count=%d mercy=%d", spared, mercy);
                 }
                 remove = true;

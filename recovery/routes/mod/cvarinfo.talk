@@ -1,0 +1,2 @@
+server string vrk_skipped = "";
+server noarchive int talk_test = 0;

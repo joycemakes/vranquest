@@ -1236,7 +1236,7 @@ def build_line_voices():
     snd = []
     got = []
     entries = []
-    for sp in (spec, os.path.join(VOICE, 'lines_p2.json'), os.path.join(VOICE, 'lines_po.json'), os.path.join(VOICE, 'lines_p4.json'), os.path.join(VOICE, 'lines_p5.json'), os.path.join(VOICE, 'lines_p6.json'), os.path.join(VOICE, 'lines_p3.json'), os.path.join(VOICE, 'lines_dp.json'), os.path.join(VOICE, 'lines_hud.json')):   # episode one, Part 2, the Passport Office; b7: Part 3 and the Basement too
+    for sp in (spec, os.path.join(VOICE, 'lines_p2.json'), os.path.join(VOICE, 'lines_po.json'), os.path.join(VOICE, 'lines_p4.json'), os.path.join(VOICE, 'lines_p5.json'), os.path.join(VOICE, 'lines_p6.json'), os.path.join(VOICE, 'lines_p3.json'), os.path.join(VOICE, 'lines_dp.json'), os.path.join(VOICE, 'lines_hud.json'), os.path.join(VOICE, 'lines_talk_effective.json')):   # episode one, Part 2, the Passport Office; b7: Part 3 and the Basement too
         if os.path.exists(sp): entries += json.load(open(sp, encoding='utf-8'))['lines']
     for sp in (os.path.join(VOICE, 'lines_pq.json'), os.path.join(VOICE, 'lines_ktv.json')):   # dev23: Quebec (dev14), Kevin TV (dev18)
         if os.path.exists(sp): entries += json.load(open(sp, encoding='utf-8'))['lines']
@@ -1467,6 +1467,9 @@ def main():
     import build_wall_tv; build_wall_tv.build(sys.modules[__name__])
     import build_finishers; build_finishers.build(sys.modules[__name__])
     import build_enemy_tactics; build_enemy_tactics.build(sys.modules[__name__])
+    import build_vent_routes; build_vent_routes.build(sys.modules[__name__])
+    import build_utility_items; build_utility_items.build(sys.modules[__name__])
+    import build_pm_bout_art; build_pm_bout_art.build(sys.modules[__name__])
     HR.finish()                                                                     # dev26: build/hires_src/manifest.json (only with --hires-src)
     names = lump_names()
     errors, used = check_references(names)

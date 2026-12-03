@@ -884,7 +884,7 @@ class VrkP6Wizard : VrkP6Boss
 	override void Tick()
 	{
 		Super.Tick();
-		if (bDestroyed || health <= 0 || mode == 0 || (isFrozen() || VrkTKGrip.Held(self))) return;
+		if (bDestroyed || health <= 0 || mode == 0 || (isFrozen() || VrkTKGrip.Held(self)) || VrkTKAerialRetaliation.Active(self)) return;
 		let p = players[0].mo;
 		if (p == null) return;
 		if (frozenTics > 0) return;

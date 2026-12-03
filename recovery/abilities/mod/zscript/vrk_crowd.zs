@@ -88,7 +88,8 @@ class VrkCrowd : Actor
 		if (attackTics > 0) return true;
 		if (attackCooldown > 0 || circleTics > 0) return false;
 		let h = VrkHandler.Get();
-		if (h != null && h.Attackers() >= 2) return false;
+		int limit = G_SkillPropertyInt(SKILLP_ACSReturn) <= 2 && !bBoss ? 1 : 2;
+		if (h != null && h.Attackers() >= limit) return false;
 		attackTics = ATTACK_TURN;
 		if (random(0, 2) == 0)
 		{
@@ -123,7 +124,8 @@ class VrkCrowd : Actor
 	// The end of an attack: a pause before this one may swing again.
 	void A_VrkRecover(int tics = 40)
 	{
-		if (hard) tics = tics * 3 / 4;
+		if (hard && G_SkillPropertyInt(SKILLP_ACSReturn) >= 3) tics = tics * 3 / 4;
+		else if (!bBoss) tics += 10;
 		attackCooldown = max(attackCooldown, tics);
 		attackTics = 0;
 	}

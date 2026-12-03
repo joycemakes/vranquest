@@ -20,20 +20,20 @@
 class VrkHudArs
 {
 	const NARS = 17;        // weapons and spells (brochure ARSENAL)
-	const NALL = 24;        // + the six story items (brochure ITEMS); b10: + the postcard from Taipei (SHALOM_4)
+	const NALL = 27;        // + the six story items (brochure ITEMS); b10: + the postcard from Taipei (SHALOM_4)
 
 	static clearscope String Id(int i)
 	{
 		static const String a[] = { "fists", "sparkfist", "knife", "cleaver", "chainsaw", "nailgun", "pistol", "shotgun",
 			"rifle", "smg", "mortar", "beam", "ice", "ember", "storm", "word", "correction",
-			"fob", "note", "letter", "pass", "binbag", "burrito", "postcard" };
+			"fob", "note", "letter", "pass", "binbag", "burrito", "postcard", "decoy", "gloves", "backstage" };
 		return a[clamp(i, 0, NALL - 1)];
 	}
 	static clearscope String Cls(int i)
 	{
 		static const String a[] = { "VrkFist", "VrkSparkFist", "VrkKnife", "VrkCleaver", "VrkChainsaw", "VrkNailGun",
 			"VrkPistol", "VrkShotgun", "VrkRifle", "VrkSMG", "VrkMortar", "VrkSpellBeam", "VrkSpellIce", "VrkSpellEmber",
-			"VrkSpellStorm", "VrkSpellWord", "VrkSpellCorrection", "VrkCarFob", "VrkNoteBag", "", "VrkOAPass", "", "", "VrkPostcard" };
+			"VrkSpellStorm", "VrkSpellWord", "VrkSpellCorrection", "VrkCarFob", "VrkNoteBag", "", "VrkOAPass", "", "", "VrkPostcard", "VrkPocketDecoy", "PowerVrkInsulated", "VrkBackstagePass" };
 		return a[clamp(i, 0, NALL - 1)];
 	}
 	// VrkSpells index for a spell entry, else -1
@@ -65,7 +65,7 @@ class VrkHudArs
 		return -1;
 	}
 	static clearscope String Icon(int i) { return String.Format("HZI%02d", i); }
-	static clearscope String Plate(int i) { return String.Format("HZP%02d", i); }
+	static clearscope String Plate(int i) { if (i==24) return "UTDCRD"; if (i==25) return "UTINSG"; if (i==26) return "UTBKPS"; return String.Format("HZP%02d", i); }
 	static clearscope String Text(int i, String part) { return StringTable.Localize("$HUD_A_" .. Id(i).MakeUpper() .. part); }
 	static clearscope String Name(int i) { return Text(i, ""); }
 	static clearscope String Roman(int r) { return r >= 3 ? "III" : (r == 2 ? "II" : "I"); }

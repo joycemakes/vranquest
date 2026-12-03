@@ -1185,7 +1185,7 @@ class VrkP6Handler : EventHandler
 		{
 			let s = FindSpot(61);
 			if (s != null) { pm.SetOrigin(s.pos, false); pm.angle = s.angle; }
-			pm.StartRound(boutHp);
+			boutHp = BoutStrength(); pm.StartRound(boutHp);
 		}
 	}
 
@@ -1270,7 +1270,8 @@ class VrkP6Handler : EventHandler
 	static int BoutStrength()
 	{
 		int sk = G_SkillPropertyInt(SKILLP_ACSReturn);
-		return 110 + max(0, sk - 2) * 20 - (sk == 0 ? 25 : 0);
+		static const int hp[] = { 72, 88, 104, 124, 144 };
+		return hp[clamp(sk, 0, 4)];
 	}
 
 	void StartBout()
@@ -1284,7 +1285,7 @@ class VrkP6Handler : EventHandler
 		SaveCP();
 	}
 
-	void PMHit(int dmg) {}
+	void PMHit(int dmg) { if (pm != null) boutHp = max(0, pm.roundHp); }
 
 	void RoundOver(VrkP6PM who)
 	{
@@ -1363,6 +1364,14 @@ class VrkP6Handler : EventHandler
 	// keys from InputProcess (ui) arrive here as network events: 0 SIGN / Take it, 1 BEAM / Leave it
 	override void NetworkProcess(ConsoleEvent e)
 	{
+        if (e.Name == "vrkpm_probe")
+        {
+            let p = Hero();
+            if (p != null && pm != null)
+                Console.PrintfEx(PRINT_NONOTIFY,"VRKPM probe stage=%d boxing=%d hp=%d max=%d actorhp=%d playerhp=%d cheats=%d dist=%.1f bearing=%.1f angle=%.1f x=%.1f y=%.1f pmx=%.1f pmy=%.1f bruised=%d",
+                    stage,pm.boxing,pm.roundHp,pm.maxRoundHp,pm.health,p.health,p.player.cheats,p.Distance2D(pm),p.AngleTo(pm),p.angle,p.pos.x,p.pos.y,pm.pos.x,pm.pos.y,pm.bruised);
+            return;
+        }
 		if (!(e.Name ~== "p6_key")) return;
 		int k = e.Args[0];
 		if (scr == SCR_CHOICE) Choose(k);
@@ -1634,6 +1643,19 @@ class VrkP6Handler : EventHandler
 			[at, front] = vh.Project(e, hackPad.pos + (0, 0, 70), sw, sh);
 			if (front) BigText(String.Format("%d%%", pct), at.x, at.y - fh * 2, dlg * 2, Color(255, 120, 255, 140));
 		}
+        if (stage == S_BOUT && pm != null && pm.boxing && !pm.resting && !scene)
+        {
+            double mw = sw*0.54, mx = sw*0.405, my = sh*0.11, ms = mw/320.0;
+            int scale = max(1,int(sh/600.0)); double line = f.GetHeight()*scale;
+            VrkUiPic.Draw("PMMETER",mx,my,mw,48*ms,0.98);
+            BigText(pm.bruised ? "PRIME MINISTER - BRUISED" : "PRIME MINISTER",mx+mw/2,my-line*1.5,scale,Color(255,240,208,112));
+            double tx = mx+48*ms, ty = my+27*ms, tw = 224*ms, th = 6*ms;
+            Screen.Dim(0x201818,0.95,int(tx),int(ty),int(tw),int(th));
+            Screen.Dim(pm.bruised ? 0xB74B3D : 0xC59B45,1.0,int(tx),int(ty),int(tw*clamp(pm.roundHp/double(max(1,pm.maxRoundHp)),0.0,1.0)),int(th));
+            BigText(String.Format("%d / %d",max(0,pm.roundHp),max(1,pm.maxRoundHp)),mx+mw/2,ty+(th-line)/2,scale,Color(255,251,245,230));
+            BigText("FISTS: RELEASE CLICK TO PUNCH",mx+mw/2,my+48*ms+4,scale,Color(255,251,245,230));
+            BigText("DODGE THE WIND-UP. HIT DURING RECOVERY.",mx+mw/2,my+48*ms+line*1.3+4,scale,Color(255,240,208,112));
+        }
 		// a boss bar at the top: the name, the health; in stage three his wards
 		Actor b = boss;
 		if ((stage >= S_BOSS1 && stage <= S_BOSS3) || (stage >= S_BOSS1 + 100 && stage <= S_BOSS3 + 100)) b = wiz;

@@ -1,0 +1,13 @@
+{
+  "includes": 90,
+  "new_modules": [
+    "vrk_talk",
+    "vrk_vents",
+    "vrk_utility_items"
+  ],
+  "effective_voice_lines": 20,
+  "all_voice_files_present": true,
+  "source_paths": 126,
+  "python_syntax": "passed",
+  "engine_compile": "pending exclusive browser slot"
+}

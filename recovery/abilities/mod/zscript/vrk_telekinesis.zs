@@ -33,7 +33,7 @@ class VrkTKGrip : Actor
     }
     static bool Eligible(Actor a)
     {
-        if (!VrkSpells.IsFoe(a) || a.bDormant || a.bInvulnerable || Held(a)) return false;
+        if (!VrkSpells.IsFoe(a) || a.bDormant || a.bInvulnerable || Held(a) || VrkTKAerialRetaliation.Active(a)) return false;
         if (!(a is "VrkFoe") && !(a is "VrkCrowd") && !(a is "VrkDummy")) return false;
         // Scripted duels and protected characters retain their own resolution.
         if (a is "VrkP5Editor" || a is "VrkP6Speaker" || a is "VrkP6PM") return false;
@@ -47,6 +47,7 @@ class VrkTKGrip : Actor
         Actor a = VrkSpells.AimedFoe(p, 640, 9);
         if (!Eligible(a)) return;
         if (!VrkSpells.Pay(p, 8)) { VrkSpells.Fizzle(p, 5); return; }
+        if (VrkTKAerialRetaliation.Trigger(a,p)) return;
         let g = VrkTKGrip(Actor.Spawn("VrkTKGrip", p.pos));
         if (g == null) return;
         g.body = a; g.caster = p; g.rank = VrkSpells.Rank(p, "word");
@@ -102,6 +103,8 @@ class VrkTKGrip : Actor
         let h = VrkHandler.Get();
         if (h != null && h.scActive) { Destroy(); return; }
         body.vel = (0, 0, 0);
+        // A hit may have changed the suspended actor to Pain. Resume that state on release.
+        if (body.CurState != savedState) { savedState=body.CurState; savedTics=body.tics; }
         body.tics = -1;
         if (phase == 0)
         {

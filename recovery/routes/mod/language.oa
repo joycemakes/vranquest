@@ -1,0 +1,454 @@
+[enu default]
+
+// VRANQUEST: On Air (MAP09), Lexie and Rikki (dev7). A second LANGUAGE lump: the engine merges every lump named
+// LANGUAGE. Lexie's and Vran's podcast lines are their real words, exactly as in DESIGN.md ("Lexie"); Rikki's are
+// exactly as in DESIGN_PARTS.md ("Rikki"). Lines marked (dev7) below are ones the script left open, written here in
+// its spirit; none of them is spoken by Lexie or Rikki.
+
+OA_MAPNAME = "On Air";
+
+// ---- cards
+OA_CARD_TITLE = "On Air. The Foundry, fourth floor. After hours.";
+OA_CARD_LATER = "Later.";
+OA_CARD_END = "End of On Air. Lexie and Rikki are with you now. The Broadcast: once in each place, one Message to everyone listening.";
+
+// ---- 1. the street door: the invitation (DESIGN.md, Lexie 1)
+OA_INV_1 = "LEXIE: You were the first person I asked to be on my podcast, actually. And you said no.";
+OA_INV_2 = "VRAN: I guess I wasn't feeling the groove.";
+OA_INV_3 = "LEXIE: We're finally doing it.";
+
+// ---- Rikki (DESIGN_PARTS.md, Rikki: every line hers as written)
+OA_RIK_HI = "RIKKI: Hi. Rikki. I work in tech. Don't ask which part.";   // as first written (DESIGN_ADDITIONS, Rikki, more: nothing says she owns the Server)
+OA_RIK_WIZARD = "RIKKI: Lexie said you were a wizard. I assumed that was a job title.";
+OA_RIK_ASK1 = "RIKKI: Give me a second.";
+OA_RIK_ASK2 = "RIKKI: Hold my coffee. Don't drink it.";
+OA_RIK_WORK1 = "RIKKI: It's a four-digit code. It's always the year the building opened.";
+OA_RIK_WORK2 = "RIKKI: Don't say hacking. It's a password reset.";
+OA_RIK_WORK3 = "RIKKI: Who set this up. Honestly.";
+OA_RIK_JOSTLE1 = "RIKKI: You're standing in my light.";
+OA_RIK_JOSTLE2 = "RIKKI: I need twenty seconds. Do the thing with your hands.";
+OA_RIK_DONE1 = "RIKKI: I'm in.";
+OA_RIK_DONE2 = "RIKKI: Door.";
+OA_RIK_VEND = "RIKKI: It thinks you paid. Take the sushi.";
+OA_THINK_1 = "VRAN: I could think it open.";
+OA_THINK_2 = "RIKKI: Can you?";
+OA_THINK_3 = "VRAN: Not yet.";
+OA_THINK_4 = "RIKKI: Then I'll use the laptop.";
+OA_RIK_FOREHEAD = "RIKKI: You opened that with your forehead.";
+OA_RIK_BILLING = "RIKKI: I'm still billing for it.";
+OA_LEX_FRIEND2 = "LEXIE: We're going in together.";
+OA_RIK_JOB = "RIKKI: I'll handle the doors.";
+OA_RIK_FART = "RIKKI: That one was me. Sorry. No I'm not.";
+
+// ---- 2. the lobby
+OA_COM_CLOSED = "COMMISSIONAIRE: Sorry, folks. Building's closed, eh.";
+OA_COM_LISTEN = "COMMISSIONAIRE: You're with the podcast? Fourth floor. I listen. Don't tell her.";
+OA_ASK_Q1 = "VRAN: Do you listen to podcasts at all?";                                   // (dev7) a question about him: the wrong move
+OA_ASK_Q2 = "VRAN: How long have you been on nights?";                                   // (dev7) a question about him: the wrong move
+OA_ASK_C1 = "VRAN: Get your head in the game, kid. What the fuck are you doing?";      // a complaint (real, reference 13)
+OA_COM_NIGHTS = "COMMISSIONAIRE: Twenty-two years, eh. Nights are quiet. Usually.";      // (dev7)
+OA_COM_GORD = "COMMISSIONAIRE: Sorry, bud. I'm going to have to call Gord.";             // (dev7)
+OA_COM_WATCH = "COMMISSIONAIRE: ...";                                                     // (dev7) he is looking again
+// ---- 2. the lobby: Hold forth (playtest four). Vran talks AT him: every line of Vran's below is his own, word for word
+// (dev7/quiz/monologue_sources.md gives the transcript and the line of each); the menu labels are the builder's.
+OA_COM_TITLE = "Hold forth";
+OA_COM_HOW = "Stay near the commissionaire. Vran keeps him talking by himself; while he listens, Rikki works.";
+OA_COM_FAR = "He cannot hear you from there.";
+OA_COM_MISSED = "He did not hear that one.";
+OA_PASS_FAIL = "They have had enough of you. The way is open.";
+OA_PASS_WAIT = "The way is open.";
+OA_PROMPT_PANEL = "E: ask Rikki (panel %d)";
+OA_COM_GO = "Go and stand by the commissionaire: he is watching the lift.";
+OA_PASS_AUTO = "Vran pockets the building manager's pass.";
+OA_RIK_KILL = "RIKKI: Kill them, Vran. If they get to me I stop, and that door stays shut.";       // new (playtest five)
+OA_COM_BAR = "HE IS LISTENING";
+OA_COM_LISTENS = "Rikki is working";
+OA_COM_WATCHES = "he is watching the lift";
+OA_COM_NOTES = "taking notes";
+OA_COM_T1 = "The secret of a long life";
+OA_COM_T2 = "Where all the answers are";
+OA_COM_T3 = "Why jobs are bad for you";
+OA_COM_T4 = "How I keep myself young";
+OA_COM_T5 = "How much a man should eat";
+OA_COM_T6 = "What dill does for you";
+OA_COM_T7 = "How to make coffee";
+OA_COM_T8 = "On telling the truth";
+OA_COM_T9 = "How money really works";
+OA_COM_T10 = "The power of a letter";
+OA_COM_M1_1 = "VRAN: That's just it.";                                                       // real (Jake session II, line 44)
+OA_COM_M1_2 = "VRAN: It doesn't really require a strategy.";                                  // real (Jake session II, line 44)
+OA_COM_M1_3 = "VRAN: It just requires spiritual purity.";                                     // real (Jake session II, line 44)
+OA_COM_M2_1 = "VRAN: Look, this is all in Tolkien.";                                          // real (Jake session II, line 58)
+OA_COM_M2_2 = "VRAN: Everything you want to know is in Tolkien.";                             // real (Jake session II, line 58)
+OA_COM_M3_1 = "VRAN: Like, I don't have a job, so it's kind of nice.";                        // real (Jake session II, line 55)
+OA_COM_M3_2 = "VRAN: I think jobs are what kind of often kills us.";                          // real (Jake session II, line 55)
+OA_COM_M3_3 = "VRAN: Like, boredom kills us.";                                                // real (Jake session II, line 56)
+OA_COM_M3_4 = "VRAN: And, like, routine.";                                                    // real (Jake session II, line 56)
+OA_COM_M4_1 = "VRAN: Oh, I'm glad you asked.";                                                // real (Jake session II, line 55); nobody asked
+OA_COM_M4_2 = "VRAN: I go on adventures into the city and into the mountains and into these wonderful parks we have in our valley.";   // real (Jake session II, line 55)
+OA_COM_M5_1 = "VRAN: Not too much, hopefully.";                                               // real (Jake session II, line 37)
+OA_COM_M5_2 = "VRAN: I think overeating is probably it.";                                     // real (Jake session II, line 37)
+OA_COM_M5_3 = "VRAN: Well, it's been proven that when you feed animals lots of food, they die a lot faster.";   // real (Jake session II, line 37, a few sentences on)
+OA_COM_M6_1 = "VRAN: I like to put dill on top of almost everything.";                        // real (April 21st VranChat II, line 46)
+OA_COM_M6_2 = "VRAN: Dill is good for your memory.";                                          // real (April 21st VranChat II, line 47)
+OA_COM_M7_1 = "VRAN: The main point is, I think it's just to use more water and leave some of the dregs at the bottom.";   // real (story time the neighbor from hell, line 11)
+OA_COM_M7_2 = "VRAN: Don't even pour it at all.";                                             // real (story time the neighbor from hell, line 11)
+OA_COM_M7_3 = "VRAN: And of course, you could use a few less beans.";                         // real (story time the neighbor from hell, line 11)
+OA_COM_M8_1 = "VRAN: Too much truth is not helpful.";                                         // real (June 2nd explanation, line 15)
+OA_COM_M8_2 = "VRAN: Too much transparency, especially when you're in your 20s.";             // real (June 2nd explanation, line 15)
+OA_COM_M8_3 = "VRAN: You gotta kinda use your illusion to keep it going.";                    // real (June 2nd explanation, line 15)
+OA_COM_M9_1 = "VRAN: Such a good way to think about money as like a water cycle.";            // real (Lexie podcast with Vran, line 779)
+OA_COM_M9_2 = "VRAN: You just keep the flow moving and everybody wins.";                      // real (Lexie podcast with Vran, line 779)
+OA_COM_M10_1 = "VRAN: I mean, the thing is, you can really get good results when you know who to write and what to say.";   // real (Lexie podcast with Vran, line 875)
+OA_COM_M10_2 = "VRAN: People have far more power than they realize, if only they knew how effective a well-written letter could be.";   // real (Lexie podcast with Vran, line 875)
+OA_COM_R1 = "COMMISSIONAIRE: Huh.";                                                           // new
+OA_COM_R2 = "COMMISSIONAIRE: Is that right, eh.";                                             // new
+OA_COM_R3 = "COMMISSIONAIRE: Go on, bud.";                                                    // new
+OA_COM_FULL = "COMMISSIONAIRE: Hang on. I want to get this down.";                            // new
+OA_COM_BACK = "COMMISSIONAIRE: Anyway. Building's closed, eh.";                               // new
+OA_GUARD_1 = "GUARD: Sorry, folks. Gotta walk you out, eh.";                              // (dev7)
+OA_GUARD_2 = "GUARD: Easy, bud. Easy.";                                                   // (dev7)
+
+// ---- 3. the second floor
+OA_FOUNDER_1 = "FOUNDER: Sorry, bud, quick question. What's your runway?";
+OA_FOUNDER_2 = "FOUNDER: It's like Uber. For burritos. Sorry.";
+OA_FOUNDER_3 = "FOUNDER: I'm gonna circle back on you, eh.";
+OA_V_JOBS = "VRAN: Jobs are what kills us. Boredom. Routine.";
+
+// ---- 4. the third floor
+OA_BM_1 = "BUILDING MANAGER: Who's in my server room. Sorry. Who is in my server room.";
+OA_BM_KO = "BUILDING MANAGER: Good hustle, bud.";
+OA_BM_2 = "BUILDING MANAGER: Okay. Now I'm not sorry.";                                      // new: when he gets angry
+OA_BM_3 = "BUILDING MANAGER: Security to the server room. Sorry. Now.";                      // new: he calls them, once
+// ---- 3b. the tech workers of the co-working floor (the Doom pass): what they shout
+OA_TECH_1 = "TECH WORKER: Sorry, this floor's members only.";                                // new
+OA_TECH_2 = "TECH WORKER: You can't be in here, eh. We're shipping.";                        // new
+OA_TECH_3 = "TECH WORKER: Circle back! Circle back!";                                        // new
+OA_TECH_4 = "TECH WORKER: This is a safe space. Sorry.";                                     // new
+
+// ---- 5. the studio (DESIGN.md, Lexie 2 to 5: their real words)
+OA_POD1_1 = "LEXIE: Welcome to the podcast, Vran. Cool, normal girl.";
+OA_POD1_2 = "LEXIE: Oh, I noticed the gloves are on. Are you chilly?";
+OA_POD1_3 = "VRAN: It is very chilly here, yeah. It's like damp and it's cold.";
+OA_POD1_4 = "LEXIE: So the gloves stay on.";
+OA_POD1_5 = "LEXIE: I like your microphone. It's a lot better than mine.";
+OA_Q_FASHION = "LEXIE: Where do you get your fashion taste from?";
+OA_A_FASHION_PAT = "VRAN: And bingo, bang out Bob's your uncle.";
+OA_A_FASHION_GOOD = "VRAN: I got this from Tommy. Tommy Hilfiger.";
+OA_ASKING = "LEXIE: Well, I'm asking you.";
+OA_Q_FOOD = "LEXIE: Do you have a favorite ethnic cuisine?";
+OA_A_FOOD = "VRAN: I'd say overall, classically, sushi. Sushi.";
+OA_Q_HOT = "LEXIE: So, I'm just, like, not hot enough. What can I do to be hot?";
+OA_A_HOT_PAT = "VRAN: I couldn't possibly comment.";
+OA_A_HOT_GOOD = "VRAN: It's the very thought that I need to be hotter, which automatically disqualifies you from being truly mysterious and interesting, I would say.";
+OA_HOT_2 = "LEXIE: Can girls with podcasts have any mystique?";
+OA_HOT_3 = "VRAN: I'm glad to be of help.";
+OA_W_1 = "VRAN: Let me refill my water glass, okay? I'll be right back.";
+OA_W_2 = "LEXIE: Okay, bye. Ten seconds. He's refilling his water glass.";
+OA_W_3 = "LEXIE: What's that? You got that water really fast.";
+OA_W_4 = "VRAN: The fridge is right here, like 10 feet away.";
+OA_U_1 = "VRAN: I unfollowed you on Instagram like a month or two ago.";
+OA_U_2 = "LEXIE: Why would you do that?";
+OA_U_3 = "LEXIE: Did I do something wrong?";
+OA_U_4 = "VRAN: I like to keep a clean feed.";
+// the Prime Minister, beat 2 (DESIGN_ADDITIONS: the real exchange in full, in this order)
+OA_PM_1 = "LEXIE: Does Justin Trudeau know about you?";
+OA_PM_1B = "VRAN: Yeah, definitely. I mean, I don't think he's thought about me in the last month, but I certainly sent a number of messages last year.";
+OA_PM_1C = "LEXIE: Okay, so Justin Trudeau knows who you are. That's the one who did Blackface, correct?";
+OA_PM_1D = "VRAN: I would prefer if we all just forgot about that stupid photo.";
+OA_PM_2 = "LEXIE: So, you guys communicate with each other? Like, telepathically?";
+OA_PM_2B = "VRAN: No, no. You can go to the office of the Prime Minister, and you can share your thoughts with the Prime Minister. He has aides who read them.";
+OA_PM_2C = "LEXIE: And he has taken action from your writing in?";
+OA_PM_2D = "VRAN: Undeniably, of course.";
+OA_PM_2E = "LEXIE: Could you give me an example?";
+OA_PM_2F = "VRAN: Oh, the most obvious one was, I was looking to get my passport renewed.";
+OA_PM_3 = "VRAN: People have far more power than they realize, if only they knew how effective a well-written letter could be.";
+OA_L_1 = "LEXIE: You just have to hold this down for me, okay?";
+OA_L_2 = "LEXIE: Wait, you've got some questions. Why didn't you answer them?";
+OA_D_1 = "LEXIE: 20-year-olds and 44-year-olds date.";
+OA_D_2 = "VRAN: Is that wrong?";
+OA_D_3 = "VRAN: Oh, I guess we're going on a date right now, of sorts.";
+OA_D_4 = "LEXIE: Is this a date?";
+OA_D_A1 = "VRAN: Of sorts, I suppose.";
+OA_D_A2 = "VRAN: Uh, sure. I guess so.";
+OA_D_5 = "LEXIE: Is this a rebound?";
+OA_D_6 = "LEXIE: Oh god. Oh my god. I don't know.";
+OA_S_1 = "LEXIE: Thank you for listening, and thank you for being a guest.";
+OA_S_2 = "VRAN: Pleasure. How long have we been going now?";
+
+// ---- the Broadcast (Part 5 gives her this line for it)
+OA_LEX_THANKS = "LEXIE: Thank you for listening.";
+// her lines in play (DESIGN.md, "Her lines in play": real), for barks on the road
+OA_LEX_B1 = "LEXIE: Well, I'm asking you.";
+OA_LEX_B2 = "LEXIE: Why would you do that?";
+OA_LEX_B3 = "LEXIE: Did I do something wrong?";
+OA_LEX_B4 = "LEXIE: Number one victory royale.";
+OA_LEX_B5 = "LEXIE: Still think I'm pretty cool.";
+OA_LEX_B6 = "LEXIE: Yeah, I believe in tip karma.";
+OA_LEX_B7 = "LEXIE: It's a lot of money.";
+OA_LEX_B8 = "LEXIE: Actually, we should skip this.";
+
+// ---- left in charge: the listeners' texts (dev7: anonymous listeners, invented; his answers are his real words)
+OA_TXT_HEAD = "HOTLINE TEXTS";
+OA_TXT_1 = "do u drink. or drugs";
+OA_TXT_1A = "No, I love my coffee and I love my chocolate, and that's about the hardest drugs I take.";
+OA_TXT_1B = "Uh, that's not my style.";
+OA_TXT_2 = "ever smoked weed??";
+OA_TXT_2A = "I've never taken even one toke.";
+OA_TXT_2B = "Right now, I'm cool. Nothing at all. Ask me a different time and I might give you a different answer.";
+OA_TXT_3 = "steak. how do u have it";
+OA_TXT_3A = "Medium rare, I think.";
+OA_TXT_4 = "how much do u tip";
+OA_TXT_4A = "I typically tip like 12 to 14%.";
+OA_TXT_5 = "any advice for us";
+OA_TXT_5A = "Advice? I have no idea who your audience might be, so I couldn't even begin to imagine.";
+OA_TXT_5B = "Listen to your inner genie, your genius, and just do whatever makes sense on that day.";
+OA_TXT_6 = "how many women have u dated lol";
+OA_TXT_6A = "Uh, that's not my style.";
+OA_TXT_7 = "what do u think of podcasts";
+OA_TXT_7A = "That's the thing about a podcast. The audience can influence the hosts in much more direct and clear ways than I see media.";
+
+// ---- Vran narrating (first person). The given ones, then (dev7) where the script is silent
+OA_NAR_KEYPAD = "Lexie's building. The door has a keypad. I don't do keypads.";
+OA_NAR_END = "It may have been a date. This was, again, not made clear.";
+OA_NAR_LIFT = "The lift stopped on two. Nobody pressed two.";                                     // (dev7)
+OA_NAR_SERVER = "Third floor. Cold, dark, and blue lights. I don't like the blue lights.";         // (dev7)
+OA_NAR_CYNIC = "They don't hear a word I say. Unless it's new. Then they can't help it.";        // (dev7)
+OA_NAR_COM_HAD = "He had a pen out. I could have gone on all night. I usually do.";               // new
+OA_NAR_COM_WRONG = "I asked him about himself. I don't know why. I never do that.";               // new
+OA_NAR_NAILGUN = "A nail gun. It isn't magic. I don't have any magic yet. I have a nail gun.";    // new
+OA_NAR_PISTOL = "He had a pistol. Now I had a pistol. I suppose this is how it starts.";           // new
+OA_NAR_BEAM = "The last camera looked at me. I looked back. I can't do it on purpose. It does it anyway.";   // new
+
+// ---- objectives
+OA_OBJ_STREET = "Talk to the woman on the step.";
+OA_OBJ_DOOR = "Get Rikki to the keypad. Press E on it.";
+OA_OBJ_LOBBY = "Stand by the commissionaire: Vran talks at him by himself, and Rikki works while he listens.";
+OA_OBJ_LOBBY2 = "He is taking notes. Rikki will have the lift in a moment.";
+OA_OBJ_ARENA = "Co-working floor: Rikki is opening the far door. Keep the tech workers off her until it opens (%d down).";
+OA_OBJ_LIFT = "Take the lift.";
+OA_OBJ_FLOOR2 = "Get Rikki to the far door. Founders only listen to something new.";
+OA_OBJ_FLOOR2B = "Keep the founders off Rikki.";
+OA_OBJ_STAIRS = "Through the open door and up the stairs.";
+OA_OBJ_PANELS = "Server room: take Rikki to each panel and press E on it, in order (%d of 3).";
+OA_OBJ_BM = "Knock out the building manager. He has the pass for the stair door.";
+OA_OBJ_PASS = "Pick up the building manager's pass: the stair door up to the fourth floor opens once you have it.";
+OA_OBJ_STUDIO = "Find Lexie's studio.";
+OA_OBJ_WATER = "Refill the water glass: E at the fridge, then back to your chair before she counts down (%d).";
+OA_OBJ_HOME = "The bus stop.";
+
+// ---- prompts and on-screen bits
+OA_PROMPT_HACK = "E: ask Rikki";
+OA_PROMPT_NORIKKI = "Rikki needs to be here";
+OA_PROMPT_DONE = "Open";
+OA_PROMPT_CURIOUS = "E: say something new";
+OA_PROMPT_TALKCOM = "E: hold forth";
+OA_PROMPT_LIFT = "E: call the lift";
+OA_PROMPT_FRIDGE = "E: refill the glass";
+OA_PROMPT_SIT = "E: sit down at the microphone";
+OA_PROMPT_SB = "E: the soundboard (save)";
+OA_SB_SAVED = "Saved.";
+OA_OBJ_SIT = "Your chair is at the table. Sit down (E). The soundboard at the back saves.";
+OA_PROMPT_LEXIE = "E: talk";
+OA_HACK_STAGE = "STAGE %d OF %d";
+OA_HACK_STOPPED = "STOPPED";
+OA_HACK_WATCHED = "HE IS WATCHING";
+OA_HACK_RESET = "PASSWORD RESET";
+OA_ONAIR = "ON AIR";
+OA_LISTENERS = "%d listening";
+OA_CHOOSE = "W / S to choose. E or click to answer.";
+OA_EFFORT = "Hold E: a good answer takes effort";
+OA_PAT = "dodge";
+OA_GOOD = "answer";
+OA_TEXT_IGNORE = "(leave it)";
+OA_COUNT = "%d";
+OA_BROADCAST_READY = "B: the Broadcast (once here)";
+OA_BROADCAST_USED = "The Broadcast is used up here.";
+OA_PASS_TAG = "Building pass";
+OA_GOT_PASS = "The building manager's pass.";
+OA_GOT_NAILGUN = "A nail gun, loaded. (4: the nail gun. 1: your fists.)";
+OA_GOT_NAILS = "A box of nails.";
+OA_TAG_NAILGUN = "Nail gun";
+OA_TAG_NAILS = "Nails";
+OA_NAILS_HUD = "NAILS %d";
+OA_GOT_PISTOL = "His pistol. (5: the pistol.)";
+OA_GOT_BULLETS = "Bullets.";
+OA_TAG_PISTOL = "Pistol";
+OA_TAG_BULLETS = "Bullets";
+OA_BULLETS_HUD = "BULLETS %d";
+OA_BOSS_BM = "THE BUILDING MANAGER";
+OA_BEAM_GOOD = "The camera is out. Nobody saw a thing.";
+OA_BEAM_FAIR = "It fizzled. The camera is dark, anyway.";
+OA_BEAM_MISS = "Too much. It went off like a flashbulb.";
+OA_BEAM_HINT = "This one is on its own circuit. Walk up to it.";
+OA_KO_TECH = "Vran was disrupted.";
+OA_LOCK_PASS = "It needs the building manager's pass.";
+OA_LOCK_RIKKI = "A keypad. The light is red.";
+OA_LOCK_F4 = "The stair door. Three panels in the server room, and the building manager's pass.";
+OA_KO_FOUNDER = "Vran was pitched at until he fell over.";
+OA_KO_GUARD = "Vran was walked out.";
+OA_KO_BM = "Vran was hustled.";
+OA_CRAVING = "Craving: sushi";
+OA_FART = "PFFFRT";
+
+// ---- additions (DESIGN_ADDITIONS.md, 1 December 2026, late evening)
+// the recording round: a fast pick of three (answer sideways, a dodge, the water glass)
+OA_DODGE = "VRAN: I couldn't possibly comment.";
+OA_LEX_SKIP = "LEXIE: Actually, we should skip this.";
+OA_MYSTIQUE = "Mystique";
+OA_FAST = "Quick.";
+// the two-hour film (Lexie, more): the real exchange
+OA_F_1 = "LEXIE: Have you ever bought porn?";
+OA_F_A = "VRAN: I paid for porn only twice in my life.";
+OA_F_2 = "LEXIE: Do you have a specific source you use for it?";
+OA_F_3 = "VRAN: Yes, this is well documented.";
+OA_F_4 = "VRAN: The site is called Pornhub.";
+OA_F_5 = "LEXIE: Oh, okay. I've never heard of that.";
+OA_F_6 = "VRAN: Those videos on there are like two hours long.";
+OA_F_7 = "LEXIE: So you watch two hour long videos?";
+OA_F_8 = "VRAN: Well, you know, you skip ahead to the parts you find most interesting.";
+OA_F_9 = "LEXIE: You don't like the story?";
+OA_F_10 = "VRAN: I do, I do.";
+OA_SKIP_TITLE = "Skip to the interesting part";
+OA_SKIP_HINT = "E: stop";
+OA_SKIP_LEN = "2:00:00";
+// a clean feed (Pick)
+OA_FEED_TITLE = "Her Instagram";
+OA_FEED_KEEP = "Keep following her.";
+OA_FEED_CLEAN = "Unfollow. A clean feed.";
+// Rikki's keypad: four symbols to repeat
+OA_SEQ_WATCH = "WATCH";
+OA_SEQ_REPEAT = "REPEAT: WASD";
+// the tattoos, her arm (Lexie, more; both his, real)
+OA_V_REDSCARE = "VRAN: I'm kind of an extended Red Scare Universe character.";
+OA_V_CRAYONS = "VRAN: When you were a kid, did you like to draw on the walls with your crayons and your mom would get mad at you?";
+// before a choice that scares him (Rules, 3; real)
+OA_V_BRAVE = "VRAN: Don't be a pussy. It's okay. We'll all have a good laugh in the end.";
+// the church door outside the Foundry (Places; real, trimmed)
+OA_V_CHURCH = "VRAN: I looked up who gives the sermon. I'm not exactly excited by credentials and their look.";
+OA_PROMPT_CHURCH = "E: the church door";
+// a Cynic's whiteboard (real, reference 13)
+OA_V_COWARD = "VRAN: Cowardice will be the death of us all.";
+
+// =====================================================================================================================
+// ACT TWO: the quiz, How well do you know Vran? The questions, the answers and his real lines are in language.oaq
+// (keys OAQ_nn_*), made from dev7/quiz/questions.json by dev7/tools/oa_quiz.py. Marks at the end of a line:
+// "new" = written for this level, to be approved before it is recorded; "real" = his or her own words.
+// =====================================================================================================================
+// ---- the quiz: the segment opens and closes
+OA_QZ_1 = "LEXIE: New segment. How well do you know Vran?";                                        // new
+OA_QZ_2 = "LEXIE: The listeners sent questions. They're all about you. You'd think you'd know.";  // new
+OA_QZ_RIK = "RIKKI: I'm keeping score. Somebody has to.";                                          // new
+OA_QZ_V = "VRAN: I fell in love with my own legend.";                                              // real (reference 13, From the Lexie podcast)
+OA_QZ_RIKEND = "RIKKI: That's the score. I checked it twice.";                                     // new
+OA_QZ_V_HI = "VRAN: I thought that I could do no wrong.";                                          // real (reference 13)
+OA_QZ_V_MID = "VRAN: Makes sense once you average it out.";                                        // real (reference 13)
+OA_QZ_V_LO = "VRAN: I'm never going to be the same person two weeks from now.";                    // real (reference 13)
+// ---- the quiz: on-screen words
+OA_QZ_TITLE = "HOW WELL DO YOU KNOW VRAN?";
+OA_QZ_SUB = "Ten questions the listeners sent in. All of them are about you.";
+OA_QZ_SUB2 = "Rikki is keeping score. W / S to choose, E or click to answer.";
+OA_QZ_COUNT = "Question %d of %d. %s: %d points.";
+OA_QZ_EASY = "Easy";
+OA_QZ_MED = "Medium";
+OA_QZ_HARD = "Hard";
+OA_QZ_RIGHT = "RIGHT. +%d";
+OA_QZ_WRONG = "WRONG.";
+OA_QZ_DEADAIR = "DEAD AIR.";
+OA_QZ_RECORD = "ON THE RECORD:";
+OA_QZ_HESAID = "what he said";
+OA_QZ_BOARD = "RIKKI'S LAPTOP";
+OA_QZ_NRIGHT = "%d right of %d";
+OA_QZ_STREAK = "%d in a row";
+OA_QZ_FINAL = "%d out of %d";
+OA_QZ_TIER0 = "He does not know himself. The listeners do.";
+OA_QZ_TIER1 = "He knows himself about as well as most people do.";
+OA_QZ_TIER2 = "He knows himself alarmingly well.";
+OA_QZ_PAY1 = "+%d listening";
+OA_QZ_PAY2 = "+%d spiritual purity";
+OA_QZ_FOOD0 = "The studio fridge: nothing. Nobody sent anything.";
+OA_QZ_FOOD1 = "The studio fridge: a listener sent sushi.";
+OA_QZ_FOOD2 = "The studio fridge: the listeners sent sushi and a burrito.";
+OA_QZ_FOOD3 = "The studio fridge: sushi, a burrito, and the giant burrito.";
+OA_QZ_BEST = "Best so far: %04d";
+OA_QZ_GOON = "E to go on.";
+// ---- the quiz: the hotline (anonymous listeners, invented, like the texts of Left in charge)
+OA_QT_R1 = "ok he knows that one";
+OA_QT_R2 = "ding ding ding";
+OA_QT_R3 = "correct. unfortunately";
+OA_QT_R4 = "i watched that episode. he's right";
+OA_QT_R5 = "the wizard remembers";
+OA_QT_R6 = "W";
+OA_QT_W1 = "sir that is YOUR life";
+OA_QT_W2 = "wrong. source: i watched the video";
+OA_QT_W3 = "LOL";
+OA_QT_W4 = "my nan got that one";
+OA_QT_W5 = "he said the opposite in july";
+OA_QT_W6 = "play the fart again";
+OA_QT_W7 = "who is this guy";
+OA_QT_W8 = "is this the real vran";
+OA_QT_T1 = "hello??";
+OA_QT_T2 = "dead air. love it";
+OA_QT_T3 = "is the stream frozen";
+OA_QT_T4 = "he went to refill the water glass again";
+
+// =====================================================================================================================
+// ACT THREE: the mission. Out of the Foundry and across the City to the bus stop.
+// =====================================================================================================================
+// ---- the mission: the alarm, in the studio straight after the sign-off
+OA_M_LEX_ALARM = "LEXIE: Is that for us?";                                                         // new
+OA_M_RIK_ALARM = "RIKKI: That's the building. It noticed the password reset.";                     // new
+OA_M_RIK_PERSONAL = "RIKKI: It's not personal. It's a little bit personal.";                       // hers as written (DESIGN_ADDITIONS, the Trials)
+OA_M_V_TROUBLE = "VRAN: I said something that got me in a lot of trouble.";                        // real (reference 13)
+// ---- the mission: the lift stops between floors
+OA_M_RIK_LIFT = "RIKKI: Lift's stopped. I can restart it. Keep them off me.";                      // new
+// ---- the mission: the camera corridor
+OA_M_RIK_CAMS = "RIKKI: Cameras. I'll turn them away one at a time. Don't walk in front of one.";  // new
+// ---- the mission: the turnstile hall
+OA_M_RIK_LOCKS = "RIKKI: Three locks. On a turnstile.";                                            // new
+OA_LEX_HINT = "LEXIE: I could say something. I've got the mic.";                                   // new
+// ---- the mission: the car park
+OA_M_RIK_BARRIER = "RIKKI: It's a car park barrier. I'm embarrassed for it.";                      // new
+OA_V_HEAD = "VRAN: Get your head in the game, kid.";                                               // real (reference 13)
+// ---- the mission: the street and the bus stop
+OA_M_LEX_LISTENERS = "LEXIE: Those are my listeners. There are more of them in person.";           // new
+OA_M_V_FREAK = "VRAN: I'm kind of a bit of a freak to some people. I don't know.";                 // real (reference 13)
+OA_M_RIK_DOORS = "RIKKI: That was a lot of doors.";                                                // new
+// ---- the mission: security, the hockey dads, the listeners in person
+OA_SEC_1 = "GUARD: Sorry, folks. Building's in lockdown, eh.";                                     // new
+OA_SEC_2 = "GUARD: Sorry. Gotta walk you back, eh.";                                               // new
+OA_SEC_3 = "GUARD: Easy, bud. Nobody's in trouble. Sorry.";                                        // new
+OA_SEC_SEEN = "GUARD: Sorry, bud. Saw you on the monitor, eh.";                                    // new
+OA_SEC_BACK = "GUARD: Sorry, folks. Back you go, eh. Sorry about this.";                           // new
+OA_DAD_1 = "HOCKEY DAD: Sorry, bud. That's the guy off the podcast, eh.";                          // new
+OA_DAD_2 = "HOCKEY DAD: Sorry. You're in my spot, bud.";                                           // new
+OA_DAD_3 = "HOCKEY DAD: Give'r.";                                                                  // new
+OA_DAD_4 = "HOCKEY DAD: Just want a word with the wizard, eh.";                                    // new
+OA_FAN_1 = "FAN: Sorry, Lexie. Quick word. Is it a date?";                                         // new
+OA_FAN_2 = "FAN: Sorry. Big fan. Was it a rebound, eh?";                                           // new
+OA_FAN_3 = "FAN: Give us an update on the Lexie situation, bud.";                                  // new
+OA_FAN_4 = "FAN: Sorry. Can you sign my burrito?";                                                 // new
+OA_FAN_5 = "FAN: I texted in. You left it.";                                                       // new
+// ---- Vran narrating the mission (first person)
+OA_NAR_ALARM = "The alarm went off. The lift still worked. Nothing else did.";                     // new
+OA_NAR_STUCK = "The lift stopped between floors. I don't do lifts either.";                        // new
+OA_NAR_PARK = "The car park. Some men were having a tailgate. In December.";                       // new
+OA_NAR_WALKED = "We were walked back to where we started. Everybody was very sorry about it.";     // new
+// ---- the mission: objectives and on-screen words
+OA_OBJ_M_ALARM = "The alarm. Get Lexie and Rikki to the lift, along the corridor.";
+OA_OBJ_M_LIFT1 = "The lift has stopped. Get Rikki to its panel (E) and keep security off her.";
+OA_OBJ_M_LIFT2 = "Everyone into the lift.";
+OA_OBJ_M_CAMS = "Cameras: E under the first two and Rikki turns them away; walk up to the third yourself (%d of 3).";
+OA_OBJ_M_HALL1 = "The turnstiles: three locks (E). Keep security off Lexie and Rikki.";
+OA_OBJ_M_HALL2 = "Through the turnstiles.";
+OA_OBJ_M_PARK1 = "The car park barrier: Rikki can open it (E).";
+OA_OBJ_M_PARK2 = "Up the ramp to the street.";
+OA_OBJ_M_STREET = "Get them to the bus stop. The listeners want a word.";
+OA_M_BAR = "LEXIE AND RIKKI";
+OA_M_HELD = "HELD UP";
+OA_M_WAIT = "Wait for Lexie and Rikki.";
+OA_M_SEEN = "ON CAMERA";
+OA_M_WALKED = "Walked back to the last safe point. Nobody was hurt. Nobody was blamed.";
+OA_CLONG = "CLONG";
+OA_KO_DAD = "Vran was shoulder-checked into a pickup.";
+OA_KO_FAN = "Vran was asked for an update until he fell over.";
