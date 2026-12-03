@@ -1369,7 +1369,7 @@ class VrkHandler : EventHandler
 		}
 		if (random(0, 3) == 0) { clongActor = c; clongTics = 40; }
 		// one in three drops half a burrito
-		if (c.fight != 0 && random(0, 2) == 0)
+		if (c.fight != 0 && random(0, 2) == 0 && VrkEnemySupply.Keep())
 		{
 			let f = Actor.Spawn("VrkBurritoHalf", c.pos + (0, 0, 16));
 			if (f != null) { f.vel = (frandom(-2, 2), frandom(-2, 2), 4); f.bDropped = true; }

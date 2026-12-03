@@ -18,7 +18,7 @@ class VrkArsenalMenu : GenericMenu
 	Array<int> droppedHere;      // dropped while open (the game is paused: the drop happens when it closes)
 	// hit boxes in screen pixels, set by the drawer
 	double bx, by, bw, bh;       // the spread
-	double tabX[4], tabY, tabW, tabH;   /* dev28 HOTLINE: a fourth tab, ALLIES */      // DIARY (dev20): a third tab
+	double tabX[3], tabY, tabW, tabH;      // DIARY (dev20): a third tab
 	VrkDiaryView diary;      // DIARY (dev20): the diary tab (zscript/vrk_diary.zs)
 	bool dyShalom4Sent;      // DIARY (b11): SHALOM_4 told to the diary once this opening
 	double eqX, eqY, eqW, eqH, drX, drY, drW, drH, cnL, cnR, cnY, cnS;
@@ -36,11 +36,11 @@ class VrkArsenalMenu : GenericMenu
 
 	void Build(int t)
 	{
+		t = clamp(t, 0, 2);
 		tab = t;
 		page = 0;
 		pages.Clear();
 		if (t == 2) { if (diary == null) diary = new("VrkDiaryView"); page = diary.Fill(pages); return; }      // DIARY (dev20)
-		if (t == 3) { page = VrkHotPage.Fill(pages); return; }      // dev28 HOTLINE: the ALLIES tab
 		if (t == 1)
 		{
 			for (int e = VrkHudArs.NARS; e < VrkHudArs.NALL; e++) pages.Push(e);
@@ -156,7 +156,7 @@ class VrkArsenalMenu : GenericMenu
 			if (c == 97) { Turn(-1); return true; }                         // a
 			if (c == 100) { Turn(1); return true; }                         // d
 			if (c == 101) { Equip(); return true; }                         // e
-			if (c == 9) { SetTab((tab + 1) % 4); return true; }             // Tab (DIARY (dev20): three tabs)
+			if (c == 9) { SetTab((tab + 1) % 3); return true; }             // Tab (DIARY (dev20): three tabs)
 			if (c == 106) { SetTab(2); return true; }      // DIARY (dev20): j, the diary
 		}
 		if (t == UIEvent.Type_WheelUp) { Turn(-1); return true; }
@@ -167,7 +167,7 @@ class VrkArsenalMenu : GenericMenu
 			if (Unfolding()) { skipped = true; return true; }
 			double mx = ev.MouseX, my = ev.MouseY;
 			if (tab == 2 && diary != null && diary.Click(self, mx, my)) return true;      // DIARY (dev20): Play again, Save picture
-			for (int k = 0; k < 4; k++) if (Hit(mx, my, tabX[k], tabY, tabW, tabH)) { SetTab(k); return true; }
+			for (int k = 0; k < 3; k++) if (Hit(mx, my, tabX[k], tabY, tabW, tabH)) { SetTab(k); return true; }
 			if (Hit(mx, my, cnL, cnY, cnS, cnS)) { Turn(-1); return true; }
 			if (Hit(mx, my, cnR, cnY, cnS, cnS)) { Turn(1); return true; }
 			if (eqW > 0 && Hit(mx, my, eqX, eqY, eqW, eqH)) { Equip(); return true; }
@@ -229,7 +229,6 @@ class VrkArsenalMenu : GenericMenu
 		}
 		tabX[2] = bx + bw * 0.05 + 2 * tabW * 1.08;      // DIARY (dev20): the DIARY tab
 		VrkDiaryView.TabLabel(tabX[2], tabY, tabW, tabH, a, tab == 2);
-		tabX[3] = bx + bw * 0.05 + 3 * tabW * 1.08; VrkHotPage.TabLabel(tabX[3], tabY, tabW, tabH, a, tab == 3);      // dev28 HOTLINE
 	}
 
 	void DrawPage(double a, int now)
@@ -249,7 +248,6 @@ class VrkArsenalMenu : GenericMenu
 		Ink(String.Format("%d / %d", page + 1, pages.Size()), bx + bw / 2, by + bh - lh * 1.4, ds, Font.CR_DARKGRAY, a, true);
 		eqW = 0; drW = 0;
 		if (tab == 2) { if (diary != null) diary.Draw(self, a, off, ds, now); return; }      // DIARY (dev20)
-		if (tab == 3) { VrkHotPage.Draw(self, a, off, ds, e); return; }      // dev28 HOTLINE: the ALLIES tab
 		if (e < 0) { HowTo(a, off, ds, f); return; }
 		bool found = Found(e);
 		// the picture: the left two panels

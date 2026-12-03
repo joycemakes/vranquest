@@ -637,7 +637,7 @@ class VrkP6Critic : VrkP6Boss
 				if (cab != null)
 				{
 					cab.angle = a;
-					if (!cab.TestMobjLocation()) cab.Destroy();
+					if (!cab.TestMobjLocation() || TexMan.GetName(cab.floorpic) == "P6SPIKES") cab.Destroy();
 					else A_StartSound("misc/teleport", CHAN_BODY, CHANF_DEFAULT, 0.5);
 				}
 			}

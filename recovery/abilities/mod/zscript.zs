@@ -86,3 +86,5 @@ version "4.14"
 #include "zscript/vrk_rare.zs"
 #include "zscript/vrk_idle.zs"
 #include "zscript/vrk_tk_test.zs"
+
+#include "zscript/vrk_enemy_supply.zs"

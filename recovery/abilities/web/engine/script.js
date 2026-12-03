@@ -884,8 +884,10 @@ class MyClass {
             {id: 'arsenal', keys: ['KeyI'], ms: 10000, alt: 'Press I to open the Arsenal and read how to play.'},
             {id: 'view', keys: ['KeyV'], ms: 10000, alt: 'Press V to switch to third-person view.'},
             {id: 'move', keys: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], ms: 8000, alt: 'WASD moves. The mouse looks around.'},
+            {id: 'jump', keys: ['Space'], ms: 8000, alt: 'Press Space to jump.'},
             {id: 'punch', keys: [], ms: 8000, alt: 'Click to punch. Hold for a heavier swing.'},
-            {id: 'ring', keys: ['KeyQ'], ms: 10000, alt: 'Hold Q to choose a weapon or spell. Release Q to select.'}
+            {id: 'ring', keys: ['KeyQ'], ms: 10000, alt: 'Hold Q to choose a weapon or spell. Release Q to select.'},
+            {id: 'breathe', keys: ['KeyR'], ms: 10000, manual: true, alt: 'Hold R and stand still to breathe and recover Focus.'}
         ];
         this.controlSeen = new Set();
         try { this.controlSeen = new Set(JSON.parse(sessionStorage.getItem('vrk:control-tips:v1') || '[]')); } catch (e) {}
@@ -926,7 +928,7 @@ class MyClass {
         if (!map) return;
         this.controlMap = map[1]; this.controlMenuPaused = false;
         if (this.controlMap === 'MAP01' && !this.controlCurrent && !this.controlQueue.length) {
-            this.controlQueue = this.controlCards.filter(card => !this.controlSeen.has(card.id));
+            this.controlQueue = this.controlCards.filter(card => !card.manual && !this.controlSeen.has(card.id));
             this.controlNextAt = performance.now() + 1800;
         } else if (this.controlMap !== 'MAP01' && !this.controlReview) {
             this.controlQueue = []; this.controlCurrent = null;

@@ -83,7 +83,7 @@ HUD_A_MORTAR_FOR = "Slow arcing shot. The blast can hurt you: keep away from nea
 HUD_A_MORTAR_VRAN = "Canada Day. I'd have preferred a parade.";
 
 HUD_A_BEAM = "Force Lightning";
-HUD_A_BEAM_FACTS = "Hold fire for long-range lightning. Reach 2560. Uses 1 Focus every 2 tics and drains 3 health per second. Stops at 1 health. Rank II pierces enemies; rank III hits harder.";
+HUD_A_BEAM_FACTS = "Hold Left Click to cast. Uses about 18 Focus and 3 health each second. Stops at 1 health. Rank II pierces foes; III hits harder.";
 HUD_A_BEAM_FOR = "Sustained long-range lightning. Find food before it leaves you weak.";
 HUD_A_BEAM_VRAN = "Power comes at a cost. Apparently the cost is mine.";
 
@@ -103,7 +103,7 @@ HUD_A_STORM_FOR = "Rank III makes a following thundercloud for 35 Focus. Expensi
 HUD_A_STORM_VRAN = "Serious matters lightly. Small matters seriously. This is a serious matter.";
 
 HUD_A_WORD = "Telekinesis";
-HUD_A_WORD_FACTS = "Hold fire to grab an enemy and drag with your aim. Release to drop; right-click throws. 8 Focus, then 1 per 12 tics. Only impacts hurt. Ranks extend holds and strengthen throws. Boss holds last two seconds.";
+HUD_A_WORD_FACTS = "Hold Left Click to grab and drag with your aim. Release to drop; Right Click throws. Costs 8 Focus, then about 3 per second. Only impacts hurt. Bosses escape after two seconds.";
 HUD_A_WORD_FOR = "Lift enemies, throw them into each other or drop them into hazards.";
 HUD_A_WORD_VRAN = "I have decided that you should stand over there.";
 

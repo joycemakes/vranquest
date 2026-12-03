@@ -32,3 +32,10 @@ Do not rerun `prepare.py` against the now-integrated shared spell source. It was
 `node build/takeover_20261203/telekinesis-work/powers-tour.mjs final-powers CANDIDATE`
 
 Five scenes run for 30 seconds each plus console overhead. The first uses real primary hold, release and secondary throw input. Later scenes verify Lightning's health floor, the Whip's pit KO, the Wizard's pit phase transition and player rescue. Test fixtures require tk_test greater than zero and MAP08. Normal games leave them inactive.
+
+## Initial runtime findings
+
+- First `vranak_abilities` run compiled and showed a real held dummy retaining 1000 HP while moving from (512,680,19) to (450,650,103). Dropping produced an impact of 35. The run exposed incorrect restoration of permanent state tics: converting -1 to 1 advanced the dummy into Stop and destroyed it. `tk-restore.patch` preserves negative tics and was integrated by root.
+- Second run compiled without runtime errors. Its first automated mouse event rotated the view to the floor, so no target was acquired. This was a fixture input setup failure. `tk-fixture-aim.patch` keeps modes 1/2 aimed north until a grip exists, then permits the existing drag fixture. The main game is unaffected.
+- Both failed runs closed their Preview process. Logs and screenshots are retained as `abilities-powers-*` and `abilities-powers2-*`.
+- Successful complete gameplay verification remains pending the corrected fixture run. The runtime slot passed to the separate idle/rare-item audit while this fixture repair was prepared.

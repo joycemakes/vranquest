@@ -5,7 +5,7 @@ import sys, json, zipfile, hashlib, struct, shutil, time
 from PIL import Image, PngImagePlugin
 root=Path.cwd();work=root/'build/takeover_20261203';mod=root/'mod';wad=root/'web/engine/wad'
 sys.path.insert(0,str(root/'tools'))
-import build_ability_art as art, build_rare_items as rare, build_spike_pit as spike
+import build_ability_art as art, build_rare_items as rare, build_spike_pit as spike, build_wall_tv as walltv
 out=sys.argv[1] if len(sys.argv)>1 else 'vranak_abilities'
 assert out.replace('_','').isalnum() and out not in ('vranak','vranak_finalart')
 backup=work/('ability-build-backup-'+time.strftime('%Y%m%dT%H%M%S'));backup.mkdir()
@@ -16,7 +16,7 @@ def png(im,grab=None):
 code={name[4:]:(root/name).read_bytes() for name in json.loads((work/'ability-source-paths.json').read_text()) if name.startswith('mod/')}
 normal=dict(code);hires={}
 for scale in (() if '--code-only' in sys.argv else (1,1.5)):
-    items=list(art.render(root,scale))+[('sprites',name,im,grab) for name,im,grab in rare.render(root,scale)]+[('flats','P6SPIKES',spike.render(root,scale),None)]
+    items=list(art.render(root,scale))+[('sprites',name,im,grab) for name,im,grab in rare.render(root,scale)]+[('flats','P6SPIKES',spike.render(root,scale),None),('sprites','KTWMA0',walltv.render(root,scale),(48,72))]
     for sub,name,im,grab in items:
         if scale==1:
             rel=f'{sub}/{name}.png';data=png(im,grab);p=mod/rel

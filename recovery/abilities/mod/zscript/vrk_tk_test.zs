@@ -16,7 +16,7 @@ class VrkTKTest : EventHandler
         if (p == null || p.player == null) return;
         tic++;
         let h = VrkHandler.Get();
-        if ((mode <= 2 || mode == 5) && h != null && h.scActive) h.EndScene();
+        if ((mode <= 2 || mode == 5 || mode == 6) && h != null && h.scActive) h.EndScene();
         if (mode >= 1 && mode <= 3) p.player.cheats |= CF_GODMODE;
         if (tic == 70)
         {
@@ -35,13 +35,20 @@ class VrkTKTest : EventHandler
             }
             if (mode <= 2)
             {
-                first = Actor.Spawn("VrkDummy", (512, 680, 0));
-                second = Actor.Spawn("VrkDummy", (512, 1020, 0));
+                p.SetOrigin((576, 480, 0), false);
+                first = Actor.Spawn("VrkDummy", (576, 680, 0));
+                second = Actor.Spawn("VrkDummy", (576, 940, 0));
                 VrkSpells.Grant(p, mode == 1 ? "word" : "beam", true);
                 p.A_SetHealth(mode == 2 ? 10 : 100);
                 p.GiveInventory("VrkFocus", 100);
                 Console.PrintfEx(PRINT_NONOTIFY, "VRKTKFIX ready mode %d", mode);
             }
+        }
+        // DevTools' first pointer-lock click can contain an absolute mouse warp.
+        // Hold the fixture's starting aim until acquisition; the grip then drives its drag test.
+        if ((mode == 1 || mode == 2) && tic > 70 && VrkTKGrip.ForCaster(p) == null)
+        {
+            p.angle = 90; p.pitch = 0;
         }
         if (mode == 1)
         {
@@ -60,6 +67,18 @@ class VrkTKTest : EventHandler
             if (boss != null) { first = boss; boss.SetOrigin((304, 800, -128), false); boss.vel = (0, 0, 0); }
             second = Actor.Spawn("VrkFoeThug", (720, 800, -128));
             Console.PrintfEx(PRINT_NONOTIFY, "VRKTKFIX pit boss %s", boss ? boss.GetClassName() : 'none');
+        }
+        if (mode == 6 && tic == 70)
+        {
+            first = Actor.Spawn("VrkFoeThug", (400, 800, 0));
+            if (first != null) first.tics = -1;
+            p.SetOrigin((448, 640, 0), false); p.angle = 110; p.pitch = 15;
+            Console.PrintfEx(PRINT_NONOTIFY, "VRKTKFIX knockoff ready at 400 800 z0");
+        }
+        if (mode == 6 && tic == 105 && first != null)
+        {
+            first.Thrust(12, 180); first.vel.z = 3;
+            Console.PrintfEx(PRINT_NONOTIFY, "VRKTKFIX knockoff physical thrust 12 west");
         }
         if (mode == 4 && tic == 105) { p.SetOrigin((304, 800, -128), false); p.vel = (0, 0, 0); }
         if (tic > 70 && tic % 35 == 0)

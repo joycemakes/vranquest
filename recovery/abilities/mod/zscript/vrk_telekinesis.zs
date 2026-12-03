@@ -34,6 +34,7 @@ class VrkTKGrip : Actor
     static bool Eligible(Actor a)
     {
         if (!VrkSpells.IsFoe(a) || a.bDormant || a.bInvulnerable || Held(a)) return false;
+        if (!(a is "VrkFoe") && !(a is "VrkCrowd") && !(a is "VrkDummy")) return false;
         // Scripted duels and protected characters retain their own resolution.
         if (a is "VrkP5Editor" || a is "VrkP6Speaker" || a is "VrkP6PM") return false;
         return true;
@@ -60,7 +61,7 @@ class VrkTKGrip : Actor
         if (body == null) return;
         body.bNoGravity = oldGravity;
         body.bDormant = oldDormant;
-        if (body.health > 0 && body.CurState == savedState) body.tics = max(1, savedTics);
+        if (body.health > 0 && body.CurState == savedState) body.tics = savedTics < 0 ? -1 : max(1, savedTics);
     }
     override void OnDestroy() { Restore(); Super.OnDestroy(); }
     void Release(bool throwing)
@@ -68,7 +69,7 @@ class VrkTKGrip : Actor
         if (body == null || caster == null) { Destroy(); return; }
         phase = 1; flightTics = 0;
         double speed = throwing ? 22 + rank * 4 : 0;
-        if (VrkSpells.IsBoss(body)) speed *= 0.7;
+        if ((!(body is "VrkDummy") && VrkSpells.IsBoss(body))) speed *= 0.7;
         momentum = (cos(caster.angle) * cos(caster.pitch) * speed,
                     sin(caster.angle) * cos(caster.pitch) * speed,
                     -sin(caster.pitch) * speed + (throwing ? 3 : 0));
@@ -102,13 +103,13 @@ class VrkTKGrip : Actor
             age++;
             if (!(caster.player.ReadyWeapon is "VrkSpellWord")) { Release(false); return; }
             if (caster.player.cmd.buttons & BT_ALTATTACK) { Release(true); return; }
-            if (!(caster.player.cmd.buttons & BT_ATTACK) || age > (VrkSpells.IsBoss(body) ? 70 : 210 + rank * 35)) { Release(false); return; }
+            if (!(caster.player.cmd.buttons & BT_ATTACK) || age > ((!(body is "VrkDummy") && VrkSpells.IsBoss(body)) ? 70 : 210 + rank * 35)) { Release(false); return; }
             if (age % 12 == 0 && !VrkSpells.Pay(caster, 1)) { Release(false); return; }
             if (!caster.CheckSight(body) || caster.Distance2D(body) > 768) { Release(false); return; }
             Vector3 aim = VrkSpells.EyeOf(caster) + (cos(caster.angle) * cos(caster.pitch), sin(caster.angle) * cos(caster.pitch), -sin(caster.pitch)) * reach;
             aim.z -= body.height * 0.45;
             Vector3 delta = aim - body.pos;
-            double length = delta.Length(), speed = VrkSpells.IsBoss(body) ? 8 : 16;
+            double length = delta.Length(), speed = (!(body is "VrkDummy") && VrkSpells.IsBoss(body)) ? 8 : 16;
             if (length > speed) delta *= speed / length;
             // Small physical steps cannot drag a victim through a wall or another body.
             for (int i = 0; i < 4; i++)
@@ -162,6 +163,7 @@ class VrkSpikePits : EventHandler
             else if (VrkSpells.IsFoe(a))
             {
                 let w = VrkP6Wizard(a);
+                let pf = VrkP6Foe(a); if (pf != null) pf.noRaise = true;
                 a.DamageMobj(players[0].mo, players[0].mo, a.health + 1000, 'VrkWord', DMG_THRUSTLESS);
                 if (w != null && w.health > 0) { w.SetOrigin((512, 1000, 0), false); w.vel = (0, 0, 0); }
                 Console.PrintfEx(PRINT_NONOTIFY, "VRKTK pit enemy %s hp %d", a.GetClassName(), a.health);

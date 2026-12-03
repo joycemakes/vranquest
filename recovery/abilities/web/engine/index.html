@@ -310,6 +310,7 @@
     .vrk-fullscreen-hint[hidden] { display: none; }
     .vrk-fullscreen-hint img { display: block; width: 100%; height: auto; max-height: 35vh; object-fit: contain; }
     .vrk-fullscreen-hint button { position: absolute; top: 0; right: 0; width: 28px; height: 28px; padding: 0; border: 1px solid #f5ce6f; border-radius: 50%; background: #17140f; color: #fff3d6; font: 22px/24px sans-serif; cursor: pointer; }
+    #controlPrompt { top: 28%; }
     .vrk-controls-button { top: max(50px, calc(env(safe-area-inset-top) + 44px)); font-size: 18px; }
     .vrk-fullscreen-hint .vrk-prompt-next { top: auto; bottom: 4px; right: 4px; width: auto; height: auto; border-radius: 3px; padding: 4px 8px; font: 18px/1.1 VrkPixel, monospace; }
 </style>
@@ -399,12 +400,12 @@
             <button id="btnControls" class="vrk-fullscreen vrk-controls-button" type="button" aria-label="Review illustrated controls">? Controls</button>
             <aside id="controlPrompt" class="vrk-fullscreen-hint" hidden aria-label="Illustrated controls">
                 <img id="controlPromptImage" alt="">
-                <button id="dismissControlPrompt" type="button" aria-label="Dismiss this control tip" title="Dismiss">�</button>
+                <button id="dismissControlPrompt" type="button" aria-label="Dismiss this control tip" title="Dismiss">×</button>
                 <button id="nextControlPrompt" class="vrk-prompt-next" type="button">Next</button>
             </aside>
             <aside id="fullscreenHint" class="vrk-fullscreen-hint" hidden aria-label="Fullscreen tip">
                 <img src="fullscreen-hint.png" alt="Press Shift + F11 to go full screen">
-                <button id="dismissFullscreenHint" type="button" aria-label="Dismiss fullscreen tip" title="Dismiss">×</button>
+                <button id="dismissFullscreenHint" type="button" aria-label="Dismiss fullscreen tip" title="Dismiss">Ã—</button>
             </aside>
         </div>
 

@@ -20,6 +20,7 @@ def main():
     import build_spike_pit; print('Spike pit hires:', build_spike_pit.install_hires(MOD, scale))
     import build_rare_items; print('Rare item hires:', build_rare_items.install_hires(MOD, scale))
     import build_ability_art; print('Ability artwork hires:', build_ability_art.install_hires(MOD, scale))
+    import build_wall_tv; print('Wall-mounted CRT hires:', build_wall_tv.install_hires(MOD, scale))
     hd = os.path.join(MOD, 'hires')
     dest = os.path.join(ROOT, 'web', 'engine', 'wad', out)
     tmp = dest + '.tmp'

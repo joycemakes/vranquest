@@ -2,9 +2,10 @@
 class PowerVrkRareLift : Powerup
 {
     double liftTop;
-    Default { Powerup.Duration -18; Inventory.Icon "RRGLA0"; }
+    Default { Powerup.Duration -18; Powerup.Color "00 00 00", 0.14; Inventory.Icon "RRGLA0"; }
     override void InitEffect()
     {
+        Super.InitEffect();
         if (Owner != null) liftTop = Owner.floorz + 48;
     }
     override void DoEffect()
@@ -118,6 +119,18 @@ class VrkRareHandler : EventHandler
             item.SetZ(item.floorz);
             Console.PrintfEx(PRINT_NONOTIFY, "VRKRARE placed %s on %s at %.0f %.0f", item.GetClassName(), level.MapName, item.pos.x, item.pos.y);
         }
+    }
+    override void NetworkProcess(ConsoleEvent e)
+    {
+        if (e.Name != "vrkrare_probe" || e.Player < 0 || e.Player >= MAXPLAYERS || !playeringame[e.Player]) return;
+        let p = players[e.Player].mo;
+        if (p == null) return;
+        let lift = Powerup(p.FindInventory("PowerVrkRareLift"));
+        let coffee = Powerup(p.FindInventory("PowerVrkRareCoffee"));
+        let tea = Powerup(p.FindInventory("PowerVrkRareTea"));
+        Console.PrintfEx(PRINT_NONOTIFY, "VRKRARE probe map=%s health=%d x=%.1f y=%.1f z=%.1f floor=%.1f lift=%d coffee=%d tea=%d",
+            level.MapName,p.health,p.pos.x,p.pos.y,p.pos.z,p.floorz,
+            lift != null ? lift.EffectTics : 0,coffee != null ? coffee.EffectTics : 0,tea != null ? tea.EffectTics : 0);
     }
     override void RenderOverlay(RenderEvent e)
     {

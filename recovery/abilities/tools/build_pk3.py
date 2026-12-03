@@ -1463,6 +1463,7 @@ def main():
     import build_spike_pit; build_spike_pit.build(sys.modules[__name__])
     import build_rare_items; build_rare_items.build(sys.modules[__name__])
     import build_ability_art; build_ability_art.build(sys.modules[__name__])
+    import build_wall_tv; build_wall_tv.build(sys.modules[__name__])
     HR.finish()                                                                     # dev26: build/hires_src/manifest.json (only with --hires-src)
     names = lump_names()
     errors, used = check_references(names)

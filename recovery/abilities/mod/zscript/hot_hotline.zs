@@ -17,6 +17,31 @@
 
 class VrkHotHandler : EventHandler
 {
+	bool phoneCleaned;
+	// Retain the handler and old fields so saved games load, then retire only phone actors.
+	void ClearPhoneSystem()
+	{
+		if (phoneCleaned) return;
+		phoneCleaned = true;
+		cardTics = 0; noteTics = 0; flashTics = 0; boardTics = 0;
+		pendKey = ""; pendWho = null; pendTics = 0;
+		audState = 0; aud = null; revNear = null; revTics = 0;
+		field.Clear(); testN = 0;
+		let it = ThinkerIterator.Create("VrkHotAlly");
+		for (int i = 0; i < 256; i++)
+		{
+			let caller = Actor(it.Next());
+			if (caller == null) break;
+			caller.Destroy();
+		}
+		for (int i = 0; i < MAXPLAYERS; i++)
+		{
+			if (!playeringame[i] || players[i].mo == null) continue;
+			players[i].mo.TakeInventory("VrkHotNoWeakness",0x7fffffff);
+			players[i].mo.TakeInventory("VrkHotSteady",0x7fffffff);
+		}
+	}
+
 	const C_JAKE = 0;
 	const C_AUDREY = 1;
 	const C_LEXIE = 2;
@@ -81,7 +106,9 @@ class VrkHotHandler : EventHandler
 		return f[clamp(c, 0, 5)];
 	}
 	// Four callers. Legacy indices remain reserved for save compatibility.
-	static clearscope bool Built(int c) { return c >= 0 && c < 4; }
+	static clearscope bool Built(int c) {
+		return false;
+	}
 	// walks with him (counts towards the two on the field)
 	static clearscope bool Walks(int c) { return c == C_JAKE || c == C_AUDREY || c == C_LEXIE || c == C_RIKKI; }
 
@@ -130,12 +157,7 @@ class VrkHotHandler : EventHandler
 	// the hotline works: not in the cinema, not during a scene, Vran standing
 	clearscope bool LineOpen() const
 	{
-		if (Cinema() || gamestate != GS_LEVEL) return false;
-		let p = players[0].mo;
-		if (p == null || p.health <= 0) return false;
-		let vh = VrkHandler.Get();
-		if (vh == null || vh.SceneOpen() || vh.koKind != 0) return false;
-		return true;
+		return false;
 	}
 
 	clearscope bool OnField(int c) const
@@ -194,65 +216,12 @@ class VrkHotHandler : EventHandler
 
 	void TakeCall()
 	{
-		if (!LineOpen())
-		{
-			if (!Cinema()) Note("$HOT_NOTHERE");
-			let vh = VrkHandler.Get();
-			Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT call refused: no line here (map %s, scene %d, ko %d)", level.MapName, vh != null && vh.SceneOpen(), vh != null ? vh.koKind : -1);
-			return;
-		}
-		int c, w;
-		[c, w] = NextReady();
-		if (c < 0)
-		{
-			if (w == -2) Note("$HOT_TWO");
-			else if (w > 0) Note("$HOT_BUSY", (w + 34) / 35);
-			else Note("$HOT_NOBODY");
-			if (Log()) Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT call refused (%d)", w);
-			return;
-		}
-		nextIdx = (c + 1) % NC;
-		StartCall(c);
+
 	}
 
 	void StartCall(int c)
 	{
-		if (!Built(c)) return;
-		let p = players[0].mo;
-		if (p == null) return;
-		usedHere[c]++;
-		cardC = c;
-		cardTics = 140;
-		Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT call %s (map %s)", CallerId(c), level.MapName);
-		if (c == C_JAKE || c == C_LEXIE || c == C_RIKKI)
-		{
-			static const String cls[] = { "VrkHotJake", "", "VrkHotLexie", "VrkHotRikki" };
-			let a = VrkHotAlly(Actor.Spawn(cls[c], p.pos));
-			if (a == null) return;
-			a.angle = p.angle;
-			// the side of him nobody else is on
-			a.side = 90;
-			for (int i = 0; i < field.Size(); i++) if (field[i] != null && !field[i].leaving && field[i].SideAngle() > 0) a.side = -90;
-			a.Follow(true);
-			a.callTics = c == C_JAKE ? JAKE_CALL : OTHER_CALL;
-			a.callMax = a.callTics;
-			let j = VrkHotJake(a);
-			if (j != null) { j.boardWait = 35 * 3; if (testN == 8) j.boardTurn = 1; }      // test 8: the air horn first
-			field.Push(a);
-			a.HotSay(a.LineIn());
-			return;
-		}
-		if (c == C_AUDREY)
-		{
-			audState = 1;
-			quietTics = 0;
-			audQ = 1 + (max(0, level.levelnum) % 5);
-			int tq = CVI("vrkhot_q");
-			if (tq >= 1 && tq <= 5) audQ = tq;
-			if (Quiet(p)) AudArrive();
-			else Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT Audrey on hold till it is quiet");
-			return;
-		}
+
 	}
 
 	// nobody after him: no enemy within 700 that has him as its target and can see him, and none within 300
@@ -382,42 +351,7 @@ class VrkHotHandler : EventHandler
 	// ================================================================= every tic
 	override void WorldTick()
 	{
-		ClearRetiredCalls();
-		myTic++;
-		if (noteTics > 0) noteTics--;
-		if (cardTics > 0) cardTics--;
-		if (flashTics > 0) flashTics--;
-		if (boardTics > 0) boardTics--;
-		if (killWait > 0) killWait--;
-		let p = players[0].mo;
-		if (p == null) return;
-		// the field: who has gone, whose call is over
-		for (int i = field.Size() - 1; i >= 0; i--)
-		{
-			let a = field[i];
-			if (a == null || a.bDestroyed) { field.Delete(i); continue; }
-			if (a.leaving || a == aud) continue;
-			if (a.callTics <= 0)
-			{
-				int c = CallIndex(a);
-				if (c >= 0) readyAt[c] = level.maptime + JAKE_GAP;
-				a.HangUp(a.LineOut());
-			}
-		}
-		if (p.health <= 0) return;
-		AudTick(p);
-		ReviveTick(p);
-		if (pendTics > 0 && --pendTics == 0 && pendWho != null)
-		{
-			let al = VrkHotAlly(pendWho);
-			if (al != null && !al.down && !al.leaving) al.HotSay(pendKey);
-			else if (pendWho.player != null)
-			{
-				let vh = VrkHandler.Get();
-				if (vh != null) { vh.VranSay(pendKey); vh.vbarkTics = 35 * 4; }
-			}
-		}
-		if (testN > 0) TestTick(p);
+		ClearPhoneSystem();
 	}
 
 	static clearscope int CallIndex(Actor a)
@@ -439,65 +373,26 @@ class VrkHotHandler : EventHandler
 
 	override void WorldLoaded(WorldEvent e)
 	{
-		ClearRetiredCalls();
-		if (e.IsSaveGame) return;
-		testN = CVI("vrkhot_test");
-		if (testN == 2 || testN == 4) nextIdx = C_AUDREY;      // these tests begin with Audrey
-		if (testN == 5) nextIdx = C_LEXIE;
-		if (testN == 7) nextIdx = C_SOMMER;
-		if (testN > 0) Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT test %d on %s", testN, level.MapName);
+		phoneCleaned = false;
+		ClearPhoneSystem();
 	}
 
 	// a caller on the field says a line now and then when Vran kills something
 	override void WorldThingDied(WorldEvent e)
 	{
-		Actor v = e.Thing;
-		let p = players[0].mo;
-		if (v != null && v is "VrkPQJeff")
-		{
-			let jc = CVar.FindCVar("vrkhot_jeff");
-			if (jc != null) jc.SetString("dead");
-			Console.PrintfEx(PRINT_NONOTIFY, "VRKHOT Jeff was killed: no call from him");
-			return;
-		}
-		if (v == null || p == null || v == p || !v.bIsMonster || v.bFriendly || killWait > 0 || field.Size() == 0) return;
-		let ls = VrkDPStatus(v.FindInventory("VrkDPStatus"));
-		Actor k = (ls != null && ls.lastSrc != null) ? ls.lastSrc : VrkDPHandler.Killer(e.Inflictor);
-		if (k != p && VrkDPHandler.SpellForType(v.DamageTypeReceived) < 0) return;
-		if (random(0, 99) >= 22) return;
-		let vb = VrkBarks(EventHandler.Find("VrkBarks"));
-		if (vb != null && !vb.CanSpeak()) return;
-		for (int i = 0; i < field.Size(); i++)
-		{
-			let a = field[i];
-			if (a == null || a.down || a.leaving || p.Distance2D(a) > 900) continue;
-			if (a is "VrkHotAudrey" && VrkHotAudrey(a).asking) continue;
-			String key = a.KillKey();
-			if (a.HotSay(key)) killWait = 35 * 6;
-			return;
-		}
+
 	}
 
 	// ================================================================= keys
 	override void NetworkProcess(ConsoleEvent e)
 	{
-		if (e.Player != 0 || !playeringame[0]) return;
-		if (e.Name ~== "vrkhot_call") TakeCall();
-		else if (e.Name ~== "vrkhot_answer") Answer(e.Args[0]);
+
 	}
 
 	// while Audrey's card is up: left click or Y a proper answer, right click or N a pat one
 	override bool InputProcess(InputEvent e)
 	{
-		if (audState != 2 || e.Type != InputEvent.Type_KeyDown || menuactive != Menu.Off) return false;
-		let vh = VrkHandler.Get();
-		if (vh != null && vh.SceneOpen()) return false;
-		int k = -1;
-		if (e.KeyScan == InputEvent.Key_Mouse1 || e.KeyScan == 0x15) k = 0;
-		else if (e.KeyScan == InputEvent.Key_Mouse2 || e.KeyScan == 0x31) k = 1;
-		if (k < 0) return false;
-		EventHandler.SendNetworkEvent("vrkhot_answer", k);
-		return true;
+		return false;
 	}
 
 	// ================================================================= tests: +set vrkhot_test N (with vrkhot_all 1)
@@ -629,24 +524,7 @@ class VrkHotHandler : EventHandler
 	// ================================================================= the HUD
 	override void RenderOverlay(RenderEvent e)
 	{
-		if (Cinema() || gamestate != GS_LEVEL || automapactive) return;
-		let vh = VrkHandler.Get();
-		if (vh == null || vh.SceneOpen()) return;
-		int sw = Screen.GetWidth(), sh = Screen.GetHeight();
-		if (flashTics > 0)
-		{
-			Color fc = flashKind == 2 ? Color(255, 255, 255, 255) : Color(255, 0xF2, 0xC8, 0x5A);
-			Screen.Dim(fc, 0.18 * flashTics / 14.0, 0, 0, sw, sh);
-		}
-		if (!AnyCaller() && field.Size() == 0) return;
-		double ds = VrkHudHandler.DScale(sh);
-		Font f = VrkHudHandler.TFont();
-		double lh = f.GetHeight() * ds;
-		DrawChip(sw, sh, ds, f, lh);
-		if (cardTics > 0) DrawCallCard(cardC, sw * 0.985, sh * 0.05, sh * 0.42, min(1.0, cardTics / 15.0), true);
-		if (boardTics > 0) DrawBoard(sw, sh, ds, f);
-		if (audState == 2) DrawQuestion(sw, sh, ds, f, lh);
-		if (revNear != null) DrawRevive(sw, sh, ds, f, lh);
+
 	}
 
 	static ui void Txt(String s, double x, double y, double sc, Color c, double a = 1, bool right = false)

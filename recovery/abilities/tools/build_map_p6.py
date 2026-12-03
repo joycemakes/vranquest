@@ -249,7 +249,7 @@ def map08():
         THINGS += [spot(201, 208, y, 0), spot(201, 816, y, 180)]
     for x in range(140, 900, 120):
         THINGS.append(spot(202, x, 1560, 270))
-    THINGS += [spot(203, 720, 760, 180), spot(204, 512, 1520, 270)]
+    THINGS += [spot(203, 720, 960, 180), spot(204, 512, 1520, 270)]
     # food, Focus and shells for the fights
     THINGS += [('VrkBurrito', 400, 340, 0), ('VrkBurrito', 620, 340, 0), ('VrkBurritoHalf', 380, 1180, 0),
                ('VrkBurritoHalf', 640, 1180, 0), ('VrkSushiRoll', 200, 340, 0), ('VrkSushiRoll', 820, 340, 0),
