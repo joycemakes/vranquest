@@ -1,0 +1,12 @@
+{
+  "compiled": true,
+  "arrows": true,
+  "hardestConfirmationOpened": true,
+  "wraparound": true,
+  "easyStarted": true,
+  "autocompleteDisabled": {
+    "field": "off",
+    "form": "off",
+    "hasName": false
+  }
+}

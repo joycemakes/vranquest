@@ -51,24 +51,121 @@ class VrkListMenu : ListMenu
 
 class VrkSkillMenu : VrkListMenu
 {
+	int pressedChoice;
+	static const String skillNames[] = { "$VRK_SK1", "$VRK_SK2", "$VRK_SK3", "$VRK_SK4", "$VRK_SK5" };
+	static const String ranks[] = { "VERY EASY", "EASY", "NORMAL", "HARD", "VERY HARD" };
+	static const String details[] = { "40% incoming damage.", "55% incoming damage.", "70% incoming damage.", "Full incoming damage.", "125% incoming damage. Food heals half." };
+
+	override void Init(Menu parent, ListMenuDescriptor desc)
+	{
+		Super.Init(parent, desc);
+		pressedChoice = -1;
+	}
+
+	int ChoiceItem(int choice)
+	{
+		int count = 0;
+		for (int i = 0; i < mDesc.mItems.Size(); i++)
+		{
+			if (!mDesc.mItems[i].Selectable()) continue;
+			if (count++ == choice) return i;
+		}
+		return -1;
+	}
+
+	int SelectedChoice()
+	{
+		for (int i = 0; i < 5; i++) if (ChoiceItem(i) == mDesc.mSelectedItem) return i;
+		return 2;
+	}
+
+	void CentreText(Font f, String text, double cx, double y, double height, double maxWidth, int colour)
+	{
+		double scale = min(height / f.GetHeight(), maxWidth / max(1, f.StringWidth(text)));
+		Screen.DrawText(f, Font.CR_UNTRANSLATED, cx - f.StringWidth(text) * scale / 2, y, text,
+			DTA_ScaleX, scale, DTA_ScaleY, scale, DTA_Color, VrkHudHandler.Col(colour));
+	}
+
 	override void Drawer()
 	{
-		Super.Drawer();
-		int sel = mDesc.mSelectedItem;
-		if (sel < 0 || sel >= mDesc.mItems.Size()) return;
-		let it = ListMenuItemTextItem(mDesc.mItems[sel]);
-		if (it == null) return;
-		String txt = StringTable.Localize(it.mText);
-		static const String names[] = { "$VRK_SK1", "$VRK_SK2", "$VRK_SK3", "$VRK_SK4", "$VRK_SK5" };
-		static const String descs[] = { "$VRK_SK1_D", "$VRK_SK2_D", "$VRK_SK3_D", "$VRK_SK4_D", "$VRK_SK5_D" };
+		VrkMenuArt.Curtain(0.82);
+		int sw = Screen.GetWidth(), sh = Screen.GetHeight();
+		int chosen = SelectedChoice();
+		double left = sw * 0.035, step = sw * 0.93 / 5;
+		CentreText(BigFont, "CHOOSE YOUR DIFFICULTY", sw * 0.5, sh * 0.07, sh * 0.052, sw * 0.90, Font.CR_GOLD);
+		Font f = NewSmallFont;
 		for (int i = 0; i < 5; i++)
 		{
-			if (txt != StringTable.Localize(names[i])) continue;
-			String d = StringTable.Localize(descs[i]);
-			double vw = 400, vh = 250;
-			Screen.DrawText(NewSmallFont, Font.CR_GOLD, (vw - NewSmallFont.StringWidth(d)) / 2, 212, d,
-				DTA_VirtualWidthF, vw, DTA_VirtualHeightF, vh, DTA_KeepRatio, true);
+			bool selected = i == chosen;
+			double cx = left + step * (i + 0.5);
+			CentreText(f, ranks[i], cx, sh * 0.20, max(12, sh * 0.023), step * 0.90, selected ? Font.CR_GOLD : Font.CR_GRAY);
+			// These are Vran's existing five health-stage portraits, from healthy to battered.
+			TextureID face = TexMan.CheckForTexture(String.Format("STFST%d1", i), TexMan.Type_Any);
+			if (face.IsValid())
+			{
+				Vector2 size = TexMan.GetScaledSize(face);
+				double scale = min(step * (selected ? 0.91 : 0.82) / size.x, sh * (selected ? 0.34 : 0.31) / size.y);
+				Screen.DrawTexture(face, false, cx - size.x * scale / 2, sh * 0.58 - size.y * scale,
+					DTA_DestWidthF, size.x * scale, DTA_DestHeightF, size.y * scale,
+					DTA_LeftOffset, 0, DTA_TopOffset, 0, DTA_Alpha, selected ? 1.0 : 0.72);
+			}
+			Screen.Dim(selected ? 0xE9BD68 : 0x603B24, selected ? 1.0 : 0.45,
+				int(cx - step * 0.40), int(sh * 0.607), int(step * 0.80), max(2, int(sh * (selected ? 0.006 : 0.002))));
+			double textScale = max(12, min(sh * 0.025, step * 0.12)) / f.GetHeight();
+			BrokenLines lines = f.BreakLines(StringTable.Localize(skillNames[i]), int(step * 0.92 / textScale));
+			for (int line = 0; line < lines.Count(); line++)
+			{
+				String text = lines.StringAt(line);
+				Screen.DrawText(f, Font.CR_UNTRANSLATED, cx - f.StringWidth(text) * textScale / 2,
+					sh * 0.65 + line * (f.GetHeight() + 3) * textScale, text,
+					DTA_ScaleX, textScale, DTA_ScaleY, textScale,
+					DTA_Color, VrkHudHandler.Col(selected ? Font.CR_GOLD : Font.CR_WHITE));
+			}
 		}
+		CentreText(f, details[chosen], sw * 0.5, sh * 0.84, max(13, sh * 0.025), sw * 0.88, Font.CR_GOLD);
+		CentreText(f, "LEFT / RIGHT: CHOOSE    ENTER: PLAY    ESC: BACK", sw * 0.5, sh * 0.93, max(11, sh * 0.019), sw * 0.91, Font.CR_GRAY);
+	}
+
+	override bool MenuEvent(int mkey, bool fromcontroller)
+	{
+		if (mkey == MKEY_Left) return Super.MenuEvent(MKEY_Up, fromcontroller);
+		if (mkey == MKEY_Right) return Super.MenuEvent(MKEY_Down, fromcontroller);
+		// Native activation preserves each real skill and the hardest skill's confirmation.
+		if (mkey == MKEY_Enter) Console.PrintfEx(PRINT_NONOTIFY, "VRKDIFFICULTY choose %d", SelectedChoice() + 1);
+		return Super.MenuEvent(mkey, fromcontroller);
+	}
+
+	override bool MouseEvent(int type, int x, int y)
+	{
+		double sw = Screen.GetWidth(), sh = Screen.GetHeight();
+		double left = sw * 0.035, step = sw * 0.93 / 5;
+		int choice = int(floor((x - left) / step));
+		if (x < left || choice < 0 || choice >= 5 || y < sh * 0.18 || y > sh * 0.80)
+		{
+			if (type == MOUSE_Release) pressedChoice = -1;
+			return false;
+		}
+		int item = ChoiceItem(choice);
+		if (item < 0) return false;
+		mDesc.mSelectedItem = item;
+		if (type == MOUSE_Click) pressedChoice = choice;
+		if (type == MOUSE_Release)
+		{
+			bool activate = pressedChoice == choice;
+			pressedChoice = -1;
+			if (activate) return MenuEvent(MKEY_Enter, true);
+		}
+		return true;
+	}
+
+	override bool OnUIEvent(UIEvent ev)
+	{
+		if (ev.Type == UIEvent.Type_KeyDown && ev.KeyChar >= 49 && ev.KeyChar <= 53)
+		{
+			int item = ChoiceItem(ev.KeyChar - 49);
+			if (item >= 0) { mDesc.mSelectedItem = item; MenuSound("menu/cursor"); return true; }
+		}
+		return Super.OnUIEvent(ev);
 	}
 }
 

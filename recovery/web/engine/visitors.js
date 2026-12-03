@@ -20,7 +20,7 @@
     gate.setAttribute('role', 'dialog');
     gate.setAttribute('aria-modal', 'true');
     gate.setAttribute('aria-labelledby', 'vrkNameTitle');
-    gate.innerHTML = '<form class="entry-arcade" novalidate><button type="submit" class="entry-portrait-button" aria-label="Begin game"><img class="entry-portrait" src="arcade/art/VPVRAN.png" alt="Vran" draggable="false"></button><label id="vrkNameTitle" for="vrkPlayerName">ENTER YOUR NAME HERE</label><div class="entry-input-wrap"><div class="entry-letters" aria-hidden="true"></div><input id="vrkPlayerName" name="playerName" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="60" enterkeyhint="go" aria-labelledby="vrkNameTitle"></div></form>';
+    gate.innerHTML = '<form class="entry-arcade" autocomplete="off" novalidate><button type="submit" class="entry-portrait-button" aria-label="Begin game"><img class="entry-portrait" src="arcade/art/VPVRAN.png" alt="Vran" draggable="false"></button><label id="vrkNameTitle" for="vrkPlayerName">ENTER YOUR NAME HERE</label><div class="entry-input-wrap"><div class="entry-letters" aria-hidden="true"></div><input id="vrkPlayerName" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="go" aria-labelledby="vrkNameTitle"></div></form>';
     document.body.appendChild(gate);
     const input = gate.querySelector('input');
     gate.addEventListener('keydown', e => {
