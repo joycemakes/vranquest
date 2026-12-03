@@ -27,9 +27,9 @@ class VrkSkiResilience : Inventory
         Console.Printf("Mental constitution %d/3: recover %d Focus every two seconds.",training.Rank(),training.Rank());
         Console.PrintfEx(PRINT_NONOTIFY,"VRKSKI trained course=%s rank=%d",course,training.Rank());
     }
-    override void Tick()
+    override void DoEffect()
     {
-        Super.Tick();
+        Super.DoEffect();
         if (Owner == null || Owner.player == null || Owner.health <= 0 || Level.IsFrozen()) return;
         let h = VrkHandler.Get();
         if (h != null && (h.SceneOpen() || h.koKind != 0)) return;

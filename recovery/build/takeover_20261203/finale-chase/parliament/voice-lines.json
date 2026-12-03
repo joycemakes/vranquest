@@ -1,0 +1,46 @@
+{
+  "lines": [
+    {
+      "id": "P8_FIRE_HINT",
+      "key": "P8_FIRE_HINT",
+      "speaker": "VRAN",
+      "text": "That paperwork looks remarkably flammable.",
+      "when": "Parliament environmental combat"
+    },
+    {
+      "id": "P8_FIRE_LIGHT",
+      "key": "P8_FIRE_LIGHT",
+      "speaker": "VRAN",
+      "text": "Finally. A practical use for parliamentary procedure.",
+      "when": "Parliament environmental combat"
+    },
+    {
+      "id": "P8_FIRE_CLEAR",
+      "key": "P8_FIRE_CLEAR",
+      "speaker": "VRAN",
+      "text": "Motion carried. By fire.",
+      "when": "Parliament environmental combat"
+    },
+    {
+      "id": "P8_FIRE_DOOR",
+      "key": "P8_FIRE_DOOR",
+      "speaker": "VRAN",
+      "text": "You could have just opened the door.",
+      "when": "Parliament environmental combat"
+    },
+    {
+      "id": "P8_CORRECTION_THREE",
+      "key": "P8_CORRECTION_THREE",
+      "speaker": "VRAN",
+      "text": "Three corrections. Try to make them count.",
+      "when": "Parliament environmental combat"
+    },
+    {
+      "id": "P8_FIRE_COMMITTEE",
+      "key": "P8_FIRE_COMMITTEE",
+      "speaker": "VRAN",
+      "text": "I came here to make a point. You brought a committee.",
+      "when": "Parliament environmental combat"
+    }
+  ]
+}

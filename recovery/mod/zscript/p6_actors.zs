@@ -193,7 +193,8 @@ class VrkP6PM : VrkCrowd
     {
         A_PMArt(5);
         Vector2 d = jumpAim-pos.xy;
-        vel.xy = d.Length() > 1 ? d.Unit()*min(7.0,d.Length()/38.0) : (0,0);
+        // Land within punching range without aiming for the player's centre.
+        vel.xy = d.Length() > 1 ? d.Unit()*min(7.0,max(0.0,d.Length()-64.0)/38.0) : (0,0);
         vel.z = 12.5; flightTics = 0; flightHit = false;
         Console.PrintfEx(PRINT_NONOTIFY, "VRKPM jump");
     }

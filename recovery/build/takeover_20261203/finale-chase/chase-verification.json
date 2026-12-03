@@ -1,16 +1,20 @@
 {
   "vranak_chase.pk3": {
-    "size": 34987689,
-    "sha256": "23422ab0f598977a25693d2336c6a4b33655bd8087c16cac32d34ef16f5a1614",
+    "size": 35158786,
+    "sha256": "f4bd8c52606b5ad9c92d07014d268d837f6e7addc71b280a84a4604882ec0605",
     "changes": [
       "keyconf.arc",
       "language.dp",
+      "language.hud",
       "language.p2",
       "language.p3",
       "language.p5",
       "language.p6",
+      "language.parliament",
       "language.pq",
+      "mapinfo.p6",
       "sndinfo.chase",
+      "sndinfo.parliament",
       "sounds/lines/P3_SKI_ESCAPE_IN.ogg",
       "sounds/lines/P3_SKI_ESCAPE_OUT.ogg",
       "sounds/lines/P3_SKI_PROVE_IN.ogg",
@@ -23,6 +27,12 @@
       "sounds/lines/P6_CHASE_POLICE3.ogg",
       "sounds/lines/P6_CHASE_POLICE4.ogg",
       "sounds/lines/P6_CHASE_POLICE5.ogg",
+      "sounds/lines/P8_CORRECTION_THREE.ogg",
+      "sounds/lines/P8_FIRE_CLEAR.ogg",
+      "sounds/lines/P8_FIRE_COMMITTEE.ogg",
+      "sounds/lines/P8_FIRE_DOOR.ogg",
+      "sounds/lines/P8_FIRE_HINT.ogg",
+      "sounds/lines/P8_FIRE_LIGHT.ogg",
       "vrklines.txt",
       "zscript.zs",
       "zscript/ktv_tv.zs",
@@ -31,10 +41,14 @@
       "zscript/p6_handler.zs",
       "zscript/p6_scenes.zs",
       "zscript/vrk_arcade.zs",
+      "zscript/vrk_dp.zs",
       "zscript/vrk_handler.zs",
       "zscript/vrk_home.zs",
       "zscript/vrk_home_actors.zs",
-      "zscript/vrk_ski_resilience.zs"
+      "zscript/vrk_hud.zs",
+      "zscript/vrk_parliament_fire.zs",
+      "zscript/vrk_ski_resilience.zs",
+      "zscript/vrk_spells.zs"
     ]
   },
   "vranak_chase_art.pk3": {

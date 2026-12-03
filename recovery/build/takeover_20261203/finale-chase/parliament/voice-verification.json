@@ -1,0 +1,44 @@
+{
+  "P8_FIRE_HINT": {
+    "sha256": "3d2c5c05caa6f9ba869075890eedcce1ff3f1f9d0ea2f5880923cde444b620b5",
+    "expected": "That paperwork looks remarkably flammable.",
+    "recognised": "That paperwork looks remarkably flammable.",
+    "word_similarity": 1.0,
+    "seconds": 2.18
+  },
+  "P8_FIRE_LIGHT": {
+    "sha256": "f4126339957bb196ec59fde5d001486493408c5f9bbf94ac8d0570dbb9208276",
+    "expected": "Finally. A practical use for parliamentary procedure.",
+    "recognised": "Finally, a practical use for parliamentary procedure.",
+    "word_similarity": 1.0,
+    "seconds": 2.97
+  },
+  "P8_FIRE_CLEAR": {
+    "sha256": "bf88ee77e531eac3f4063ab5ff8ea6512fe477f3ec40ed8b82fc8bb53e06c79d",
+    "expected": "Motion carried. By fire.",
+    "recognised": "Motion carried by fire.",
+    "word_similarity": 1.0,
+    "seconds": 1.76
+  },
+  "P8_FIRE_DOOR": {
+    "sha256": "0717e5a75f634f8898bf6f8698fcc2fa9b567418ad5e39658d660ae55e8996e4",
+    "expected": "You could have just opened the door.",
+    "recognised": "You could have just opened the door.",
+    "word_similarity": 1.0,
+    "seconds": 1.81
+  },
+  "P8_CORRECTION_THREE": {
+    "sha256": "35a357aa58467fb0a7beef0ae332669e3a9f34a40f31c3c689f121ece00ec09e",
+    "expected": "Three corrections. Try to make them count.",
+    "recognised": "Three corrections, try to make them count.",
+    "word_similarity": 1.0,
+    "seconds": 2.23
+  },
+  "P8_FIRE_COMMITTEE": {
+    "sha256": "c8b38fc451e7b3f7447dc3617d7d62218e851b59629055069049f2fcbe761c77",
+    "expected": "I came here to make a point. You brought a committee.",
+    "recognised": "I came here to make a point. You brought a committee.",
+    "word_similarity": 1.0,
+    "seconds": 2.79
+  }
+}

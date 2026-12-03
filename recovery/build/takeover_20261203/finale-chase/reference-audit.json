@@ -1,0 +1,20 @@
+{
+  "build": "vranak_chase",
+  "hashes": {
+    "vranak_chase.pk3": "23422ab0f598977a25693d2336c6a4b33655bd8087c16cac32d34ef16f5a1614",
+    "vranak_chase_art.pk3": "8f3636914ba13d31f7e9c6eafdba27d404b3aace78ddbb30d4bfb63dc5289806",
+    "vranak_chase_gfx.pk3": "baa0a9bbf57392704d8fb2912628b4bdd1cd82e20c0f80880c3f770b12cea601",
+    "vranak_chase_hires.pk3": "80dbd8ee5e6d83cec8d8213fdb27a8de8f24fa7ef9f8262e0bc4bc44c9d32725"
+  },
+  "state_frames_checked": 1997,
+  "dynamic_graphics_checked": 99,
+  "new_art_modules": {
+    "build_pm_bout_art": 51,
+    "build_utility_items": 9,
+    "build_vent_routes": 3
+  },
+  "standard_hires_dimensions_checked": 63,
+  "dynamic_sprite_prefixes": 31,
+  "unregistered_prefixes": [],
+  "errors": []
+}

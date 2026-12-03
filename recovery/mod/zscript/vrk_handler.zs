@@ -487,6 +487,17 @@ class VrkHandler : EventHandler
 		scNarStarted = false;
 		scNarGap = 0;
 		String narArg = w.Size() > 2 ? w[2] : "";
+		if (cmd == "finalquote" || cmd == "blackout")
+		{
+			NarStop(); VoiceStop(); scVoicePending = "";
+			scStill = ""; scSpeaker = ""; scCardKey = "";
+			scMode = cmd == "finalquote" ? 7 : 8;
+			scWait = scMode == 7 ? 140 : 88;
+			scText = scMode == 7 ? StringTable.Localize("$" .. arg) : "";
+			if (scMode == 7) S_ChangeMusic("VREND");
+			Console.PrintfEx(PRINT_NONOTIFY,"VRKENDING %s at=%d duration=%d",cmd,level.maptime,scWait);
+			return true;
+		}
 		if (cmd == "card")
 		{
 			scMode = 2;
@@ -645,6 +656,12 @@ class VrkHandler : EventHandler
 		if (scId == 'film' && dyLightsUp >= scPos && dyLightsUp < sc.Size()) VrkDiary.Spoil("reel");   // DIARY (b11): the film skipped before THE END
 		while (scPos < sc.Size())
 		{
+			if (sc[scPos].Left(11) == "finalquote ")
+			{
+				String lastCard = sc[scPos++];
+				RunStep(lastCard, false);
+				return;
+			}
 			RunStep(sc[scPos], true);
 			scPos++;
 		}
@@ -659,6 +676,11 @@ class VrkHandler : EventHandler
 		if (!scActive) return;
 		scTics++;
 		HideHands(true);
+		if (scMode == 7 || scMode == 8)
+		{
+			if (scTics >= scWait) Advance();
+			return;
+		}
 		int btn = players[0].original_cmd.buttons;
 		bool down = (btn & (BT_USE | BT_ATTACK)) != 0;
 		bool pressed = down && !needRelease && !(prevButtons & (BT_USE | BT_ATTACK));
@@ -2006,6 +2028,12 @@ class VrkHandler : EventHandler
 		double vh = vw * sh / sw;
 		let pl = players[consoleplayer];
 		let v = Vran(pl.mo);
+		if (scActive && (scMode == 7 || scMode == 8))
+		{
+			Screen.Dim(0,1.0,0,0,sw,sh);
+			if (scMode == 7) DrawCentred(scText,vw,vh,1.0,Font.CR_WHITE);
+			return;
+		}
 
 		// the Attendant's torch
 		if (v != null && v.dazzleTics > 0) Screen.Dim(0xFFFFF0, min(0.95, v.dazzleTics / 30.0), 0, 0, sw, sh);

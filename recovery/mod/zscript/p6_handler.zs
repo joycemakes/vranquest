@@ -92,6 +92,7 @@ class VrkP6Handler : EventHandler
 	int stage;
 	int tic;
 	bool chamberMap;
+	bool parliamentTuned;
 	Name pending;
 	VrkP6Rikki rikki;
 	VrkP6Lexie lexie;
@@ -180,7 +181,31 @@ class VrkP6Handler : EventHandler
 	{
 		chamberMap = Level.MapName ~== "MAP08";
 		FindActors();
-		if (e.IsSaveGame) return;
+		if (e.IsSaveGame)
+		{
+			if (chamberMap && !parliamentTuned)
+			{
+				parliamentTuned = true;
+				let savedHero = Hero();
+				if (savedHero != null) GiveName("VrkCorrectionCharge",max(0,3-savedHero.CountInv("VrkCorrectionCharge")));
+				for (int i=0;i<arenas.Size();i++)
+				{
+					arenas[i].total=max(arenas[i].spawned,arenas[i].total/2);
+					arenas[i].maxAlive=min(arenas[i].maxAlive,8);
+				}
+				if (boss != null && boss.health > 0 && stage >= S_WHIP && stage <= S_HOUSE)
+				{
+					boss.A_SetHealth(max(1,boss.health*3/4)); boss.maxHp=max(1,boss.maxHp*3/4);
+				}
+				if (wiz != null && wiz.health > 0 && (stage == S_BOSS1 || stage == S_BOSS2))
+				{
+					wiz.A_SetHealth(max(1,wiz.health*2/3)); wiz.maxHp=max(1,wiz.maxHp*2/3);
+				}
+				Console.PrintfEx(PRINT_NONOTIFY,"VRKPARLIAMENT upgraded saved mission: three charges and shorter remaining fights");
+			}
+			return;
+		}
+		parliamentTuned = chamberMap;
 		testScene = CVar.FindCVar("p6_scene").GetInt();
 		let p = Hero();
 		GiveKit(chamberMap);
@@ -191,7 +216,12 @@ class VrkP6Handler : EventHandler
 			PutAtSpot(65);
 			if (wiz != null) { let s = FindSpot(68); if (s != null) { wiz.SetOrigin(s.pos, false); wiz.angle = 270; } }
 		}
-		else if (p != null && p.CountInv("VrkP6ChamberDone") > 0) { stage = S_BOUT; pending = 'p6_bout'; PlaceForBout(); }
+		else if (p != null && p.CountInv("VrkP6ChamberDone") > 0)
+		{
+			// Returning from the chamber leads through security's pursuit into the last bout.
+			stage = S_CHASE; pending = 'p6_pursuit';
+			Door_Open(TAG_FRONT,64); Put(512,568,90);
+		}
 		else { stage = S_HILL; pending = 'p6_arrive'; }
 		SaveCP();
 	}
@@ -327,7 +357,8 @@ class VrkP6Handler : EventHandler
 		a.startTic = tic;
 		cur = a;
 		let p = Hero();
-		if (p != null && p.CountInv("VrkCorrectionCharge") < 1) GiveName("VrkCorrectionCharge", 1);   // once per arena
+		if (p != null && p.CountInv("VrkCorrectionCharge") < 3)
+			GiveName("VrkCorrectionCharge", 3-p.CountInv("VrkCorrectionCharge"));
 		Console.PrintfEx(PRINT_NONOTIFY, "P6DBG arena %s starts: %d to kill, %d at once, %d spots", a.name, a.total, a.maxAlive, a.spots.Size());
 	}
 
@@ -472,7 +503,7 @@ class VrkP6Handler : EventHandler
 		VrkP6Foe f;
 		while ((f = VrkP6Foe(it.Next())) != null)
 			if (f.health <= 0 && !f.risen && !f.noRaise && !f.bBoss && !(f is "VrkP6Scrum")) bodies.Push(f);
-		int room = 24 - (cur != null ? CountAlive(cur.id) : 0);
+		int room = 6 - (cur != null ? CountAlive(cur.id) : 0);
 		int n = 0;
 		for (int i = 0; i < bodies.Size() && n < room; i++) if (RaiseCorpse(bodies[i])) n++;
 		Console.PrintfEx(PRINT_NONOTIFY, "P6DBG the dead get up: %d of %d", n, bodies.Size());
@@ -527,9 +558,9 @@ class VrkP6Handler : EventHandler
 		case S_LOBBY:
 			if (p.pos.y > 560 && p.pos.y < 896)
 			{
-				stage = S_CHASE;
+				stage = S_OFFICE;
 				SaveCP();
-				h.StartScene('p6_pursuit');
+				h.StartScene('p6_front');
 			}
 			break;
 		case S_OFFICE:
@@ -701,7 +732,7 @@ class VrkP6Handler : EventHandler
 			clashPending = false;
 			let s = FindSpot(68);
 			if (wiz != null && s != null) { wiz.home = s.pos; wiz.SetOrigin(s.pos, false); wiz.Wake(2, StageHp(2)); }
-			let a = NewArena("gallery", 16, 12, 0, 202, (64, 272), (960, 1600));
+			let a = NewArena("gallery", 8, 6, 0, 202, (64, 272), (960, 1600));
 			a.kinds.Push("VrkP6Thrall"); a.kinds.Push("VrkP6ThrallW");
 			a.useWatch = false;
 			SaveCPAt(65);
@@ -747,7 +778,7 @@ class VrkP6Handler : EventHandler
 				completed = completed .. "MAP08,";
 			dc.SetString(completed);
 		}
-		Console.PrintfEx(PRINT_NONOTIFY, "P6DBG the end: credits shown, back to the title");
+		Console.PrintfEx(PRINT_NONOTIFY, "P6DBG the end: credits shown, back to the title at=%d",level.maptime);
 		Level.ExitLevel(0, false);
 	}
 
@@ -756,7 +787,7 @@ class VrkP6Handler : EventHandler
 	// =====================================================================================================
 	static int StageHp(int s)
 	{
-		static const int base[] = { 1800, 1200 };
+		static const int base[] = { 1200, 800 };
 		int sk = G_SkillPropertyInt(SKILLP_ACSReturn);
 		double f = sk <= 1 ? 0.75 : (sk >= 3 ? 1.25 : 1.0);
 		return int(base[clamp(s - 1, 0, 1)] * f);
@@ -770,7 +801,9 @@ class VrkP6Handler : EventHandler
 		String cls = which == S_WHIP ? "VrkP6Whip" : (which == S_CRITIC ? "VrkP6Critic" : "VrkP6HouseLeader");
 		Vector3 at = s != null ? s.pos : (720, 960, 0);
 		if (which == S_HOUSE) at = (512, 690, 0);
-		let a = NewArena(which == S_WHIP ? "whip" : (which == S_CRITIC ? "critic" : "house"), 20, 16, 0, 201, (64, 272), (960, 1600));
+		int difficulty = clamp(G_SkillPropertyInt(SKILLP_ACSReturn),0,4);
+		static const int crowds[] = {8,9,10,12,14};
+		let a = NewArena(which == S_WHIP ? "whip" : (which == S_CRITIC ? "critic" : "house"), crowds[difficulty], 6+difficulty, 0, 201, (64, 272), (960, 1600));
 		a.kinds.Push("VrkP6Thrall"); a.kinds.Push("VrkP6ThrallW");
 		SaveCPAt(65);
 		StartArena(a);
@@ -778,6 +811,8 @@ class VrkP6Handler : EventHandler
 		boss = VrkP6Boss(Actor.Spawn(bc, at));
 		if (boss != null)
 		{
+			boss.A_SetHealth(max(1,boss.health*3/4));
+			boss.maxHp = boss.health;
 			boss.SetZ(boss.floorz);
 			boss.fight = a.id;
 			boss.target = Hero();
@@ -882,7 +917,7 @@ class VrkP6Handler : EventHandler
 		if (p != null)
 		{
 			TakeName("VrkCorrectionCharge");
-			GiveName("VrkCorrectionCharge", 1);
+			GiveName("VrkCorrectionCharge", 3);
 			GiveName("VrkFocus", 100);
 			Weapon w = Weapon(p.FindInventory("VrkSpellCorrection"));
 			if (w != null && p.player != null) p.player.PendingWeapon = w;
@@ -910,6 +945,7 @@ class VrkP6Handler : EventHandler
 
 	bool CorrectionAllowed(Actor caster)
 	{
+		if (caster == null || caster.CountInv("VrkCorrectionCharge") < 1) return false;
 		if (stage == S_BOSS3) return wiz != null && wiz.health > 0 && !unmade && (caster.CheckSight(wiz) || AutoOn());
 		return true;
 	}
@@ -933,7 +969,7 @@ class VrkP6Handler : EventHandler
 			else
 			{
 				RaiseAll();
-				chargeAt = tic + 35 * 25;
+				chargeAt = tic + 35 * 8;
 			}
 		}
 	}

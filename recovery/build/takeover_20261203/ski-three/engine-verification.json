@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "candidate_sha256": "a6a9a9927c88b44574ccbed483eccf54063699ed7046e1bf7f013bea5967cf2f",
+  "checks": {
+    "all_three_real_scene_hooks": true,
+    "all_unique_course_ranks": true,
+    "dedupe_at_every_rank": true,
+    "timeout_and_wrong_game_rejected": true,
+    "training_returns_to_walk": true,
+    "proving_returns_to_breathing": true,
+    "rank_one_isolated_recovery": true,
+    "rank_three_isolated_recovery_before_and_after_travel": true,
+    "saved_and_loaded": true,
+    "rank_three_restored_after_load": true,
+    "rank_three_preserved_after_travel": true
+  },
+  "method": "Full courses used actual keyboard/mouse inputs in separate web runs. Engine hooks used actual E input and controlled bridge completion messages to check scene/reward plumbing. No forced completion was used in standalone route runs.",
+  "standalone": [
+    {
+      "route": "training",
+      "result": {
+        "catches": 0,
+        "contacts": 0,
+        "flagTotal": 10,
+        "flags": 3,
+        "game": "ski",
+        "result": "good",
+        "route": "training",
+        "seconds": 66
+      },
+      "checkpoints": [
+        360,
+        720,
+        1080,
+        1440
+      ],
+      "resets": []
+    },
+    {
+      "route": "proving",
+      "result": {
+        "catches": 0,
+        "contacts": 0,
+        "flagTotal": 15,
+        "flags": 5,
+        "game": "ski",
+        "result": "good",
+        "route": "proving",
+        "seconds": 87
+      },
+      "checkpoints": [
+        480,
+        960,
+        1440,
+        1920
+      ],
+      "resets": []
+    },
+    {
+      "route": "escape",
+      "result": {
+        "catches": 0,
+        "contacts": 0,
+        "flagTotal": 20,
+        "flags": 9,
+        "game": "ski",
+        "result": "good",
+        "route": "escape",
+        "seconds": 106
+      },
+      "checkpoints": [
+        560,
+        1120,
+        1680,
+        2240
+      ],
+      "resets": []
+    }
+  ],
+  "retry": [
+    {
+      "route": "escape",
+      "result": {
+        "catches": 3,
+        "contacts": 9,
+        "flagTotal": 20,
+        "flags": 7,
+        "game": "ski",
+        "result": "fair",
+        "route": "escape",
+        "seconds": 132
+      },
+      "checkpoints": [
+        560,
+        1120,
+        1680,
+        2240
+      ],
+      "resets": [
+        {
+          "catches": 1,
+          "checkpoint": 560,
+          "d": 560.2584835760763
+        },
+        {
+          "catches": 2,
+          "checkpoint": 560,
+          "d": 560.1251616281886
+        },
+        {
+          "catches": 3,
+          "checkpoint": 560,
+          "d": 560.7030891731315
+        }
+      ]
+    }
+  ],
+  "release_source_changed_during_test": false,
+  "browser_closed": true
+}

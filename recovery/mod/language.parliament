@@ -1,0 +1,8 @@
+[enu default]
+
+P8_FIRE_HINT = "VRAN: That paperwork looks remarkably flammable.";
+P8_FIRE_LIGHT = "VRAN: Finally. A practical use for parliamentary procedure.";
+P8_FIRE_CLEAR = "VRAN: Motion carried. By fire.";
+P8_FIRE_DOOR = "VRAN: You could have just opened the door.";
+P8_CORRECTION_THREE = "VRAN: Three corrections. Try to make them count.";
+P8_FIRE_COMMITTEE = "VRAN: I came here to make a point. You brought a committee.";

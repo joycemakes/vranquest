@@ -1,0 +1,62 @@
+[
+  {
+    "route": "training",
+    "result": {
+      "catches": 0,
+      "contacts": 0,
+      "flagTotal": 10,
+      "flags": 3,
+      "game": "ski",
+      "result": "good",
+      "route": "training",
+      "seconds": 66
+    },
+    "checkpoints": [
+      360,
+      720,
+      1080,
+      1440
+    ],
+    "resets": []
+  },
+  {
+    "route": "proving",
+    "result": {
+      "catches": 0,
+      "contacts": 0,
+      "flagTotal": 15,
+      "flags": 5,
+      "game": "ski",
+      "result": "good",
+      "route": "proving",
+      "seconds": 87
+    },
+    "checkpoints": [
+      480,
+      960,
+      1440,
+      1920
+    ],
+    "resets": []
+  },
+  {
+    "route": "escape",
+    "result": {
+      "catches": 0,
+      "contacts": 0,
+      "flagTotal": 20,
+      "flags": 9,
+      "game": "ski",
+      "result": "good",
+      "route": "escape",
+      "seconds": 106
+    },
+    "checkpoints": [
+      560,
+      1120,
+      1680,
+      2240
+    ],
+    "resets": []
+  }
+]

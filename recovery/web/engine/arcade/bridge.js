@@ -56,6 +56,7 @@
     const CLOSE_DELAY_MS = 3500;  // the game's closing line stays on screen this long after its result message
 
     let frame = null, current = null, watchdog = 0;
+    let endingControls = [];
     const misses = new Map();
 
     function campaignResult(result)
@@ -82,6 +83,18 @@
         if (typeof text !== 'string' || text.indexOf('VR') < 0) return;
         // the engine's console lines carry terminal colour and cursor codes (ESC[...m, ESC 7, ESC 8): take them out
         const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]|\x1b[78]/g, '');
+        if (/VRKENDING (?:finalquote|blackout) /.test(clean) && endingControls.length === 0)
+        {
+            endingControls = ['btnFullScreen', 'btnControls', 'controlPrompt', 'fullscreenHint']
+                .map(id => document.getElementById(id)).filter(Boolean)
+                .map(node => ({node, visibility: node.style.visibility}));
+            endingControls.forEach(({node}) => { node.style.visibility = 'hidden'; });
+        }
+        if (clean.includes('P6DBG the end: credits shown'))
+        {
+            endingControls.forEach(({node, visibility}) => { node.style.visibility = visibility; });
+            endingControls = [];
+        }
         const m = /(?:^|[^\w-])(?:VRKARCADE|VRQ_MINIGAME)\s+(\S+)(?:\s+(\S+))?(?:\s+([1-5]))?\s*$/.exec(clean);
         if (!m) return;
         if (m[1] === 'close') { log('engine gave up waiting: closing'); close(); return; }

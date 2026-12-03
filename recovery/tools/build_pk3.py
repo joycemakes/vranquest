@@ -1238,7 +1238,7 @@ def build_line_voices():
     entries = []
     for sp in (spec, os.path.join(VOICE, 'lines_p2.json'), os.path.join(VOICE, 'lines_po.json'), os.path.join(VOICE, 'lines_p4.json'), os.path.join(VOICE, 'lines_p5.json'), os.path.join(VOICE, 'lines_p6.json'), os.path.join(VOICE, 'lines_p3.json'), os.path.join(VOICE, 'lines_dp.json'), os.path.join(VOICE, 'lines_hud.json'), os.path.join(VOICE, 'lines_talk_effective.json')):   # episode one, Part 2, the Passport Office; b7: Part 3 and the Basement too
         if os.path.exists(sp): entries += json.load(open(sp, encoding='utf-8'))['lines']
-    for sp in (os.path.join(VOICE, 'lines_pq.json'), os.path.join(VOICE, 'lines_ktv.json'), os.path.join(VOICE, 'lines_phone.json'), os.path.join(VOICE, 'lines_chase.json')):   # Quebec, Kevin TV, ally phone, pursuit and skiing
+    for sp in (os.path.join(VOICE, 'lines_pq.json'), os.path.join(VOICE, 'lines_ktv.json'), os.path.join(VOICE, 'lines_phone.json'), os.path.join(VOICE, 'lines_chase.json'), os.path.join(VOICE, 'lines_parliament.json')):   # Quebec, Kevin TV, ally phone, pursuit, skiing and Parliament
         if os.path.exists(sp): entries += json.load(open(sp, encoding='utf-8'))['lines']
     if entries:
         for ln in entries:

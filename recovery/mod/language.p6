@@ -76,12 +76,12 @@ P6_NEVER = "OPPOSITION LEADER: You cannot correct me. I was never wrong.";
 P6_THATIS = "VRAN: That is the correction.";
 P6_NOMEMBER = "SPEAKER: The honourable member is... no longer a member. Sorry.";
 // NEW: the cards between the fights, the names on the bars
-P6_CARD_WHIP = "THE WHIP.";
+P6_CARD_WHIP = "THE WHIP.\n\nThree Correction charges per encounter. Use the staff to clear a crowd.\n\nLook for flammable scenery. Draw opponents close, light it and get clear.";
 P6_CARD_CRITIC = "THE FINANCE CRITIC.";
 P6_CARD_HOUSE = "THE HOUSE LEADER.";
 P6_CARD_OPP = "THE LEADER OF THE OPPOSITION.";
-P6_CARD_GALLERY = "HE ROSE TO THE PUBLIC GALLERY.";
-P6_CARD_CORRECT = "HIS STAFF WAS BROKEN. HE TRIED TO UNMAKE ME.\n\nTHE CORRECTION: HOLD Q, POINT AT IT, LET GO. THEN CLICK AT HIM.";
+P6_CARD_GALLERY = "HE ROSE TO THE PUBLIC GALLERY.\n\nTwo fresh crates can burn the guards on the balcony. Press E nearby or use Ember. Bosses withstand this fire.";
+P6_CARD_CORRECT = "HIS STAFF WAS BROKEN. HE TRIED TO UNMAKE ME.\n\nTHREE CHARGES. THREE WARDS.\n\nTHE CORRECTION: HOLD Q, POINT AT IT, LET GO. THEN CLICK AT HIM. EACH CAST BREAKS A WARD.";
 P6_CARD_CLEAR = "THEIR EYES CLEARED. THE ONES LEFT STANDING SAT DOWN.";
 P6_BOSS_WHIP = "THE WHIP";
 P6_BOSS_CRITIC = "THE FINANCE CRITIC";
@@ -116,7 +116,7 @@ P6_CREDITS1 = "VRANQUEST\n\nChris Wright as himself.\nVran, for short. Vranak, o
 P6_CREDITS2 = "With Audrey, Lexie and Rikki.\nJake, also known as Punany.\nThe household on the Peninsula.\nJeff, in Quebec.";
 P6_CREDITS3 = "The Prime Minister appears as satire, on public things only:\nthe socks, the beard, how he sits, the boxing.\nEveryone else in Ottawa is invented.";
 P6_CREDITS4 = "Built on Freedoom and GZDoom.\nMusic: Joth and MintoDog (CC0).\n\nThanks for listening.";
-P6_CREDITS5 = "I wanted to design computer games, like role-playing games. The actual process of building one is laborious and not so fun.";
+P6_CREDITS5 = "“Live twenty-five more years and see,\nNothing will change. There’s no way out.\nDie and you will restart it all\nAs long ago. Things will repeat.”\n\nAlexander Blok\nNight, Street, Lamp, Drugstore (1912)";
 // ---- small things (DESIGN_ADDITIONS.md: his real lines)
 P6_HEADINGAME = "VRAN: Get your head in the game, kid.";
 P6_SCARED = "VRAN: Don't be a pussy. It's okay. We'll all have a good laugh in the end.";

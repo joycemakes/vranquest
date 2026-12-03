@@ -1,0 +1,38 @@
+[
+  {
+    "route": "escape",
+    "result": {
+      "catches": 3,
+      "contacts": 9,
+      "flagTotal": 20,
+      "flags": 7,
+      "game": "ski",
+      "result": "fair",
+      "route": "escape",
+      "seconds": 132
+    },
+    "checkpoints": [
+      560,
+      1120,
+      1680,
+      2240
+    ],
+    "resets": [
+      {
+        "catches": 1,
+        "checkpoint": 560,
+        "d": 560.2584835760763
+      },
+      {
+        "catches": 2,
+        "checkpoint": 560,
+        "d": 560.1251616281886
+      },
+      {
+        "catches": 3,
+        "checkpoint": 560,
+        "d": 560.7030891731315
+      }
+    ]
+  }
+]
