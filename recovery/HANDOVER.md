@@ -21,3 +21,7 @@ The corrected Quebec resignation test passed on the full package. It spawned 30 
 ## Art and startup fixes
 
 The map audit resolved every surface used by MAP01 to MAP12 and the practice arena. Both house visits have four matching garage placements. All literal cutscene picture names resolve. A browser load then exposed two script mistakes in the new radios and notices: conditional strings used as state labels and a helper named Int that shadowed the numeric cast. The patch fixes both. Recovery includes the new eight-view cousin carrying a chair and both stamp piston frames. The remaining browser tests use the rebuilt vranak_repair2 package.
+
+## Garage verified on both visits
+
+The repaired game compiled in the browser. MAP02 and MAP04 both showed the workbench, red tool cabinet, cable drum, crates and sectional door. The drawn building-manager frames, thrown controller and can, framed photographs, diary stamps, objective arrow and Arsenal button are now connected to their asset builders. The interface build counted 93 HUD drawings and 67 diary and gauge drawings, with zero stand-ins in those sets. The full candidate is vranak_repair3. The project instructions in AGENTS.md carry the checkpoint process into the next conversation.
