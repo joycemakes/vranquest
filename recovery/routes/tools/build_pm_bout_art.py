@@ -43,6 +43,13 @@ def frames(root, scale=1):
     for raw,prefix in [('PM_SCRUFF','PMSCRF'),('PM_SCRUFF_CIVILIAN','PMSCRC')]:
         for i,im in enumerate(cells(root,raw,2,2)):
             yield 'graphics',prefix+str(i),im.resize((round(320*scale),round(200*scale)),Image.Resampling.LANCZOS),None
+    for i,im in enumerate(cells(root,'PM_LANDED_ALIVE',2,2)):
+        im=im.crop(im.getchannel('A').getbbox())
+        yield 'sprites',('PMLD' if i<2 else 'PMLC')+chr(65+i%2)+'0',fit(im,(round(112*scale),round(96*scale)),True),(56,96)
+    for raw,prefix in [('ALLY_JAKE_CARDS','ALLYJ'),('ALLY_RIKKI_CARDS','ALLYR'),('ALLY_LEXIE_CARDS','ALLYL')]:
+        for i,im in enumerate(cells(root,raw,2,1)):
+            im=im.crop(im.getchannel('A').getbbox())
+            yield 'graphics',prefix+str(i),fit(im,(round(160*scale),round(180*scale))),None
     phone = cells(root,'ALLY_PHONE_HANDS',2,1)
     for i, idx in enumerate([0,1,1,0]):
         yield 'sprites','JPHN'+chr(65+i)+'0',fit(phone[idx],(round(320*scale),round(200*scale)),True),(0,32)

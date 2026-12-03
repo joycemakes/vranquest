@@ -647,7 +647,7 @@ class VrkSpells play
 
 	static void Shake(Actor at, int strength, int tics)
 	{
-		if (at != null) at.A_QuakeEx(strength, strength, strength * 0.5, tics, 0, 520, "", QF_SCALEDOWN);
+		VrkAtmosphere.Impact(at,strength,tics);
 	}
 
 	// ---- who is fair game: a hostile monster that is alive (and the Basement's dummies)

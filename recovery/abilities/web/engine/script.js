@@ -599,7 +599,7 @@ class MyClass {
         args = args.concat(['+vid_fullscreen', '0']);
 
         // VRANAK: the Chapters page's saved progress (see print())
-        for (let k of ['vrk_done', 'vrk_reached', 'vrk_diary', 'vrk_achievements', 'vrk_conduct_seen', 'vrk_skipped']) {   // DIARY (dev20, merged by dev25): the diary handed back too
+        for (let k of ['vrk_done', 'vrk_reached', 'vrk_diary', 'vrk_achievements', 'vrk_conduct_seen', 'vrk_skipped', 'vrk_impactshake', 'vrk_rain']) {   // DIARY (dev20, merged by dev25): the diary handed back too
             let v = null;
             try { v = localStorage.getItem('vranak:' + k); } catch (e) { v = null; }
             if (v && /^[A-Za-z0-9_,]+$/.test(v)) args = args.concat(['+set', k, v]);

@@ -20,20 +20,21 @@
 class VrkHudArs
 {
 	const NARS = 17;        // weapons and spells (brochure ARSENAL)
-	const NALL = 27;        // + the six story items (brochure ITEMS); b10: + the postcard from Taipei (SHALOM_4)
+	const NALL = 28;
+    const PHONE = 27;        // + the six story items (brochure ITEMS); b10: + the postcard from Taipei (SHALOM_4)
 
 	static clearscope String Id(int i)
 	{
 		static const String a[] = { "fists", "sparkfist", "knife", "cleaver", "chainsaw", "nailgun", "pistol", "shotgun",
 			"rifle", "smg", "mortar", "beam", "ice", "ember", "storm", "word", "correction",
-			"fob", "note", "letter", "pass", "binbag", "burrito", "postcard", "decoy", "gloves", "backstage" };
+			"fob", "note", "letter", "pass", "binbag", "burrito", "postcard", "decoy", "gloves", "backstage", "jakephone" };
 		return a[clamp(i, 0, NALL - 1)];
 	}
 	static clearscope String Cls(int i)
 	{
 		static const String a[] = { "VrkFist", "VrkSparkFist", "VrkKnife", "VrkCleaver", "VrkChainsaw", "VrkNailGun",
 			"VrkPistol", "VrkShotgun", "VrkRifle", "VrkSMG", "VrkMortar", "VrkSpellBeam", "VrkSpellIce", "VrkSpellEmber",
-			"VrkSpellStorm", "VrkSpellWord", "VrkSpellCorrection", "VrkCarFob", "VrkNoteBag", "", "VrkOAPass", "", "", "VrkPostcard", "VrkPocketDecoy", "PowerVrkInsulated", "VrkBackstagePass" };
+			"VrkSpellStorm", "VrkSpellWord", "VrkSpellCorrection", "VrkCarFob", "VrkNoteBag", "", "VrkOAPass", "", "", "VrkPostcard", "VrkPocketDecoy", "PowerVrkInsulated", "VrkBackstagePass", "VrkJakePhone" };
 		return a[clamp(i, 0, NALL - 1)];
 	}
 	// VrkSpells index for a spell entry, else -1
@@ -53,6 +54,7 @@ class VrkHudArs
 	static clearscope int EntryOf(Weapon w)
 	{
 		if (w == null) return -1;
+        if (w is "VrkJakePhone") return PHONE;
 		if (w.GetClass() == "VrkFist") return 0;
 		if (w is "VrkSparkFist") return 1;
 		for (int i = 2; i < NARS; i++) if (w.GetClassName() == Cls(i)) return i;
@@ -60,12 +62,14 @@ class VrkHudArs
 	}
 	static clearscope int EntryOfName(String cls)
 	{
+        if (cls == "VrkJakePhone") return PHONE;
 		for (int i = 0; i < NARS; i++) if (Cls(i) == cls) return i;
 		if (cls == "VrkSpellSpark") return 1;
 		return -1;
 	}
-	static clearscope String Icon(int i) { return String.Format("HZI%02d", i); }
-	static clearscope String Plate(int i) { if (i==24) return "UTDCRD"; if (i==25) return "UTINSG"; if (i==26) return "UTBKPS"; return String.Format("HZP%02d", i); }
+	static clearscope bool WeaponEntry(int i) { return (i >= 0 && i < NARS) || i == PHONE; }
+	static clearscope String Icon(int i) { if (i == PHONE) return "HZJPH"; return String.Format("HZI%02d", i); }
+	static clearscope String Plate(int i) { if (i == PHONE) return "HZJPP"; if (i==24) return "UTDCRD"; if (i==25) return "UTINSG"; if (i==26) return "UTBKPS"; return String.Format("HZP%02d", i); }
 	static clearscope String Text(int i, String part) { return StringTable.Localize("$HUD_A_" .. Id(i).MakeUpper() .. part); }
 	static clearscope String Name(int i) { return Text(i, ""); }
 	static clearscope String Roman(int r) { return r >= 3 ? "III" : (r == 2 ? "II" : "I"); }
@@ -99,7 +103,7 @@ class VrkHudState : Inventory
 		if (passive || Owner == null || Owner.player == null || damage <= 0) return;
 		let w = Owner.player.ReadyWeapon;
 		int e = VrkHudArs.EntryOf(w);
-		if (e < 0 || VrkHudArs.SpellIdx(e) >= 0 || VrkDPHandler.SpellForType(damageType) >= 0) return;
+		if (e < 0 || e >= VrkHudArs.NARS || VrkHudArs.SpellIdx(e) >= 0 || VrkDPHandler.SpellForType(damageType) >= 0) return;
 		if (VrkHudArs.RankFor(kills[e]) >= 3) newdamage = int(newdamage * 1.25 + 0.5);
 	}
 
@@ -185,6 +189,7 @@ class VrkHudHandler : EventHandler
 	static clearscope String Rounds(Actor p, Weapon w)
 	{
 		if (w == null) return "";
+        if (w is "VrkJakePhone") { let call = VrkJakeCallState(p.FindInventory("VrkJakeCallState")); return call != null && call.used ? "USED" : "1 CALL"; }
 		let sp = VrkSpell(w);
 		if (sp != null)
 		{
@@ -332,7 +337,7 @@ class VrkHudHandler : EventHandler
 	{
 		let w = p.player.ReadyWeapon;
 		int e = VrkHudArs.EntryOf(w);
-		if (e >= 0 && VrkHudArs.SpellIdx(e) < 0 && VrkHudArs.RankFor(st.kills[e]) >= 2 && myTic % 3 == 0)
+		if (e >= 0 && e < VrkHudArs.NARS && VrkHudArs.SpellIdx(e) < 0 && VrkHudArs.RankFor(st.kills[e]) >= 2 && myTic % 3 == 0)
 		{
 			let psp = p.player.FindPSprite(PSP_WEAPON);
 			State rdy = w.FindState("Ready");
@@ -345,7 +350,7 @@ class VrkHudHandler : EventHandler
 				Class<Inventory> c = (Class<Inventory>)(st.order[i]);
 				let g = Weapon(c != null ? p.FindInventory(c) : null);
 				int ge = VrkHudArs.EntryOf(g);
-				if (g == null || g.Ammo1 == null || ge < 0 || VrkHudArs.SpellIdx(ge) >= 0 || VrkHudArs.RankFor(st.kills[ge]) < 3) continue;
+				if (g == null || g.Ammo1 == null || ge < 0 || ge >= VrkHudArs.NARS || VrkHudArs.SpellIdx(ge) >= 0 || VrkHudArs.RankFor(st.kills[ge]) < 3) continue;
 				int want = g.Ammo1.Default.MaxAmount * 3 / 2;
 				if (g.Ammo1.MaxAmount < want) g.Ammo1.MaxAmount = want;
 			}
@@ -366,7 +371,7 @@ class VrkHudHandler : EventHandler
 		if (w is "VrkSparkFist" && t == 'Melee') return;                    // the Spark Fist is a spell's rank
 		int e = VrkHudArs.EntryOf(w);
 		if (t == 'Fireworks') e = 10;
-		if (e < 0 || VrkHudArs.SpellIdx(e) >= 0) return;
+		if (e < 0 || e >= VrkHudArs.NARS || VrkHudArs.SpellIdx(e) >= 0) return;
 		let st = St(p);
 		if (st == null) return;
 		int before = VrkHudArs.RankFor(st.kills[e]);
@@ -411,7 +416,7 @@ class VrkHudHandler : EventHandler
 		let w = Weapon(c != null ? p.FindInventory(c) : null);
 		if (w == null) return;
 		int e = VrkHudArs.EntryOf(w);
-		if (e >= 0 && VrkHudArs.IsHands(e)) return;                       // fists never drop
+		if (e == VrkHudArs.PHONE || (e >= 0 && VrkHudArs.IsHands(e))) return;                       // fists never drop
 		if (VrkHudArs.SpellIdx(e) >= 0) { Forget(p, st, e, true); return; }
 		if (p.player.ReadyWeapon == w && st.order.Size() > 1) SelectCls(p, st.order[0] == cls ? st.order[1] : st.order[0]);
 		w.bUndroppable = false;
@@ -679,7 +684,7 @@ class VrkHudHandler : EventHandler
 		{
 			int de = e.Args[0];
 			if (de == 1) { let sf = p.FindInventory("VrkSparkFist", true); if (sf != null) SelectCls(p, sf.GetClassName()); }
-			else if (de >= 0 && de < VrkHudArs.NARS) SelectCls(p, VrkHudArs.Cls(de));
+			else if (VrkHudArs.WeaponEntry(de)) SelectCls(p, VrkHudArs.Cls(de));
 		}
 		else if (e.Name == "vrkhud_tut")
 		{
@@ -705,6 +710,8 @@ class VrkHudHandler : EventHandler
 
 	override bool InputProcess(InputEvent e)
 	{
+        let phoneMenu = VrkJakePhoneSystem(EventHandler.Find("VrkJakePhoneSystem"));
+        if (phoneMenu != null && phoneMenu.choosing) return false;
         // The illustrated first-level I prompt opens the same readable brochure.
         if (Cinema() && players[consoleplayer].mo != null && gamestate == GS_LEVEL && e.Type == InputEvent.Type_KeyDown
             && (e.KeyScan == 0x17 || Bindings.GetBinding(e.KeyScan) ~== "vrk_arsenal"))

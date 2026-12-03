@@ -44,7 +44,7 @@ class VrkArsenalMenu : GenericMenu
 		if (t == 2) { if (diary == null) diary = new("VrkDiaryView"); page = diary.Fill(pages); return; }      // DIARY (dev20)
 		if (t == 1)
 		{
-			for (int e = VrkHudArs.NARS; e < VrkHudArs.NALL; e++) pages.Push(e);
+			for (int e = VrkHudArs.NARS; e < VrkHudArs.NALL; e++) if (!VrkHudArs.WeaponEntry(e)) pages.Push(e);
 			return;
 		}
 		pages.Push(-1);
@@ -56,6 +56,7 @@ class VrkArsenalMenu : GenericMenu
 				if (e >= 0 && pages.Find(e) == pages.Size()) pages.Push(e);
 			}
 		for (int e = 0; e < VrkHudArs.NARS; e++) if (pages.Find(e) == pages.Size()) pages.Push(e);
+        if (pages.Find(VrkHudArs.PHONE) == pages.Size()) pages.Push(VrkHudArs.PHONE);
 	}
 
 	// ---- state of an entry
@@ -116,7 +117,7 @@ class VrkArsenalMenu : GenericMenu
 	{
 		if (tab >= 2) return;      // DIARY (dev20); dev28 HOTLINE: and ALLIES
 		int e = pages[page];
-		if (e < 0 || e >= VrkHudArs.NARS || !Owns(e)) return;
+		if (e < 0 || !VrkHudArs.WeaponEntry(e) || !Owns(e)) return;
 		EventHandler.SendNetworkEvent("vrkhud_equip", e);
 		Shut();
 	}
@@ -124,7 +125,7 @@ class VrkArsenalMenu : GenericMenu
 	{
 		if (tab >= 2) return;      // DIARY (dev20); dev28 HOTLINE: and ALLIES
 		int e = pages[page];
-		if (e < 0 || e >= VrkHudArs.NARS || VrkHudArs.IsHands(e) || !Owns(e)) return;
+		if (e < 0 || !VrkHudArs.WeaponEntry(e) || VrkHudArs.IsHands(e) || e == VrkHudArs.PHONE || !Owns(e)) return;
 		EventHandler.SendNetworkEvent("vrkhud_drop", e);
 		droppedHere.Push(e);
 		MenuSound("vrkhud/flip");
@@ -277,7 +278,7 @@ class VrkArsenalMenu : GenericMenu
 			return;
 		}
 		if (VrkHudArs.Id(e) == "postcard" && !dyShalom4Sent) { dyShalom4Sent = true; if (!(VrkDiary.CoverField(VrkDiary.Raw(), 1) & 8)) EventHandler.SendNetworkEvent("vrkdiary_shalom", 4); }   // DIARY (b11): the postcard's ITEMS page shown
-		if (e < VrkHudArs.NARS)
+		if (VrkHudArs.WeaponEntry(e))
 		{
 			int key = KeyOf(e);
 			String kl = key > 0 ? String.Format(StringTable.Localize("$HUD_KEYLINE"), key) : StringTable.Localize(Owns(e) ? "$HUD_KEYWHEEL" : "$HUD_NOTCARRIED");
@@ -295,14 +296,14 @@ class VrkArsenalMenu : GenericMenu
 		// Vran's note in biro, in the margin under the picture
 		Para(VrkHudArs.Text(e, "_VRAN"), px + pw * 0.04, py + ph + lh * 0.6, pw * 0.92, ds, Font.CR_BLUE, a, true);
 		// EQUIP and DROP
-		if (e < VrkHudArs.NARS && Owns(e))
+		if (VrkHudArs.WeaponEntry(e) && Owns(e))
 		{
 			eqW = bw * 0.12; eqH = eqW * 0.38; eqX = tx; eqY = by + bh - eqH - bh * 0.13;
 			Tex("HZEQP", eqX, eqY, eqW, eqH, a);
-			if (!VrkHudArs.IsHands(e)) { drW = eqW; drH = eqH; drX = eqX + eqW * 1.15; drY = eqY; Tex("HZDRP", drX, drY, drW, drH, a); }
+			if (!VrkHudArs.IsHands(e) && e != VrkHudArs.PHONE) { drW = eqW; drH = eqH; drX = eqX + eqW * 1.15; drY = eqY; Tex("HZDRP", drX, drY, drW, drH, a); }
 			Para(StringTable.Localize("$HUD_EQUIPKEYS"), tx, eqY - lh * 1.2, tw, ds, Font.CR_DARKGRAY, a);   // b12: wrapped to the panel
 		}
-		else if (e < VrkHudArs.NARS && droppedHere.Find(e) < droppedHere.Size())
+		else if (VrkHudArs.WeaponEntry(e) && droppedHere.Find(e) < droppedHere.Size())
 			Para(StringTable.Localize("$HUD_LEFTBEHIND"), tx, by + bh * 0.78, tw, ds, Font.CR_DARKRED, a);
 	}
 
@@ -315,7 +316,7 @@ class VrkArsenalMenu : GenericMenu
 		{
 			double used = ParaHeight(VrkHudArs.Name(e).MakeUpper(), width, sc * 2);
 			used += ParaHeight(VrkHudArs.Text(e, "_FOR"), width, sc);
-			if (e < VrkHudArs.NARS)
+			if (VrkHudArs.WeaponEntry(e))
 			{
 				int key = KeyOf(e);
 				String controls = key > 0 ? String.Format(StringTable.Localize("$HUD_KEYLINE"), key)

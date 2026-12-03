@@ -59,6 +59,9 @@ class VrkP6Handler : EventHandler
 	const S_ROOFGO = 31;
 	const S_ROOF = 32;
 	const S_ENDING = 33;
+    const S_PMCARRY = 34;
+    const S_PMTHROW = 35;
+    const S_PMWIN = 36;
 
 	// ---- doors (sector tags, tools/build_map_p6.py)
 	const TAG_FRONT = 601;
@@ -128,6 +131,9 @@ class VrkP6Handler : EventHandler
 
 	// ---- the bout
 	int boutHp;
+    bool pmGuardsCalled, pmCarried, pmUseDown, pmOwnFreeze;
+    int pmThrowTics, pmLandedAt;
+    Array<VrkPMBoutGuard> pmGuards;
 
 	// ---- effects
 	int rippleTics, purityTics, flashTics, unmadeTics;
@@ -285,6 +291,7 @@ class VrkP6Handler : EventHandler
 		if (rikki != null) rikki.Destroy();
 		if (lexie != null) lexie.Destroy();
 		TakeKit();
+        VrkJakePhoneSystem.Grant(Hero());
 	}
 
 	// =====================================================================================================
@@ -509,7 +516,9 @@ class VrkP6Handler : EventHandler
 			return;
 		}
 		for (int i = 0; i < arenas.Size(); i++) ArenaTick(arenas[i]);
-		if (h.scActive || h.koKind != 0) return;
+        if (h.scActive || h.koKind != 0) return;
+        if (stage == S_BOUT && pm != null && pm.bruised && !pmGuardsCalled) PMHalfHealth();
+        if (stage == S_PMCARRY || stage == S_PMTHROW) { PMEndingTick(p); return; }
 
 		switch (stage)
 		{
@@ -701,16 +710,8 @@ class VrkP6Handler : EventHandler
 		}
 		// ---- MAP07 again
 		else if (id == 'p6_bout') StartBout();
-		else if (id == 'p6_boutko')
-		{
-			VrkDiary.Award("MAP07", "bout");      // DIARY (b11)
-			VrkDiary.Unwatch("bout");      // DIARY (b11)
-			stage = S_ROOFGO;
-			GiveKit(true);
-			Door_Open(TAG_STAIRS, 16);
-			Door_Open(TAG_ROOF, 16);
-			SaveCP();
-		}
+        else if (id == 'p6_boutko') BeginPMCarry();
+        else if (id == 'p6_windowwin') FinishGame();
 		else if (id == 'p6_roof') OpenChoice();
 		else if (id == 'p6_leave') { if (h != null) h.StartScene('p6_bye'); }
 		else if (id == 'p6_take' || id == 'p6_bye') { if (h != null) h.StartScene('p6_last'); }
@@ -1052,6 +1053,8 @@ class VrkP6Handler : EventHandler
 		case S_BOSS2: k = "P6_OBJ_GALLERY"; break;
 		case S_BOSS3: return String.Format(StringTable.Localize("$P6_OBJ_CORRECT"), wiz != null ? max(0, wiz.wards) : 0);
 		case S_BOUT: k = "P6_OBJ_BOUT"; break;
+        case S_PMCARRY: k = "P6_OBJ_CARRY"; break;
+        case S_PMTHROW: k = "P6_OBJ_THROW"; break;
 		case S_ROOFGO: k = "P6_OBJ_ROOF"; break;
 		}
 		return k.Length() ? StringTable.Localize("$" .. k) : "";
@@ -1185,7 +1188,10 @@ class VrkP6Handler : EventHandler
 		{
 			let s = FindSpot(61);
 			if (s != null) { pm.SetOrigin(s.pos, false); pm.angle = s.angle; }
-			boutHp = BoutStrength(); pm.StartRound(boutHp);
+			boutHp = BoutStrength(); pm.StartRound(boutHp); VrkJakePhoneSystem.BeginAttempt(Hero(), pm);
+            pmGuardsCalled=false;
+            for (int i=0;i<pmGuards.Size();i++) if (pmGuards[i]!=null) pmGuards[i].Destroy();
+            pmGuards.Clear();
 		}
 	}
 
@@ -1270,31 +1276,138 @@ class VrkP6Handler : EventHandler
 	static int BoutStrength()
 	{
 		int sk = G_SkillPropertyInt(SKILLP_ACSReturn);
-		static const int hp[] = { 72, 88, 104, 124, 144 };
-		return hp[clamp(sk, 0, 4)];
+		return VrkPJJake.BossMaxFor(sk);
 	}
 
 	void StartBout()
 	{
 		stage = S_BOUT;
+        S_ChangeMusic("VRBOSS");
+        pmGuardsCalled=false; pmCarried=false; pmUseDown=false;
+        for (int i=0;i<pmGuards.Size();i++) if (pmGuards[i]!=null) pmGuards[i].Destroy();
+        pmGuards.Clear();
 		VrkDiary.Watch("bout");      // DIARY (b11): a knock-out in the bout spoils it
 		TakeKit();
+        VrkJakePhoneSystem.Grant(Hero());
 		boutHp = BoutStrength();
-		if (pm != null) { pm.StartRound(boutHp); pm.blocked = false; }
+		if (pm != null) { pm.StartRound(boutHp); VrkJakePhoneSystem.BeginAttempt(Hero(), pm); pm.blocked = false; }
 		if (bell != null) bell.Ring();
 		SaveCP();
 	}
 
 	void PMHit(int dmg) { if (pm != null) boutHp = max(0, pm.roundHp); }
 
-	void RoundOver(VrkP6PM who)
-	{
-		let h = Main();
-		if (bell != null) bell.Ring();
-		who.KnockDown();
-		stage = S_BOUT + 100;
-		if (h != null) h.StartScene('p6_boutko');
-	}
+    void RoundOver(VrkP6PM who)
+    {
+        if (stage != S_BOUT || who == null) return;
+        if (bell != null) bell.Ring();
+        who.KnockDown();
+        VrkDiary.Award("MAP07","bout"); VrkDiary.Unwatch("bout");
+        BeginPMCarry();
+    }
+
+    void PMHalfHealth()
+    {
+        if (pmGuardsCalled) return;
+        pmGuardsCalled = true;
+        static const int xs[] = {640,1080,1472};
+        static const int ys[] = {1320,1424,1152};
+        for (int i=0;i<3;i++)
+        {
+            let g = VrkPMBoutGuard(Actor.Spawn("VrkPMBoutGuard",(xs[i],ys[i],0)));
+            if (g == null) continue;
+            pmGuards.Push(g); g.target = Hero(); g.SetStateLabel("See");
+            if (pm != null && pm.authorityRemoved) g.StandDown();
+        }
+        Console.PrintfEx(PRINT_NONOTIFY,"VRKPM guards arrived count=%d",pmGuards.Size());
+    }
+    void PMStandDown()
+    {
+        for (int i=0;i<pmGuards.Size();i++) if (pmGuards[i] != null && pmGuards[i].health>0) pmGuards[i].StandDown();
+    }
+    void BeginPMCarry()
+    {
+        stage = S_PMCARRY; pmCarried = false; pmUseDown = false;
+        PMStandDown();
+        if (pm != null) { pm.bShootable=false; pm.bSolid=false; pm.bFriendly=true; pm.target=null; }
+        SaveCP();
+        Console.PrintfEx(PRINT_NONOTIFY,"VRKPM carry ready");
+    }
+    void DropPM()
+    {
+        pmCarried = false;
+        if (pm != null) { pm.bNoGravity=false; pm.vel=(0,0,0); pm.SetStateLabel("Down"); }
+    }
+    void PMEndingTick(PlayerPawn p)
+    {
+        if (pm == null || p == null) return;
+        bool use = (p.player.cmd.buttons & BT_USE) != 0;
+        bool pressed = use && !pmUseDown; pmUseDown = use;
+        if (stage == S_PMCARRY)
+        {
+            if (!pmCarried)
+            {
+                if (pressed && p.Distance2D(pm)<96 && p.CheckSight(pm))
+                {
+                    pmCarried=true; pm.bNoGravity=true; pm.bSolid=false; pm.vel=(0,0,0);
+                    pm.SetStateLabel("Carried");
+                    Console.PrintfEx(PRINT_NONOTIFY,"VRKPM scruff grabbed");
+                }
+                return;
+            }
+            Vector2 ahead = p.pos.xy+(cos(p.angle),sin(p.angle))*42;
+            Vector2 step = ahead-pm.pos.xy;
+            if (step.Length()>128) { DropPM(); return; }
+            if (step.Length()>1)
+            {
+                if (step.Length()>8) step=step.Unit()*8;
+                pm.TryMove(pm.pos.xy+step,true);
+            }
+            pm.SetZ(clamp(p.pos.z+12+sin(level.maptime*15)*2,pm.floorz,max(pm.floorz,pm.ceilingz-pm.height)));
+            pm.angle=p.angle+180+sin(level.maptime*11)*5;
+            pm.A_PMArt((level.maptime/8)%2);
+            p.vel.xy *= 0.9;
+            if (pressed)
+            {
+                Vector2 window=(1576,1312);
+                if ((p.pos.xy-window).Length()<72 && abs(Actor.DeltaAngle(p.angle,0))<30
+                    && pm.pos.x>=1540 && pm.pos.y>=1266 && pm.pos.y<=1358 && p.CheckSight(pm))
+                {
+                    pmCarried=false; pm.bNoGravity=false; pm.vel=(4,0,5);
+                    pm.SetStateLabel("Thrown"); stage=S_PMTHROW; pmThrowTics=0; pmLandedAt=0;
+                    Console.PrintfEx(PRINT_NONOTIFY,"VRKPM window throw x=%.1f y=%.1f z=%.1f",pm.pos.x,pm.pos.y,pm.pos.z);
+                }
+                else DropPM();
+            }
+        }
+        else if (stage == S_PMTHROW)
+        {
+            pmThrowTics++;
+            p.angle=p.AngleTo(pm);
+            p.pitch=clamp(atan2(p.pos.z+p.player.viewheight-pm.pos.z-16,max(1,p.Distance2D(pm))),-20,75);
+            if (pmLandedAt==0 && pm.pos.x>1640 && pm.pos.z<=pm.floorz+2)
+            {
+                pm.vel=(0,0,0); pm.SetStateLabel("Landed"); pmLandedAt=pmThrowTics;
+                Console.PrintfEx(PRINT_NONOTIFY,"VRKPM landed alive hp=%d x=%.1f y=%.1f z=%.1f",pm.health,pm.pos.x,pm.pos.y,pm.pos.z);
+            }
+            if (pmLandedAt>0 && pmThrowTics-pmLandedAt>=70)
+            {
+                pmOwnFreeze=false; stage=S_PMWIN;
+                S_ChangeMusic("VREND");
+                let h=Main(); if (h!=null) h.StartScene('p6_windowwin');
+            }
+            else if (pmThrowTics>210 && pmLandedAt==0)
+            {
+                pmOwnFreeze=false; DropPM(); stage=S_PMCARRY;
+                if (pm.pos.x>1600)
+                {
+                    // Recovery only if the outside landing never resolved. Never strand the quest actor.
+                    pm.SetOrigin((1552,1312,0),false); pm.SetZ(pm.floorz); pm.ClearInterpolation();
+                }
+                Console.PrintfEx(PRINT_NONOTIFY,"VRKPM throw obstructed, retry available");
+            }
+        }
+    }
 
 	// =====================================================================================================
 	// the desk (DESIGN_FINALE.md 3, under Chris's mini-game rule of 2 December, BUILDERS.md): a web mini-game through the
@@ -1655,6 +1768,16 @@ class VrkP6Handler : EventHandler
             BigText(String.Format("%d / %d",max(0,pm.roundHp),max(1,pm.maxRoundHp)),mx+mw/2,ty+(th-line)/2,scale,Color(255,251,245,230));
             BigText("FISTS: RELEASE CLICK TO PUNCH",mx+mw/2,my+48*ms+4,scale,Color(255,251,245,230));
             BigText("DODGE THE WIND-UP. HIT DURING RECOVERY.",mx+mw/2,my+48*ms+line*1.3+4,scale,Color(255,240,208,112));
+        }
+        if (stage == S_PMCARRY && !scene)
+        {
+            String instruction = pmCarried ? "BRING HIM TO THE WINDOW. E: THROW / RELEASE" : "E NEAR JUSTIN: GRAB HIS SCRUFF";
+            BigText(instruction,sw*0.5,sh*0.21,max(1,int(sh/600.0)),Color(255,240,208,112));
+            if (pmCarried && pm != null)
+            {
+                String pic=(pm.authorityRemoved ? "PMSCRC" : "PMSCRF") .. ((level.maptime/6)%4);
+                VrkUiPic.Draw(pic,sw*0.22,sh*0.36,sw*0.56,sh*0.5,1.0);
+            }
         }
 		// a boss bar at the top: the name, the health; in stage three his wards
 		Actor b = boss;

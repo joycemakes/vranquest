@@ -101,3 +101,7 @@ version "4.14"
 #include "zscript/vrk_talk.zs"
 
 #include "zscript/vrk_tk_aerial.zs"
+
+#include "zscript/vrk_jake_phone.zs"
+
+#include "zscript/vrk_atmosphere.zs"

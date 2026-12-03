@@ -47,13 +47,13 @@ class VrkP6PM : VrkCrowd
     bool boxing, blocked, resting;
     int roundHp, maxRoundHp, attemptId, bobDir, bobTics, sorryWait;
     int nextAttack, attackNumber, flightTics, assistDamage;
-    bool bruised;
+    bool bruised, authorityRemoved;
     double strikeAngle;
     Vector2 jumpAim;
 
     Default
     {
-        Health 104; Radius 16; Height 58; Speed 6; PainChance 0;
+        Health 1600; Radius 16; Height 58; Speed 6; PainChance 0;
         MeleeRange 60; Scale 0.52; Mass 300;
         +NOTARGET
         Tag "The Prime Minister"; Species "VrkP6PM";
@@ -65,7 +65,7 @@ class VrkP6PM : VrkCrowd
     }
     void StartRound(int hp)
     {
-        boxing = true; resting = false; bruised = false;
+        boxing = true; resting = false; bruised = false; authorityRemoved = false;
         maxRoundHp = max(1, hp); roundHp = maxRoundHp; attemptId++; assistDamage = 0;
         scale = (0.6,0.6); if (ceilingz-floorz >= 66) height = 66;
         bFriendly = false; bShootable = true; A_SetHealth(roundHp);
@@ -82,7 +82,8 @@ class VrkP6PM : VrkCrowd
     override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double hitAngle)
     {
         if (!boxing || resting || damage <= 0) return 0;
-        bool assist = mod == 'VrkJakeAssist' && source != null && source.GetClassName() == 'VrkJakeBoutAlly';
+        bool assist = source != null && ((mod == 'VrkJakeAssist' && source.GetClassName() == 'VrkJakeBoutAlly')
+            || (mod == 'VrkRikkiAssist' && source.GetClassName() == 'VrkRikkiBoutAlly'));
         if (!assist)
         {
             if (source == null || source.player == null || !(source.player.ReadyWeapon is "VrkFist") || mod != 'Melee') return 0;
@@ -125,9 +126,20 @@ class VrkP6PM : VrkCrowd
         vel = (0,0,0); SetStateLabel("Down");
         Console.PrintfEx(PRINT_NONOTIFY, "VRKPM down");
     }
+    void ApplyDisgrace()
+    {
+        authorityRemoved=true;
+        let h=VrkP6Handler.Find(); if (h!=null) h.PMStandDown();
+        A_PMArt(0);
+        Console.PrintfEx(PRINT_NONOTIFY,"VRKPM authority removed, civilian outfit");
+    }
+    void A_PMLanded()
+    {
+        sprite=GetSpriteIndex(authorityRemoved ? "PMLC" : "PMLD"); frame=(level.maptime/12)%2;
+    }
     void A_PMArt(int pose)
     {
-        sprite = GetSpriteIndex(bruised ? "PMBR" : "PMBN"); frame = pose;
+        sprite = GetSpriteIndex(authorityRemoved ? "PMCV" : (bruised ? "PMBR" : "PMBN")); frame = pose;
     }
     void A_PMChase()
     {
@@ -147,7 +159,7 @@ class VrkP6PM : VrkCrowd
         if (dist > 68)
         {
             A_PMArt(6 + ((level.maptime / 7) % 2));
-            double step = bruised ? 3.2 : 2.8;
+            double step = (bruised ? 3.2 : 2.8) * (authorityRemoved ? 0.8 : 1.0);
             TryMove(pos.xy + (cos(angle),sin(angle)) * step, false);
         }
     }
@@ -167,7 +179,7 @@ class VrkP6PM : VrkCrowd
         { Console.PrintfEx(PRINT_NONOTIFY, "VRKPM dodge kind=%d", kind); return; }
         int sk = clamp(G_SkillPropertyInt(SKILLP_ACSReturn),0,4);
         int dmg = (kind == 1 ? 5 : 3) + sk;
-        if (blocked) dmg = max(1,dmg/2);
+        if (blocked || authorityRemoved) dmg = max(1,dmg/2);
         target.DamageMobj(self,self,dmg,'Melee');
         Console.PrintfEx(PRINT_NONOTIFY, "VRKPM strike kind=%d damage=%d",kind,dmg);
     }
@@ -188,7 +200,7 @@ class VrkP6PM : VrkCrowd
             if (target != null && target.health > 0 && Distance2D(target) <= 70 && abs(target.pos.z-pos.z) <= 48 && CheckSight(target))
             {
                 int dmg = 6+clamp(G_SkillPropertyInt(SKILLP_ACSReturn),0,4);
-                target.DamageMobj(self,self,blocked ? max(1,dmg/2) : dmg,'Melee');
+                target.DamageMobj(self,self,(blocked || authorityRemoved) ? max(1,dmg/2) : dmg,'Melee');
                 Console.PrintfEx(PRINT_NONOTIFY,"VRKPM landing hit");
             }
             else Console.PrintfEx(PRINT_NONOTIFY,"VRKPM landing dodged");
@@ -206,6 +218,13 @@ class VrkP6PM : VrkCrowd
     }
     States
     {
+    ArtRegistry:
+        PMBR ABCDEFGH 1;
+        PMCV ABCDEFGH 1;
+        PMBN GH 1;
+        PMLD AB 1;
+        PMLC AB 1;
+        Stop;
     Spawn: P6PM C -1; Stop;
     Guard: PMBN A 6 A_PMArt(0); Loop;
     See: PMBN A 3 A_PMChase; Loop;
@@ -231,10 +250,15 @@ class VrkP6PM : VrkCrowd
         PMBN A 0 { if (level.maptime < nextAttack) return ResolveState("Recover"); return ResolveState("See"); }
         Goto See;
     Pain: Goto RecoveryStart;
+    Carried: PMBN A 3 A_PMArt(0); Loop;
+    Thrown:
+        PMBN F 3 A_PMArt(5);
+        Loop;
     Down:
-        P6PM GHIJK 6;
-        P6PM L -1 A_VrkStars;
-        Stop;
+        PMLD A 1 A_VrkStars;
+    Landed:
+        PMLD A 12 A_PMLanded;
+        Loop;
     Death:
         P6PM G 6;
         P6PM L -1 A_VrkStars;
@@ -566,4 +590,28 @@ class VrkP6Grace : Inventory
 		Super.DoEffect();
 		if (++left > 35 * 3) Destroy();
 	}
+}
+
+class VrkPMBoutGuard : VrkCrowd
+{
+    Default { Health 28; Speed 5; Mass 100; Tag "Office security"; }
+    void StandDown()
+    {
+        bFriendly=true; bShootable=false; bSolid=false; target=null;
+        attackTics=0; attackCooldown=999999; SetStateLabel("StandAside");
+    }
+    States
+    {
+    Spawn: DPFP A 10 A_Look; Loop;
+    See: DPFP AABB 4 A_VrkChase; Loop;
+    Melee:
+        DPFP A 1 A_VrkTell;
+        DPFP C 24 A_FaceTarget;
+        DPFP C 3 A_VrkSwing(2,4);
+        DPFP A 14 A_VrkRecover(70);
+        Goto See;
+    Pain: DPFP D 6; Goto See;
+    StandAside: DPFP A -1; Stop;
+    Death: DPFP EFGH 5; DPFP I -1 A_NoBlocking; Stop;
+    }
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "lump": "VREND",
+    "title": "Fantasy Orchestral Theme",
+    "author": "Joth",
+    "page": "https://opengameart.org/content/fantasy-orchestral-theme",
+    "download": "https://opengameart.org/sites/default/files/FantasyOrchestralTheme_1.mp3",
+    "licence": "CC0 1.0",
+    "duration": "191.700000",
+    "source_sha256": "add1de5eae0771c4ce5b3782a6eae9c01f321d32446421691426587000e50cdc",
+    "sha256": "71bfa5650662e6ea703cd272beb1adb0b28676c2eb09efe263fe7f4f0cd98cb1",
+    "processing": "Encoded Ogg Vorbis stereo 44.1 kHz, normalised to -23 LUFS with -2 dBTP ceiling."
+  },
+  {
+    "lump": "VRBOSS",
+    "title": "Hope (Orchestral battle music)",
+    "author": "MintoDog",
+    "page": "https://opengameart.org/content/hopeorchestral-battle-music",
+    "download": "https://opengameart.org/sites/default/files/hope_orchestral_battle_music_bpm165_0.ogg",
+    "licence": "CC0 1.0",
+    "duration": "69.900000",
+    "source_sha256": "1615903236286af59d14b4d71da3fc2518a3091ecdd8f162a50215b9b3d0f320",
+    "sha256": "10d9acbaea8b5991836ab4af002f792690b1cf9a2304eb926c61c8c4c350cd24",
+    "processing": "Encoded Ogg Vorbis stereo 44.1 kHz, normalised to -23 LUFS with -2 dBTP ceiling."
+  }
+]

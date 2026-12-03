@@ -1,0 +1,2 @@
+server int vrk_impactshake = 2;
+server bool vrk_rain = true;

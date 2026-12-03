@@ -1,0 +1,10 @@
+[enu default]
+HUD_A_JAKEPHONE = "Single-use ally phone";
+HUD_A_JAKEPHONE_FOR = "Select it on the hotbar and fire during the Prime Minister bout. Choose exactly one ally: Jake fights, Rikki hacks a computer or Lexie broadcasts a podcast. The phone is consumed after a valid choice. Escape cancels without using it. Jake and Rikki can remove at most one quarter of the boss's starting health and cannot finish him. Lexie removes his authority and weakens him. You must win the fight yourself. One ally per attempt.";
+HUD_A_JAKEPHONE_VRAN = "One call. The finish is still mine.";
+PHONE_PICK_JAKE = "Jake: fights beside you, up to 25% boss damage.";
+PHONE_PICK_RIKKI = "Rikki: hacks the computer, up to 25% boss damage.";
+PHONE_PICK_LEXIE = "Lexie: podcast removes Justin's office and weakens him.";
+PHONE_LEXIE_1 = "LEXIE: Justin, this is the part where I drag your name through the mud. You picked a fight with Vranak, and now the whole country is listening.";
+PHONE_LEXIE_2 = "LEXIE: You're out as Prime Minister. No office, no title. Just Justin in his everyday clothes.";
+PHONE_LEXIE_3 = "LEXIE: Vranak, the fight is still yours.";

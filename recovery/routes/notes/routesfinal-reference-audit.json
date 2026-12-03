@@ -1,0 +1,20 @@
+{
+  "build": "vranak_routesfinal",
+  "hashes": {
+    "vranak_routesfinal.pk3": "563167ded9bdcae3b6a82a0fd43516b219df83c31095297ab34dead5a5e879dc",
+    "vranak_routesfinal_art.pk3": "923794fe4990a3e3b750d19f96643044263e4d6e61d3ca4ab909119514e2e7d3",
+    "vranak_routesfinal_gfx.pk3": "c1a8d2be0bbd0ad366699e2b83188a0948db0628671d2b0058bec05819ea435f",
+    "vranak_routesfinal_hires.pk3": "46fdaa97761ba7ec60ea13a208eed9431bcbeec6150d2e00f1a10ea4b18c75a1"
+  },
+  "state_frames_checked": 1998,
+  "dynamic_graphics_checked": 99,
+  "new_art_modules": {
+    "build_pm_bout_art": 51,
+    "build_utility_items": 9,
+    "build_vent_routes": 3
+  },
+  "standard_hires_dimensions_checked": 63,
+  "dynamic_sprite_prefixes": 28,
+  "unregistered_prefixes": [],
+  "errors": []
+}

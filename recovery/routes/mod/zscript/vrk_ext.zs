@@ -623,6 +623,7 @@ class VrkExt play
 
 	void Script(Name id, out Array<String> s)
 	{
+        VrkBoutPhoneScripts.Get(id, s); if (s.Size() > 0) return;
 		VrkTalkScripts.Get(id, s); if (s.Size() > 0) return;
 		if (id == 'p2after1' || id == 'p2map') { s.Push("map intro"); return; }
 		if (id == 'p2travel') { s.Push("map open"); return; }

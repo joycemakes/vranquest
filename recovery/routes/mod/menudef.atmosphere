@@ -1,0 +1,14 @@
+OptionValue "VrkShakeLevels"
+{
+ 0, "Off"
+ 1, "Reduced"
+ 2, "Subtle"
+}
+OptionMenu "VrkAtmosphereOptions"
+{
+ Title "Atmosphere and motion"
+ Option "Impact screen shake", "vrk_impactshake", "VrkShakeLevels"
+ Option "Outdoor rain", "vrk_rain", "OnOff"
+}
+AddOptionMenu "OptionsMenu" { Submenu "Atmosphere and motion", "VrkAtmosphereOptions" }
+AddOptionMenu "OptionsMenuSimple" { Submenu "Atmosphere and motion", "VrkAtmosphereOptions" }
