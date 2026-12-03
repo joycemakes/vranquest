@@ -14,18 +14,18 @@
     let begin;
     window.VrkVisitor = {ready: new Promise(resolve => { begin = resolve; })};
     const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = 'visitor-entry.css?v=20261203'; document.head.appendChild(style);
+    style.rel = 'stylesheet'; style.href = 'visitor-entry.css?v=20261203crt'; document.head.appendChild(style);
     const gate = document.createElement('section');
     gate.id = 'vrkNameGate';
     gate.setAttribute('role', 'dialog');
     gate.setAttribute('aria-modal', 'true');
     gate.setAttribute('aria-labelledby', 'vrkNameTitle');
-    gate.innerHTML = '<form class="entry-cabinet"><div class="entry-body"><div class="entry-top"><span>NEW GAME</span><span class="entry-player">PLAYER 01</span></div><h1 id="vrkNameTitle" class="entry-title">VRANQUEST</h1><p class="entry-subtitle">ENTER THE QUEST</p><div class="entry-card"><img class="entry-portrait" src="arcade/art/VPVRAN.png" alt="Vran"><div><strong>A NEW PLAYER<br>APPROACHES</strong><span>YOUR NAME GOES HERE.<br>YOUR QUEST STARTS NOW.</span></div></div><label for="vrkPlayerName">ENTER YOUR NAME</label><div class="entry-input-wrap"><input id="vrkPlayerName" name="playerName" type="text" autocomplete="nickname" maxlength="60" required placeholder="NAME OR NICKNAME" aria-describedby="vrkEntryHint"></div><div class="entry-meter"><span>LETTERS REGISTERED</span><output class="entry-number" aria-hidden="true">00</output></div><button type="submit">PRESS ENTER TO BEGIN</button><p id="vrkEntryHint" class="entry-key">TYPE YOUR NAME. HIT ENTER.</p></div></form>';
+    gate.innerHTML = '<form class="entry-arcade" novalidate><button type="submit" class="entry-portrait-button" aria-label="Begin game"><img class="entry-portrait" src="arcade/art/VPVRAN.png" alt="Vran" draggable="false"></button><label id="vrkNameTitle" for="vrkPlayerName">ENTER YOUR NAME HERE</label><div class="entry-input-wrap"><div class="entry-letters" aria-hidden="true"></div><input id="vrkPlayerName" name="playerName" type="text" autocomplete="nickname" autocapitalize="off" spellcheck="false" maxlength="60" enterkeyhint="go" aria-labelledby="vrkNameTitle"></div></form>';
     document.body.appendChild(gate);
     const input = gate.querySelector('input');
     gate.addEventListener('keydown', e => {
         e.stopPropagation();
-        if (e.key === 'Enter') { e.preventDefault(); gate.querySelector('form').requestSubmit(); }
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gate.querySelector('form').requestSubmit(); }
         if (e.key === 'Tab') { const controls=[input,gate.querySelector('button')]; const next=(controls.indexOf(document.activeElement)+(e.shiftKey ? -1 : 1)+2)%2; controls[next].focus(); e.preventDefault(); }
     });
     let submitted = false;
@@ -53,21 +53,40 @@
         event.preventDefault();
         if (submitted) return;
         const name = input.value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
-        if (!name) { input.setCustomValidity('Enter a name or nickname.'); input.reportValidity(); return; }
+        if (!name) { input.focus(); paintLetters(true); return; }
         submitted = true;
         visit.then(record => record && post('/name', {name}, record.token)).catch(() => {});
         arcadeSound();
-        gate.querySelector('.entry-player').textContent = 'READY';
-        gate.querySelector('button').textContent = 'PLAYER REGISTERED';
         gate.querySelector('form').classList.add('accepted');
         input.disabled = true;
-        setTimeout(() => { gate.remove(); document.getElementById('canvas')?.focus(); begin(); }, 580);
+        setTimeout(() => { document.removeEventListener('selectionchange', selectionChanged); window.removeEventListener('resize', selectionChanged); gate.remove(); document.getElementById('canvas')?.focus(); begin(); }, 580);
     });
-    input.addEventListener('input', () => {
-        input.setCustomValidity('');
-        const number = gate.querySelector('.entry-number');
-        number.textContent = String(input.value.trim().length).padStart(2, '0');
-        number.classList.remove('tick'); void number.offsetWidth; number.classList.add('tick');
-    });
+    const letters = gate.querySelector('.entry-letters');
+    function paintLetters(typed) {
+        const chars = Array.from(input.value);
+        const caret = Array.from(input.value.slice(0, input.selectionStart ?? input.value.length)).length;
+        const selectedEnd = Array.from(input.value.slice(0, input.selectionEnd ?? input.value.length)).length;
+        const capacity = window.innerWidth < 540 ? 10 : 16;
+        const first = Math.max(0, caret - capacity + 1);
+        const end = Math.min(Math.max(chars.length + 1, 1), first + capacity);
+        letters.replaceChildren();
+        for (let i = first; i < end; i++) {
+            const glyph = document.createElement('span');
+            glyph.className = 'entry-glyph';
+            glyph.textContent = chars[i] || ' ';
+            if (i === caret) glyph.classList.add('entry-cursor');
+            if (i >= caret && i < selectedEnd) glyph.classList.add('entry-selected');
+            if (typed && i === Math.max(0, caret - 1)) glyph.classList.add('entry-typed');
+            letters.appendChild(glyph);
+        }
+    }
+    function selectionChanged() { if (document.activeElement === input) paintLetters(false); }
+    input.addEventListener('input', () => paintLetters(true));
+    input.addEventListener('keyup', () => paintLetters(false));
+    input.addEventListener('click', () => paintLetters(false));
+    input.addEventListener('focus', () => paintLetters(false));
+    document.addEventListener('selectionchange', selectionChanged);
+    window.addEventListener('resize', selectionChanged);
     input.focus();
+    paintLetters(false);
 }());
