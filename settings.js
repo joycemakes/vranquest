@@ -33,7 +33,16 @@ function postLoad() {
 
     window["myApp"].gzDoomIniHook = function (text) {
         // b10 (dev16): with the sharper pictures, crisp texture filtering (6), for returning players too
-        if (window.VRK_HIRES_ON) return text.replace(/^gl_texture_filter=\d+\r?$/m, 'gl_texture_filter=6');
+        if (window.VRK_HIRES_ON) text = text.replace(/^gl_texture_filter=\d+\r?$/m, 'gl_texture_filter=6');
+        // b12 (QA2: pick-up and notify captions 7-12 px): the engine's notify text twice its default size
+        // (con_scaletext 3 = 2x), once per browser and only while it is still the engine default (0), so a value
+        // the player picks in the menu is never overridden, not even a later 0.
+        var seeded = null;
+        try { seeded = localStorage.getItem('vrk_textscale_b12'); } catch (e) { seeded = 'x'; }
+        if (!seeded && /^con_scaletext=0\r?$/m.test(text)) {
+            text = text.replace(/^con_scaletext=0(\r?)$/m, 'con_scaletext=3$1');
+            try { localStorage.setItem('vrk_textscale_b12', '1'); } catch (e) { }
+        }
         return text;
     };
 }
