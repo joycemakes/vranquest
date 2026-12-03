@@ -1,0 +1,46 @@
+{
+  "oak": {
+    "source": "mod/textures/P6PMOFF.png",
+    "sha256": "ebc2f716fa334e02cc1e3f6fd8997f5c614cbc8e22680b80a0f746e14f794c5e"
+  },
+  "stone": {
+    "source": "mod/textures/P6STONE.png",
+    "sha256": "2474314ead91629a17d02166375e3df0baa79986a9009e453adcfc682d35756a"
+  },
+  "carpet": {
+    "source": "mod/flats/P6REDCF.png",
+    "sha256": "6534199eb5f89203dbb7a0cc77f58042722c50cb21d24a54fca4e382568f0b3c"
+  },
+  "ceiling": {
+    "source": "mod/flats/P6COPRF.png",
+    "sha256": "8b375c29c7c78e3d87641a2badcd6a37eed753d8b6fe5bb1af37789a6ed0676c"
+  },
+  "floor": {
+    "source": "mod/flats/P6STONF.png",
+    "sha256": "be72f9a8610df2e3a2f0569ffd164e01fbc730333cb0b91dee2568029ae58a79"
+  },
+  "green": {
+    "source": "mod/flats/P6GCARP.png",
+    "sha256": "4dfbb2665c9ea3ef67bbdd0046b985ffbf9ac75b6b41984dddde48c3d81a5439"
+  },
+  "window": {
+    "source": "mod/textures/P6WINDW.png",
+    "sha256": "35e91fe2508b8f8458a25341192e4052a37490ce20d6f277ed9f7cbb61d65373"
+  },
+  "portrait": {
+    "source": "mod/textures/P6PORTR.png",
+    "sha256": "556bacdaaf197e3db511447dfd80559958c397ada7f2d6e93c566781ec9f6cb8"
+  },
+  "flag": {
+    "source": "mod/sprites/P6DFA0.png",
+    "sha256": "234b86211bfab0b153b098e66f8416fea0706e22175f316582336c50af7d10c6"
+  },
+  "lamp": {
+    "source": "mod/sprites/P6LTA0.png",
+    "sha256": "bed22ae6e93bc071fa2d0d5da074f2cd8abfe93c6fbf1e88128e8a38a0a2c13d"
+  },
+  "door-oak": {
+    "source": "mod/textures/P6OAKD.png",
+    "sha256": "cb04616164a2d381de72574fac58d92b1f7c3faadeac61176018107b62311018"
+  }
+}

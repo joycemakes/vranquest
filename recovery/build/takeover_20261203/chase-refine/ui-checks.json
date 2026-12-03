@@ -1,0 +1,13 @@
+{
+  "dom_ids_retained": 25,
+  "matching_minigames_copies": true,
+  "js_syntax": "passed node --check",
+  "browser": "not opened; root owns visual check",
+  "paint_api": "unchanged",
+  "physics": "unchanged",
+  "canvas_logical_height": 400,
+  "canvas_width_range": [
+    320,
+    960
+  ]
+}

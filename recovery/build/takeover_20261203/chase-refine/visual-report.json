@@ -1,0 +1,25 @@
+{
+  "shortInput": {
+    "lane": true,
+    "jump": true,
+    "slide": true,
+    "pause": true
+  },
+  "visualFixtures": [
+    "lobby",
+    "gallery",
+    "private-wing"
+  ],
+  "renderMilliseconds": 5.990000000596046,
+  "compact": {
+    "buttonsFit": true,
+    "scrollWidth": 480,
+    "viewport": [
+      480,
+      720
+    ],
+    "width": 480
+  },
+  "errors": [],
+  "missingArt": []
+}

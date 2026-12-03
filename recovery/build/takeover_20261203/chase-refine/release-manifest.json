@@ -1,0 +1,58 @@
+{
+  "arcade/chase.html": {
+    "size": 9715,
+    "sha256": "c40608210c3cc8f7b9ddf29d93779ac330f1d7613cde0154881e67727867218c"
+  },
+  "arcade/chase.js": {
+    "size": 9789,
+    "sha256": "e1ae89cf42458ccbc10d5b69d4487eef46b47b05dba4d9c95c5546f6a107916c"
+  },
+  "arcade/chase-art.js": {
+    "size": 14808,
+    "sha256": "12e896273c7b7217f0e47ed0767c4cdb6d0a06eb3ca679974a6e3d8522b8a74f"
+  },
+  "arcade/art/chase-oak.png": {
+    "size": 29292,
+    "sha256": "ebc2f716fa334e02cc1e3f6fd8997f5c614cbc8e22680b80a0f746e14f794c5e"
+  },
+  "arcade/art/chase-stone.png": {
+    "size": 32839,
+    "sha256": "2474314ead91629a17d02166375e3df0baa79986a9009e453adcfc682d35756a"
+  },
+  "arcade/art/chase-carpet.png": {
+    "size": 4431,
+    "sha256": "6534199eb5f89203dbb7a0cc77f58042722c50cb21d24a54fca4e382568f0b3c"
+  },
+  "arcade/art/chase-ceiling.png": {
+    "size": 8712,
+    "sha256": "8b375c29c7c78e3d87641a2badcd6a37eed753d8b6fe5bb1af37789a6ed0676c"
+  },
+  "arcade/art/chase-floor.png": {
+    "size": 4198,
+    "sha256": "be72f9a8610df2e3a2f0569ffd164e01fbc730333cb0b91dee2568029ae58a79"
+  },
+  "arcade/art/chase-green.png": {
+    "size": 5991,
+    "sha256": "4dfbb2665c9ea3ef67bbdd0046b985ffbf9ac75b6b41984dddde48c3d81a5439"
+  },
+  "arcade/art/chase-window.png": {
+    "size": 17605,
+    "sha256": "35e91fe2508b8f8458a25341192e4052a37490ce20d6f277ed9f7cbb61d65373"
+  },
+  "arcade/art/chase-portrait.png": {
+    "size": 34400,
+    "sha256": "556bacdaaf197e3db511447dfd80559958c397ada7f2d6e93c566781ec9f6cb8"
+  },
+  "arcade/art/chase-flag.png": {
+    "size": 9674,
+    "sha256": "234b86211bfab0b153b098e66f8416fea0706e22175f316582336c50af7d10c6"
+  },
+  "arcade/art/chase-lamp.png": {
+    "size": 5390,
+    "sha256": "bed22ae6e93bc071fa2d0d5da074f2cd8abfe93c6fbf1e88128e8a38a0a2c13d"
+  },
+  "arcade/art/chase-door-oak.png": {
+    "size": 14456,
+    "sha256": "cb04616164a2d381de72574fac58d92b1f7c3faadeac61176018107b62311018"
+  }
+}
