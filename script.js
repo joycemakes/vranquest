@@ -646,6 +646,7 @@ class MyClass {
     }
 
     async playGame() {
+        if (window.VrkVisitor) await window.VrkVisitor.ready;
         if (this.started) return;
         this.started = true;
         document.getElementById('btnPlay').disabled = true;
