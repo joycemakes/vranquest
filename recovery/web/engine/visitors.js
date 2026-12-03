@@ -13,8 +13,6 @@
     const visit = live ? post('/collect', {}).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
     let begin;
     window.VrkVisitor = {ready: new Promise(resolve => { begin = resolve; })};
-    const style = document.createElement('link');
-    style.rel = 'stylesheet'; style.href = 'visitor-entry.css?v=20261203crt'; document.head.appendChild(style);
     const gate = document.createElement('section');
     gate.id = 'vrkNameGate';
     gate.setAttribute('role', 'dialog');

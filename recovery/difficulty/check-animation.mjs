@@ -57,7 +57,7 @@ try {
  await ready();await sleep(300);await esc();await typePhrase('b');await enter();await sleep(400);await shot('normal');
  await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:1116,y:330,button:'none'});
  await sleep(100);await shot('hover-grin');
- await sleep(950);await shot('hover-glance');
+ await sleep(1950);await shot('hover-glance');
  await typePhrase('a');await sleep(180);await shot('a-left');
  await typePhrase('d');await sleep(180);await shot('d-right');
  const confirmations=[];

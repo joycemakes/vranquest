@@ -72,7 +72,7 @@ class VrkSkillMenu : VrkListMenu
 			animatedChoice = chosen;
 			faceTics = 0;
 		}
-		else faceTics = (faceTics + 1) % 105;
+		else faceTics = (faceTics + 1) % 210;
 	}
 
 	String Portrait(int choice, bool selected)
@@ -80,10 +80,11 @@ class VrkSkillMenu : VrkListMenu
 		// Use the matching injury stage's grin, glances and determined expression.
 		if (selected)
 		{
-			if (faceTics < 16) return String.Format("STFEVL%d", choice);
-			if (faceTics >= 32 && faceTics < 46) return String.Format("STFST%d0", choice);
-			if (faceTics >= 60 && faceTics < 74) return String.Format("STFST%d2", choice);
-			if (faceTics >= 82 && faceTics < 94) return String.Format("STFKILL%d", choice);
+			int phase = faceTics / 2;
+			if (phase < 16) return String.Format("STFEVL%d", choice);
+			if (phase >= 32 && phase < 46) return String.Format("STFST%d0", choice);
+			if (phase >= 60 && phase < 74) return String.Format("STFST%d2", choice);
+			if (phase >= 82 && phase < 94) return String.Format("STFKILL%d", choice);
 		}
 		return String.Format("STFST%d1", choice);
 	}
@@ -129,7 +130,7 @@ class VrkSkillMenu : VrkListMenu
 			if (face.IsValid())
 			{
 				Vector2 size = TexMan.GetScaledSize(face);
-				double breath = selected ? sin(faceTics * 360.0 / 105) : 0;
+				double breath = selected ? sin(faceTics * 360.0 / 210) : 0;
 				double scale = min(step * (selected ? 0.91 : 0.82) / size.x, sh * (selected ? 0.34 : 0.31) / size.y);
 				scale *= 1 + breath * 0.012;
 				Screen.DrawTexture(face, false, cx - size.x * scale / 2, sh * (0.60 - breath * 0.004) - size.y * scale,

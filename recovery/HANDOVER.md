@@ -110,3 +110,13 @@ The screen now says CHOOSE YOUR FATE above the five existing in-joke names: Just
 The focused muted browser check passed native compilation, mouse hover animation, A/D selection, wraparound and all three confirmation keys. Screenshots were inspected at 1280x720 and 800x600. The initial check exposed the engine's click-only hover setting; handling mouse movement in this menu resolved it and the repeated check passed. Only zscript/vrk_menu.zs changes in the current live core archive. Every other archive member and every other menu class is verified unchanged. Candidate SHA-256: 078c953f8d3e5e8b288e134dec4e72ce2cee0ab2ef6dc87af38eba13824a5402.
 
 Main commit b576285a6a14f122da5df83ed251cef2a4443903 is pushed and remote-verified. Pages workflow 47193432080 completed successfully. The full public core archive matches the release SHA-256 above. The animated portrait menu is live on vranquest.com. No unfinished work remains for this update.
+
+## Startup textbox flash
+
+The name-entry stylesheet now loads from index.html before the name-entry script can create the form. The late stylesheet injection in visitors.js has been removed and the script URL version updated. This prevents the plain browser textbox appearing in the corner while the retro styling downloads. A cold-cache browser check delayed that stylesheet by 2.2 seconds: the input was absent while styling was pending, then all 40 sampled frames were correctly styled. Enter still accepted the name and completed the startup handoff. The styled screen was visually inspected.
+
+## Half-speed portrait animation
+
+The difficulty portraits' expression cycle and breathing movement now run at exactly half their previous speed. The cycle is 210 menu ticks instead of 105, with expression timing divided by two. Selection remains immediate. The focused muted menu check passed compilation, hover animation, A/D navigation, wraparound and Enter, Space and E confirmation. Only zscript/vrk_menu.zs changes inside the core archive; all other members and menu classes are verified unchanged. Candidate core SHA-256: e338e0155530b1d6a37df54d9f82c5be4fb9f9b71d21ef889b3d3dc0a3ce4efe.
+
+Next step for both fixes: publish index.html, visitors.js and the tested core archive, then verify Pages and all three public file hashes.

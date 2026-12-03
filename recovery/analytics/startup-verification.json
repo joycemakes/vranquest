@@ -1,0 +1,10 @@
+{
+  "frames": 40,
+  "opacity": "0.01",
+  "position": "fixed",
+  "rawFrames": 0,
+  "styles": 1,
+  "stylesheetDelayMs": 2200,
+  "coldCache": true,
+  "enterHandoff": true
+}
