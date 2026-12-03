@@ -64,6 +64,6 @@ Focused verification passed real lane change, jump, slide and pause inputs. Rend
 
 ## Mindbeams cheat
 
-Added the requested one-word mindbeams cheat as a case-insensitive alias for the existing level unlock in VrkPhraseMenu. It sets vrk_reached to all twelve maps, retains vranworld and uses the existing cheat achievement policy. The typed UI check confirmed all twelve maps persisted to browser storage while vrk_done remained empty. No full replay was needed. Exactly zscript/vrk_menu.zs changed within the core archive; every other member is byte-identical to the published baseline. Main commit da79acaf88643c17ed98b71cacd18be2a73a750b is pushed and remote-verified. Pages/public verification remains.
+Added the requested one-word mindbeams cheat as a case-insensitive alias for the existing level unlock in VrkPhraseMenu. It sets vrk_reached to all twelve maps, retains vranworld and uses the existing cheat achievement policy. The typed UI check confirmed all twelve maps persisted to browser storage while vrk_done remained empty. No full replay was needed. Exactly zscript/vrk_menu.zs changed within the core archive; every other member is byte-identical to the published baseline. Main commit da79acaf88643c17ed98b71cacd18be2a73a750b is pushed and remote-verified. Pages deployment succeeded and the public core archive matches the release SHA-256. Mindbeams is live; this request is complete.
 
 The user also requested suggestions for funny one-word variants. Suggestions were provided, but none of those additional variants were requested for implementation.
