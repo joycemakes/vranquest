@@ -1,0 +1,129 @@
+--- a/mod/zscript/d34_test.zs
++++ b/mod/zscript/d34_test.zs
+@@ -15,7 +15,7 @@
+ 
+ 	static int Mode() { let c = CVar.FindCVar("d34_test"); return c != null ? c.GetInt() : 0; }
+ 	static String Str(Name n) { let c = CVar.FindCVar(n); return c != null ? c.GetString() : ""; }
+-	static int Int(Name n, int def) { let c = CVar.FindCVar(n); return c != null ? c.GetInt() : def; }
++	static int ReadInt(Name n, int def) { let c = CVar.FindCVar(n); return c != null ? c.GetInt() : def; }
+ 
+ 	void Shot(String what) { Console.PrintfEx(PRINT_NONOTIFY, "D34SHOT %s_%s", level.MapName, what); }
+ 	void PressE(String why) { presses++; Console.PrintfEx(PRINT_NONOTIFY, "D34PRESSE %d (%s)", presses, why); }
+@@ -108,11 +108,11 @@
+ 	// ---- 2: a TV
+ 	void TvTick(VrkHandler h, PlayerPawn p)
+ 	{
+-		int k = Int('d34_tv', -1);
++		int k = ReadInt('d34_tv', -1);
+ 		if (k < 0) return;
+ 		let kt = VrkKtvHandler(EventHandler.Find("VrkKtvHandler"));
+ 		if (kt == null || k >= kt.sets.Size() || kt.sets[k] == null) { if (stepT == 1) Console.PrintfEx(PRINT_NONOTIFY, "D34 no TV %d on %s", k, level.MapName); return; }
+-		if (tvPics >= Int('d34_tvpics', 10)) { if (stepT == 1) Console.PrintfEx(PRINT_NONOTIFY, "D34 TV done: %d pictures, %d presses", tvPics, presses); return; }
++		if (tvPics >= ReadInt('d34_tvpics', 10)) { if (stepT == 1) Console.PrintfEx(PRINT_NONOTIFY, "D34 TV done: %d pictures, %d presses", tvPics, presses); return; }
+ 		if (h.scActive)
+ 		{
+ 			if (h.scStill != lastStill) { lastStill = h.scStill; stepT = 0; }
+@@ -123,8 +123,8 @@
+ 		// the channels are off: stand at the set (again: a click may have picked Turn it off) and press E
+ 		if (stepT == 1)
+ 		{
+-			if (tvRestarts == 0 && h.ext != null) h.ext.SetChoice("ktvch", Int('d34_ch', 14));
+-			let cv = CVar.FindCVar("ktv_ch"); if (cv != null && tvRestarts == 0) cv.SetInt(Int('d34_ch', 14));
++			if (tvRestarts == 0 && h.ext != null) h.ext.SetChoice("ktvch", ReadInt('d34_ch', 14));
++			let cv = CVar.FindCVar("ktv_ch"); if (cv != null && tvRestarts == 0) cv.SetInt(ReadInt('d34_ch', 14));
+ 			let tv = kt.sets[k];
+ 			h.Put(tv.pos.x + 80 * cos(tv.angle), tv.pos.y + 80 * sin(tv.angle), tv.angle + 180);
+ 			Console.PrintfEx(PRINT_NONOTIFY, "D34 at TV %d (restart %d)", k, tvRestarts);
+--- a/mod/zscript/vrk_flavour.zs
++++ b/mod/zscript/vrk_flavour.zs
+@@ -35,8 +35,14 @@
+ 	// dev34: a radio shows its lit dial (frame B) while its clip plays, the unlit one (A) the rest of the time
+ 	void SetLit(bool on)
+ 	{
+-		if (flvLook == VrkFlavour.LOOK_PORTABLE) SetStateLabel(on ? "RadioPOn" : "RadioP");
+-		else if (flvLook == VrkFlavour.LOOK_WALNUT) SetStateLabel(on ? "RadioWOn" : "RadioW");
++		if (flvLook == VrkFlavour.LOOK_PORTABLE)
++		{
++			if (on) SetStateLabel("RadioPOn"); else SetStateLabel("RadioP");
++		}
++		else if (flvLook == VrkFlavour.LOOK_WALNUT)
++		{
++			if (on) SetStateLabel("RadioWOn"); else SetStateLabel("RadioW");
++		}
+ 	}
+ 
+ 	States
+@@ -412,8 +418,16 @@
+ 			t.flvLook = lk;
+ 			if (lk == LOOK_PORTABLE || lk == LOOK_WALNUT) { t.SetLit(false); t.scale = (1. / 3, 1. / 3); }
+ 			else if (lk == LOOK_LAPTOP) { t.SetStateLabel("Laptop"); t.scale = (0.45, 0.45); }
+-			else if (lk == LOOK_NEWSBOX || lk == LOOK_NEWSBOX_RED) { t.SetStateLabel(lk == LOOK_NEWSBOX ? "Newsbox" : "NewsboxRed"); t.scale = (1. / 3, 1. / 3); }
+-			else if (lk == LOOK_PLAQUE || lk == LOOK_PLAQUE_BRONZE) { t.SetStateLabel(lk == LOOK_PLAQUE ? "Plaque" : "PlaqueBronze"); t.scale = (1. / 3, 1. / 3); }
++			else if (lk == LOOK_NEWSBOX || lk == LOOK_NEWSBOX_RED)
++			{
++				if (lk == LOOK_NEWSBOX) t.SetStateLabel("Newsbox"); else t.SetStateLabel("NewsboxRed");
++				t.scale = (1. / 3, 1. / 3);
++			}
++			else if (lk == LOOK_PLAQUE || lk == LOOK_PLAQUE_BRONZE)
++			{
++				if (lk == LOOK_PLAQUE) t.SetStateLabel("Plaque"); else t.SetStateLabel("PlaqueBronze");
++				t.scale = (1. / 3, 1. / 3);
++			}
+ 			else if (kd == 0) { t.SetStateLabel("Paper"); t.scale = (0.3, 0.3); }
+ 			else if (kd == 1) { t.SetStateLabel("Radio"); t.scale = (0.32, 0.32); }
+ 			things.Push(t);
+--- a/tools/slice.py
++++ b/tools/slice.py
+@@ -433,6 +433,9 @@
+             save(hard_resize(Image.fromarray(cv, 'RGBA'), gsize), os.path.join(gd, nm + '.png'))
+     review_sheet(pid, names, cvs, cols, rows).save(os.path.join(REV, pid + '.png'))
+     os.utime(sd, None)
++    generated_marker = os.path.join(gd, 'MADE_IN_BUILD.txt')
++    if not bad and os.path.isfile(generated_marker):
++        os.remove(generated_marker)
+     gl = 'FALLBACK to nominal grid (' + fallback + ')' if fallback else 'by drawings'
+     if found != n_exp and not fallback: flags.append(f'{found} drawings before forced merge')
+     return (head + f' | drawings {found if not fallback else len(groups)}/{n_exp} (blobs {raw_blobs}) | {gl} | pink {pink[0]} at edges (+{pink[1]} inside, likely art) | '
+--- a/tools/build_pq_assets.py
++++ b/tools/build_pq_assets.py
+@@ -353,8 +353,16 @@
+         im = load('STAMP_MACHINE', cell) if real('STAMP_MACHINE') else (load('STAMP', stamp_cells[cell]) if real('STAMP') else None)
+         if im is None: im = draw_stamp(state)
+         one(B, f'PQST{fr}0', im, (im.width / 2, im.height))
+-    for i, fr in enumerate('AB'):
+-        im, g = draw_fx('piston', i); one(B, f'PQPS{fr}0', im, g)
++    with Image.open(os.path.join(DEV, 'art', 'raw', 'STAMP_PISTON.png')) as source:
++        pixels = np.array(source.convert('RGBA'))
++    red, green, blue = pixels[:, :, :3].astype(np.int16).transpose(2, 0, 1)
++    pixels[(red - green > 55) & (blue - green > 55), 3] = 0
++    sheet = Image.fromarray(pixels)
++    for index, frame in enumerate('AB'):
++        half = sheet.width // 2
++        piston = sheet.crop((index * half, 0, (index + 1) * half, sheet.height))
++        piston = piston.crop(piston.getchannel('A').getbbox()).resize((48, 56), Image.Resampling.LANCZOS)
++        one(B, f'PQPS{frame}0', piston, (24, 56))
+     im = load('FX_REFUSE', 'mark') or load('STAMP_MARK', 'mark')   # dev23: drawn as STAMP_MARK
+     if im is None: im, g = draw_fx('mark', 0)
+     else: g = (im.width / 2, im.height / 2)
+--- a/tools/oa_assets.py
++++ b/tools/oa_assets.py
+@@ -681,11 +681,14 @@
+             put_sprite(B, lump, im, (7, 3))
+     # ---- the pistol (PISTOL first person is on the list, not drawn yet; its pick-ups are not on the list)
+     fp_weapon(B, 'OAPH', 'PISTOL', ['idle', 'charge', 'fire', 'recoil'], lambda i: draw_pistol_hands(i == 2), 'drawn stand-in')
+-    d3 = sheet_dir('ITEMS_PISTOL')
+-    for lump, cell, fn in (('OAPIA0', 'pistol', draw_pistol_item), ('OAPIB0', 'bullets', draw_clip)):
+-        p = os.path.join(d3, cell + '.png') if d3 else None
+-        if p and os.path.exists(p): im = Image.open(p).convert('RGBA'); put_sprite(B, lump, im, B.anchor('items', im))
+-        else: put_sprite(B, lump, fn()); B.placeholders.append((lump, f'ITEMS_PISTOL/{cell} (drawn stand-in)'))
++    for lump, cell, source in (('OAPIA0', 'pistol', 'ITEMS_GUNS'), ('OAPIB0', 'bullets', 'ITEMS_AMMO')):
++        directory = sheet_dir('ITEMS_PISTOL')
++        picture = os.path.join(directory, cell + '.png') if directory else ''
++        if not os.path.isfile(picture):
++            picture = os.path.join(B.GAME, source, cell + '.png')
++        with Image.open(picture) as source_image:
++            im = source_image.convert('RGBA')
++        put_sprite(B, lump, im, B.anchor('items', im))
+     # a spark where a bullet lands, and a puck
+     im = Image.new('RGBA', (12, 12), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+     d.ellipse([2, 2, 9, 9], fill=(255, 236, 140, 255)); d.ellipse([4, 4, 7, 7], fill=(255, 255, 255, 255))

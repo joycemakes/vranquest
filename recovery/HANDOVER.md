@@ -17,3 +17,7 @@ Continue with the corrected Quebec run, verify the garage in both maps and compl
 ## Verified in the browser
 
 The corrected Quebec resignation test passed on the full package. It spawned 30 people plus eight guards on difficulty 2, with 13 short or held mouse clicks in a 145-second run. In a separate 170-second Quebec boss test the player picked up the dropped pistol twice, after 16.3 and 2.4 seconds. The classic mini-game pages, bridge, accessibility styles and ski adjustments in this checkpoint are the reviewed browser files used for the next release. The larger release packages await publication approval. The integrated maps, notices, hotline, Toronto and cutscenes have passed the local build's resource checks. Garage camera tests are in progress.
+
+## Art and startup fixes
+
+The map audit resolved every surface used by MAP01 to MAP12 and the practice arena. Both house visits have four matching garage placements. All literal cutscene picture names resolve. A browser load then exposed two script mistakes in the new radios and notices: conditional strings used as state labels and a helper named Int that shadowed the numeric cast. The patch fixes both. Recovery includes the new eight-view cousin carrying a chair and both stamp piston frames. The remaining browser tests use the rebuilt vranak_repair2 package.
