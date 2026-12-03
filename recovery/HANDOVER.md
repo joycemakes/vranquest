@@ -61,3 +61,9 @@ User requested a richer chase that matches the main game, followed by publicatio
 The corridor uses a compact software texture renderer with straight perspective and averaged 5.99ms per draw on the local QA machine. Broad clipped polygons were replaced after measuring their slower drawing. Reduced movement disables the decorative rain, dust and camera sway. Existing collision rules, route generation, checkpoint behaviour and campaign handback remain unchanged. All four PK3 archives, including the eight-second Blok timing and lobby fix, remain untouched.
 
 Focused verification passed real lane change, jump, slide and pause inputs. Renderer fixtures inspected lobby, gallery and private wing, plus a 480x720 layout. All artwork loaded, no page errors occurred and controls fit the narrow screen. No full campaign replay or new paid image/voice generation was used. Evidence is under build/takeover_20261203/chase-refine. The web/engine/arcade and minigames source copies match. Publication complete: Pages deployment succeeded and all fourteen public files match their committed SHA-256 hashes. No further work remains for this visual refinement.
+
+## Mindbeams cheat
+
+Added the requested one-word mindbeams cheat as a case-insensitive alias for the existing level unlock in VrkPhraseMenu. It sets vrk_reached to all twelve maps, retains vranworld and uses the existing cheat achievement policy. The typed UI check confirmed all twelve maps persisted to browser storage while vrk_done remained empty. No full replay was needed. Exactly zscript/vrk_menu.zs changed within the core archive; every other member is byte-identical to the published baseline. Main commit da79acaf88643c17ed98b71cacd18be2a73a750b is pushed and remote-verified. Pages/public verification remains.
+
+The user also requested suggestions for funny one-word variants. Suggestions were provided, but none of those additional variants were requested for implementation.
