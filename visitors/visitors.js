@@ -12,7 +12,8 @@ const maps = [
  ['MAP06','Toronto'], ['MAP07','The Hill'], ['MAP08','The Chamber']
 ];
 const mapNames = new Map([...maps,['MAP12','The Basement']]);
-let token = '', data = null, activeTab = 'leaderboard', selectedPlayer = '', loading = false, authVersion = 0;
+const sessionLabels = {loading:'Loading',title:'Title screen',playing:'Playing',paused:'Paused',background:'In background',stalled:'Stalled',unknown:'Unknown'};
+let token = '', data = null, activeTab = 'leaderboard', selectedPlayer = '', loading = false, authVersion = 0, reportLoadedAt = 0;
 const requests = new Set();
 try { token = sessionStorage.getItem('vrq:visitorAccess') || ''; } catch (_) {}
 const amount = value => Math.max(0, Number.isFinite(Number(value)) ? Number(value) : 0);
@@ -27,6 +28,8 @@ function time(value) {
  return Math.floor(hours / 24) + 'd ' + hours % 24 + 'h';
 }
 function date(value) { return amount(value) ? dates.format(new Date(amount(value) * 1000)) : 'Unknown'; }
+function playTime(value) { return value===undefined || value===null ? 'Not recorded' : amount(value) ? time(value) : 'No gameplay recorded'; }
+function recordedTime(value) { return value===undefined || value===null ? 'Not recorded' : time(value); }
 function percent(focused, elapsed) { return amount(elapsed) ? Math.min(100, amount(focused) / amount(elapsed) * 100) : null; }
 function country(value) { return /^[A-Z]{2}$/.test(value || '') ? countries.of(value) || value : 'Unknown'; }
 function element(tag, text, className) {
@@ -38,6 +41,35 @@ function element(tag, text, className) {
 function cell(row, text, className) { const node = element('td', text, className); row.appendChild(node); return node; }
 function empty(tbody, columns, text) { const row=element('tr'),td=cell(row,text,'empty');td.colSpan=columns;tbody.appendChild(row); }
 function badge(player) { return amount(player.assisted) ? element('span','Assisted','badge') : null; }
+function timing(row, record, legacy=false) {
+ const td=cell(row,undefined,'timing-cell');
+ td.append(element('span',legacy?'Not recorded':playTime(record.play_ms),'play-time'));
+ td.append(element('small','Page open: '+(legacy?'Not recorded':recordedTime(record.elapsed_ms))));
+ td.append(element('small','Focused: '+(legacy?'Not recorded':recordedTime(record.focused_ms))));
+ return td;
+}
+function latestVisit(playerId) {
+ return (data.visits||[]).filter(visit=>visit.player_id===playerId).sort((a,b)=>amount(b.last_seen)-amount(a.last_seen)||amount(b.visited_at)-amount(a.visited_at))[0];
+}
+function sessionContent(visit, detailed=false) {
+ const node=element('div',undefined,'session-info');
+ const state=visit && Object.prototype.hasOwnProperty.call(sessionLabels,visit.status)?visit.status:'unknown';
+ const seen=amount(visit?.last_seen),generated=amount(data?.generatedAt);
+ const now=generated?generated+(reportLoadedAt?Math.max(0,Date.now()-reportLoadedAt)/1000:0):Date.now()/1000;
+ const age=seen?Math.max(0,now-seen):null,disconnected=age!==null&&age>60;
+ node.appendChild(element('span',disconnected?'Disconnected':sessionLabels[state],'session-badge state-'+(disconnected?'disconnected':state)));
+ if(disconnected)node.appendChild(element('small','Last reported: '+sessionLabels[state]));
+ const map=visit?.current_map;
+ node.appendChild(element('small',map?'Level: '+(mapNames.get(map)||map):'No level reported'));
+ node.appendChild(element('small',age===null?'Last update: unknown':'Last update: '+(age<1?'just now':time(age*1000)+' ago')));
+ if(visit?.startup_error)node.appendChild(element('small','Startup: '+String(visit.startup_error),'startup-error'));
+ if(detailed){
+  node.appendChild(element('small',!visit?'No recent visit is available in this report.':state==='unknown'?'Startup diagnostics are unknown for this visit.':amount(visit.engine_seen)?'The game engine has reported during this visit.':'No game engine signal recorded yet.'));
+  if(disconnected)node.appendChild(element('small','No signal for over 60 seconds. The window may still be open.'));
+ }
+ return node;
+}
+function sessionCell(row, visit) { const td=cell(row,undefined,'session-cell');td.appendChild(sessionContent(visit));return td; }
 function activity(row, record, legacy=false) {
  const td=cell(row,undefined,'activity-cell'), value=percent(record.focused_ms,record.elapsed_ms);
  if (legacy || value===null) { td.textContent=legacy?'Not recorded':'No time yet';return; }
@@ -63,7 +95,7 @@ function remember(value) {
 function reset() {
  authVersion++;remember('');for(const controller of requests)controller.abort();requests.clear();
  data=null;selectedPlayer='';$('search').value='';login.hidden=false;report.hidden=true;actions.hidden=true;$('player-detail').hidden=true;
- for(const id of ['summary','leaderboard-rows','player-rows','visit-rows','detail-summary','detail-levels','detail-visits'])$(id).replaceChildren();
+ for(const id of ['summary','leaderboard-rows','player-rows','visit-rows','detail-summary','detail-session','detail-levels','detail-visits'])$(id).replaceChildren();
  for(const id of ['detail-title','detail-id','result-count'])$(id).textContent='';
 }
 async function request(path, options={}) {
@@ -73,9 +105,11 @@ async function request(path, options={}) {
 }
 function summary() {
  const s=data.summary||{}, active=percent(s.focused_ms,s.elapsed_ms);
- const cards=[['Recognised players',formatNumber(s.players),'Distinct browser IDs'],['Returning players',formatNumber(s.returning_players),'More than one visit'],['Visits',formatNumber(s.sessions),'Recorded sessions'],['Playing time',time(s.play_ms),'Across recorded players'],['Active window',active===null?'No time yet':Math.round(active)+'%','Focused time / window time'],['Window time',time(s.elapsed_ms),'Total recorded visit time']];
+ const at=amount(data.generatedAt)||Date.now()/1000;
+ const livePlayers=new Set((data.visits||[]).filter(v=>v.status==='playing' && at-amount(v.last_seen)<=60).map(v=>v.player_id).filter(Boolean));
+ const cards=[['Playing now',formatNumber(livePlayers.size),'Gameplay signal within 60 seconds'],['Recognised players',formatNumber(s.players),'Distinct browser IDs'],['Returning players',formatNumber(s.returning_players),'More than one visit'],['Visits',formatNumber(s.sessions),'Recorded sessions'],['Playing time',playTime(s.play_ms),'Across recorded players'],['Active window',active===null?'No time yet':Math.round(active)+'%','Focused: '+recordedTime(s.focused_ms)],['Page open',recordedTime(s.elapsed_ms),'Total recorded visit time']];
  $('summary').replaceChildren();
- for(const [title,value,note] of cards){const card=element('article',undefined,'summary-card');card.append(element('h2',title),element('p',value,'metric'),element('p',note,'metric-note'));$('summary').appendChild(card);}
+ for(const [title,value,note] of cards){const card=element('article',undefined,'summary-card');card.append(element('h2',title),element('p',value,'metric'+(value==='No gameplay recorded'?' metric-message':'')),element('p',note,'metric-note'));$('summary').appendChild(card);}
 }
 function matches(player,query) {return !query || [player.name,player.id,player.ip].some(value=>String(value||'').toLowerCase().includes(query));}
 function render() {
@@ -89,23 +123,22 @@ function render() {
   if(!matches(player,query))return;
   const row=element('tr');cell(row,index+1,'rank');playerCell(row,player);
   cell(row,formatNumber(player.levels)+' / '+(data.totalLevels||11),'numeric');cell(row,formatNumber(player.score),'score numeric');
-  cell(row,time(player.play_ms),'nowrap');activity(row,player);cell(row,date(player.last_seen),'nowrap');boards.appendChild(row);
+  timing(row,player);activity(row,player);sessionCell(row,latestVisit(player.id));cell(row,date(player.last_seen),'nowrap');boards.appendChild(row);
  });
  for(const player of [...filtered].sort((a,b)=>amount(b.last_seen)-amount(a.last_seen))){
-  const row=element('tr');playerCell(row,player);cell(row,formatNumber(player.sessions),'numeric');cell(row,time(player.play_ms),'nowrap');activity(row,player);
+  const row=element('tr');playerCell(row,player);cell(row,formatNumber(player.sessions),'numeric');timing(row,player);activity(row,player);sessionCell(row,latestVisit(player.id));
   cell(row,date(player.first_seen),'nowrap');cell(row,date(player.last_seen),'nowrap');cell(row,country(player.country));cell(row,player.ip||'Unknown','mono');peopleRows.appendChild(row);
  }
- const selectedVisits=visits.filter(visit=>!query || [visit.name,visit.player_id,visit.ip,people.get(visit.player_id)?.name].some(value=>String(value||'').toLowerCase().includes(query)));
+ const selectedVisits=visits.filter(visit=>!query || [visit.name,visit.player_id,visit.ip,people.get(visit.player_id)?.name].some(value=>String(value||'').toLowerCase().includes(query))).sort((a,b)=>amount(b.last_seen)-amount(a.last_seen)||amount(b.visited_at)-amount(a.visited_at));
  for(const visit of selectedVisits){
   const row=element('tr'),legacy=!visit.player_id;
   cell(row,date(visit.visited_at),'nowrap');playerCell(row,people.get(visit.player_id),visit.name);
-  cell(row,legacy?'Not recorded':time(visit.play_ms),'nowrap');activity(row,visit,legacy);cell(row,legacy?'Not recorded':time(visit.elapsed_ms),'nowrap');
-  cell(row,mapNames.get(visit.current_map)||'Not started');cell(row,visit.ip||'Unknown','mono');
+  timing(row,visit,legacy);activity(row,visit,legacy);sessionCell(row,visit);cell(row,visit.ip||'Unknown','mono');
   const place=[visit.city,visit.region].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(', ');
   cell(row,country(visit.country)+(place?' · '+place:''));cell(row,visit.browser||'Unknown');visitRows.appendChild(row);
  }
- if(!filtered.length){empty(boards,7,query?'No players match your search.':'No player records yet.');empty(peopleRows,8,query?'No players match your search.':'New player records appear after the updated game is opened.');}
- if(!selectedVisits.length)empty(visitRows,9,query?'No visits match your search.':'No visits recorded yet.');
+ if(!filtered.length){empty(boards,8,query?'No players match your search.':'No player records yet.');empty(peopleRows,9,query?'No players match your search.':'New player records appear after the updated game is opened.');}
+ if(!selectedVisits.length)empty(visitRows,8,query?'No visits match your search.':'No visits recorded yet.');
  $('result-count').textContent=activeTab==='visits'?formatNumber(selectedVisits.length)+' of '+formatNumber(visits.length)+' recent visits shown.':formatNumber(filtered.length)+' of '+formatNumber(players.length)+' player records shown.';
  if(selectedPlayer)renderPlayer();
 }
@@ -115,9 +148,10 @@ function renderPlayer() {
  $('detail-title').textContent=player.name||'Name not entered';$('detail-id').textContent=player.id;
  $('detail-summary').replaceChildren();
  const active=percent(player.focused_ms,player.elapsed_ms);
- const metrics=[['Visits',formatNumber(player.sessions)],['Playing time',time(player.play_ms)],['Active window',active===null?'No time yet':Math.round(active)+'%'],['Best campaign score',formatNumber(player.score)]];
+ const metrics=[['Visits',formatNumber(player.sessions)],['Playing time',playTime(player.play_ms)],['Page open',recordedTime(player.elapsed_ms)],['Focused time',recordedTime(player.focused_ms)],['Active window',active===null?'No time yet':Math.round(active)+'%'],['Best campaign score',formatNumber(player.score)]];
  for(const [label,value] of metrics){const item=element('div');item.append(element('span',label),element('strong',value));$('detail-summary').appendChild(item);}
  const assisted=badge(player);if(assisted)$('detail-summary').appendChild(assisted);
+ $('detail-session').replaceChildren(element('h3','Latest session'),sessionContent(latestVisit(selectedPlayer),true));
  const earned=new Map((data.levels||[]).filter(level=>level.player_id===selectedPlayer).map(level=>[level.map,level]));
  $('detail-levels').replaceChildren();
  for(const [map,name] of maps){
@@ -128,9 +162,9 @@ function renderPlayer() {
   $('detail-levels').appendChild(item);
  }
  const rows=$('detail-visits');rows.replaceChildren();
- const recent=data.visits.filter(visit=>visit.player_id===selectedPlayer).slice(0,12);
- for(const visit of recent){const row=element('tr');cell(row,date(visit.visited_at),'nowrap');cell(row,time(visit.play_ms),'nowrap');activity(row,visit);cell(row,time(visit.elapsed_ms),'nowrap');cell(row,mapNames.get(visit.current_map)||'Not started');cell(row,visit.ip||'Unknown','mono');rows.appendChild(row);}
- if(!recent.length)empty(rows,6,'No visits for this player in the recent visit log.');
+ const recent=data.visits.filter(visit=>visit.player_id===selectedPlayer).sort((a,b)=>amount(b.last_seen)-amount(a.last_seen)||amount(b.visited_at)-amount(a.visited_at)).slice(0,12);
+ for(const visit of recent){const row=element('tr');cell(row,date(visit.visited_at),'nowrap');timing(row,visit);activity(row,visit);sessionCell(row,visit);cell(row,visit.ip||'Unknown','mono');rows.appendChild(row);}
+ if(!recent.length)empty(rows,5,'No visits for this player in the recent visit log.');
  $('player-detail').hidden=false;
 }
 function openPlayer(id) {selectedPlayer=id;renderPlayer();$('detail-title').focus({preventScroll:true});$('player-detail').scrollIntoView({block:'start',behavior:'auto'});}
@@ -150,7 +184,7 @@ async function refresh(silent=false) {
   if(!response.ok)throw new Error('Unavailable');
   const next=await response.json();if(version!==authVersion||access!==token)return;
   if(!Array.isArray(next.players)||!Array.isArray(next.visits))throw new Error('Invalid report');
-  data=next;summary();render();login.hidden=true;report.hidden=false;actions.hidden=false;
+  data=next;reportLoadedAt=Date.now();summary();render();login.hidden=true;report.hidden=false;actions.hidden=false;
   status.textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' UK · refreshes every 30 seconds while this page is visible.';
  }catch(error){if(version===authVersion&&error.name!=='AbortError')status.textContent=data?'Could not refresh. The last loaded report is still shown.':'Could not load analytics. Please try again.';}
  finally{loading=false;$('refresh').disabled=false;report.removeAttribute('aria-busy');}
@@ -173,7 +207,7 @@ for(const button of document.querySelectorAll('[data-tab]')){
  button.addEventListener('click',()=>tab(button.dataset.tab));
  button.addEventListener('keydown',event=>{const tabs=['leaderboard','players','visits'];let index=tabs.indexOf(activeTab);if(event.key==='ArrowRight')index=(index+1)%3;else if(event.key==='ArrowLeft')index=(index+2)%3;else if(event.key==='Home')index=0;else if(event.key==='End')index=2;else return;event.preventDefault();tab(tabs[index],true);});
 }
-setInterval(()=>{if(token&&!document.hidden)refresh(true);},30000);
+setInterval(()=>{if(token&&!document.hidden){if(data)render();refresh(true);}},30000);
 document.addEventListener('visibilitychange',()=>{if(token&&!document.hidden)refresh(true);});
 if(token)refresh();
 }());
