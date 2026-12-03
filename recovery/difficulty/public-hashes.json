@@ -1,0 +1,14 @@
+{
+  "index.html": {
+    "matches": true,
+    "sha256": "1d5766006bfcfc846ad15d5f427c9ee8d5f4aa0295255765aac319ba77d2821e"
+  },
+  "visitors.js": {
+    "matches": true,
+    "sha256": "f430bfffbd4ea0fc20e14dc752129d5d7c9ad416b0b4aa9acfca84d01839022a"
+  },
+  "wad/vranak.pk3": {
+    "matches": true,
+    "sha256": "353a27232d7dac5cb27c07fbfa220113bbf4db938b93c79acdd2b828962b170d"
+  }
+}
