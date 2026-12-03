@@ -1,0 +1,18 @@
+{
+  "loading": true,
+  "title": true,
+  "playing": true,
+  "pausedOrIdle": true,
+  "background": true,
+  "stalled": true,
+  "engineSeen": true,
+  "slowStartupIdleClockFixed": true,
+  "mouseMovementResumesPlay": true,
+  "miniGameIncluded": true,
+  "normalStartupNotAnError": true,
+  "caughtLauncherFailure": true,
+  "resourceFailure": true,
+  "boundedFixedErrorCategories": true,
+  "firstFailurePreserved": true,
+  "progressStorageUnchanged": true
+}

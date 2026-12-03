@@ -495,7 +495,10 @@ class MyClass {
     // cost stays ~1x too.
     async loadFile(url, dest) {
         let response = await fetch(url, { cache: 'no-cache' });
-        
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' while downloading game data.');
+        if (!response.body || typeof response.body.getReader !== 'function')
+            throw new Error('Game data download failed: response body is unreadable.');
+
         const contentLength = response.headers.get('Content-Length');
         const reader = response.body.getReader();
         let downloaded = 0;
@@ -564,9 +567,19 @@ class MyClass {
             
         }
 
-        this.finishProgress();
-
+        if (pointer === 0) throw new Error('Game data download failed: empty file.');
         if (pointer < byteArray.length) byteArray = byteArray.subarray(0, pointer);
+        if (/\.pk3$/i.test(dest)) {
+            const zip = pointer >= 22 && byteArray[0] === 0x50 && byteArray[1] === 0x4b &&
+                ((byteArray[2] === 3 && byteArray[3] === 4) || (byteArray[2] === 5 && byteArray[3] === 6));
+            if (!zip) throw new Error('Game data download failed: invalid PK3 header.');
+        }
+        if (/\.wad$/i.test(dest)) {
+            const wad = pointer >= 12 && (byteArray[0] === 0x49 || byteArray[0] === 0x50) &&
+                byteArray[1] === 0x57 && byteArray[2] === 0x41 && byteArray[3] === 0x44;
+            if (!wad) throw new Error('Game data download failed: invalid WAD header.');
+        }
+        this.finishProgress();
         this.writeFileOwn(dest, byteArray);
         console.log('wrote ' + dest + ' (' + byteArray.length + ' bytes)');
         return byteArray.length;
@@ -1674,6 +1687,7 @@ window['Module'] = {
     canvas: document.getElementById('canvas'),
     print: (text) => myApp.print(text),
     printErr: (text) => myApp.print(text),
+    onAbort: () => { try { window.VrkMetrics?.observe('FATAL ERROR: engine aborted'); } catch (_) {} },
     onRuntimeInitialized: () => myApp.initModule(),
     setStatus: (text) => { if (text) myApp.setStatus(text); },
 };

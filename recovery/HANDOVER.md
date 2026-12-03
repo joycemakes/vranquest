@@ -303,3 +303,8 @@ Release 9153bde9dc2a9361f2e1ebe2276a22863e8ab624 is pushed and remote-verified o
 
 
 Publication complete: Pages run 47228140349 succeeded for 9153bde9dc2a9361f2e1ebe2276a22863e8ab624. Both public files match their committed SHA-256 hashes. The local default core matches the live release. The working tree is clean. The requested asset, Punany voice and staff-icon batch is complete, including old-save compatibility. No further work remains for this batch. The separate analytics question was answered from filtered live timings: Deng had 74 seconds of window time and skitz 16 seconds, with no loaded map recorded; active-window percentage includes loading and menus. No analytics changes were needed.
+
+
+## Player monitoring update
+
+Added current session status, latest level, signal age, page-open/focused/play timers and startup error categories. Old visits remain unknown rather than invented failures. Playing now counts fresh gameplay reports. Fixed the slow-load idle allowance and missing legacy mouse events. Loader now rejects failed HTTP responses, unreadable/empty downloads and invalid archive headers; engine aborts reach diagnostics. No PK3 or saved-game storage changes. Additive D1 migration preserves existing data. Collector timing/diagnostics, loader, backend SQL/authentication and dashboard DOM fixtures passed. A cold-cache public browser attempt timed out without useful evidence, so no claim is made about the cause of historical zero-play visits. The last live sweep at23:39UK found no recent heartbeat, last signalabout12minutesearlier. Next: deploy the monitoring backend and publish the web files, then verify live results.

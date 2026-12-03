@@ -1,0 +1,15 @@
+{
+  "httpErrorsRejected": true,
+  "missingBodyRejected": true,
+  "emptyResponseRejected": true,
+  "htmlAsArchiveRejected": true,
+  "truncatedHeadersRejected": true,
+  "streamFailureRejected": true,
+  "emptyZipAccepted": true,
+  "compressedLengthGrowthPreserved": true,
+  "bufferTrimPreserved": true,
+  "iwadAndPwadAccepted": true,
+  "abortDiagnosticsBounded": true,
+  "stderrBridgePreserved": true,
+  "saveCodeUnchanged": true
+}
