@@ -493,6 +493,25 @@ class MyClass {
     // browser) into OOM on a large pk3 like Brutal Doom. writeFileOwn then hands
     // this exact buffer to MEMFS with canOwn=true (zero-copy), so the resident
     // cost stays ~1x too.
+    // Apply the Toronto repair to the matching published core before GZDoom reads it.
+    async repairTorontoTower(bytes, dest) {
+        if (!/(?:^|\/)vranak\.pk3$/i.test(dest) || bytes.length !== 37971442) return bytes;
+        const digest = async data => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)),
+            byte => byte.toString(16).padStart(2, '0')).join('');
+        if (await digest(bytes) !== 'b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b') return bytes;
+        const response = await fetch('wad/toronto-tower-repair.gz', {cache: 'no-cache'});
+        if (!response.ok || !response.body) throw new Error('Could not download the Toronto tower repair.');
+        const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+        const tail = new Uint8Array(await new Response(stream).arrayBuffer());
+        const repaired = new Uint8Array(37971552);
+        repaired.set(bytes.subarray(0, 33775214));
+        repaired.set(bytes.subarray(33790221, 37808689), 33775214);
+        repaired.set(tail, 37793682);
+        if (await digest(repaired) !== 'c2b82cf84104144598904493b72def591437c5a8eb0eaccb313d61b2b0a67544')
+            throw new Error('Toronto tower repair failed its integrity check.');
+        return repaired;
+    }
+
     async loadFile(url, dest) {
         let response = await fetch(url, { cache: 'no-cache' });
         if (!response.ok) throw new Error('HTTP ' + response.status + ' while downloading game data.');
@@ -579,6 +598,7 @@ class MyClass {
                 byteArray[1] === 0x57 && byteArray[2] === 0x41 && byteArray[3] === 0x44;
             if (!wad) throw new Error('Game data download failed: invalid WAD header.');
         }
+        byteArray = await this.repairTorontoTower(byteArray, dest);
         this.finishProgress();
         this.writeFileOwn(dest, byteArray);
         console.log('wrote ' + dest + ' (' + byteArray.length + ' bytes)');
@@ -1587,7 +1607,7 @@ class MyClass {
                 // This artwork/voice release preserves the prior maps and saved classes.
                 // Reuse its storage key so existing saves remain visible.
                 let signature = bytes.length + ':' + h.toString(16);
-                if (signature === '37971442:a5bacf8b') signature = '35171601:7fa800e7';
+                if (signature === '37971442:a5bacf8b' || signature === '37971552:8736ff50') signature = '35171601:7fa800e7';
                 tag += '|' + a[k].split('/').pop() + ':' + signature;
             }
         } catch (e) { return ''; }
