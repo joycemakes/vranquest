@@ -493,25 +493,29 @@ class MyClass {
     // browser) into OOM on a large pk3 like Brutal Doom. writeFileOwn then hands
     // this exact buffer to MEMFS with canOwn=true (zero-copy), so the resident
     // cost stays ~1x too.
-    // Rebuild the published core with the Toronto repair and the one-level cheats.
+    // Apply the release patch to the matching published game archive.
     async applyCampaignUpdate(bytes, dest) {
         if (!/(?:^|\/)vranak\.pk3$/i.test(dest) || bytes.length !== 37971442) return bytes;
         const digest = async data => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)),
             byte => byte.toString(16).padStart(2, '0')).join('');
         if (await digest(bytes) !== 'b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b') return bytes;
-        const response = await fetch('wad/campaign-cheats-update.gz', {cache: 'no-cache'});
+        const response = await fetch('wad/campaign-cheats-hotbar.gz', {cache: 'no-cache'});
         if (!response.ok || !response.body) throw new Error('Could not download the campaign update.');
         const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
-        const tail = new Uint8Array(await new Response(stream).arrayBuffer());
-        const updated = new Uint8Array(38122643);
-        const ranges = [[0,29106416],[29106841,33775214],[33790221,33901160],[33906999,34876486],[34915309,35006934],[35008379,37808689]];
-        let offset = 0;
-        for (const [start, end] of ranges) {
-            updated.set(bytes.subarray(start, end), offset);
-            offset += end - start;
+        const patch = new Uint8Array(await new Response(stream).arrayBuffer());
+        const updated = new Uint8Array(38123120);
+        let offset = 0, patchOffset = 0;
+        for (const [start, end] of [[0,29106416],[29106841,33775214],[33790221,33901160],[33906999,34876486],[34915309,34937527],[34955186,35006934],[35008379,37808689],[-1,393629]]) {
+            if (start < 0) {
+                updated.set(patch.subarray(patchOffset, patchOffset + end), offset);
+                patchOffset += end;
+                offset += end;
+            } else {
+                updated.set(bytes.subarray(start, end), offset);
+                offset += end - start;
+            }
         }
-        updated.set(tail, offset);
-        if (await digest(updated) !== 'ead38003c384fefa8fbfee698a54b1441da040dc69cec214f464a7fad6d39475')
+        if (await digest(updated) !== 'b94e5f4229c4bdea89d30082e9204753da7f81ff48423ec71df8ef4157d25863')
             throw new Error('Campaign update failed its integrity check.');
         return updated;
     }
@@ -1611,7 +1615,7 @@ class MyClass {
                 // This artwork/voice release preserves the prior maps and saved classes.
                 // Reuse its storage key so existing saves remain visible.
                 let signature = bytes.length + ':' + h.toString(16);
-                if (signature === '37971442:a5bacf8b' || signature === '37971552:8736ff50' || signature === '38122643:20762ffc') signature = '35171601:7fa800e7';
+                if (signature === '37971442:a5bacf8b' || signature === '37971552:8736ff50' || signature === '38122643:20762ffc' || signature === '38123120:6863e5e7') signature = '35171601:7fa800e7';
                 tag += '|' + a[k].split('/').pop() + ':' + signature;
             }
         } catch (e) { return ''; }
