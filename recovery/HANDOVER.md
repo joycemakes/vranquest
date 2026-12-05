@@ -325,3 +325,7 @@ Production push a850ab591dae614b061017b6848216b0b4fa018f adds OCANADA Laser Eyes
 ## Immediate cheats and Laser Eyes hotbar
 
 Production commit edf4d850d533e2703da737ba93dee0aeb619c0fe activates gameplay cheats in the current level and carries them into the next level. Title-screen entry activates on the first level opened. Chapter access still opens only the next chapter. Laser Eyes gets a separate 0 socket in every campaign level and can be reselected with 0. The archive was reconstructed byte for byte and the changed loader passed syntax checks. The new save signature is 38123120:6863e5e7 and reuses the established save key. No playtesting at Chris’s request. Next step: confirm the Pages deployment.
+
+## Illustrated cheat guide and four cheats
+
+Production commit 0af3b0fec39d03f99c2459217caada1e404d9016 adds POPCORN healing drops, DISCO crowd stuns, MAGNET pickup attraction and STUNTMAN melee knockback. The Cheats menu lists codes, effects and active or queued states. The globally registered HUD checks the same active flags and draws a text badge if the coin image is unavailable. Static code-path and archive checks passed. The patched archive is byte-verified and preserves the existing save directory through signature alias 38179618:aa51fa74. No playtesting at Chris’s request. Next step: confirm the Pages deployment.
