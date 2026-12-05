@@ -499,13 +499,13 @@ class MyClass {
         const digest = async data => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)),
             byte => byte.toString(16).padStart(2, '0')).join('');
         if (await digest(bytes) !== 'b899fdff163e2216af7b7fb56e2388bda033a26d20838059820aa671a2fada5b') return bytes;
-        const response = await fetch('wad/campaign-secrets-manual.gz', {cache: 'no-cache'});
+        const response = await fetch('wad/campaign-chapter-cards.gz', {cache: 'no-cache'});
         if (!response.ok || !response.body) throw new Error('Could not download the campaign update.');
         const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
         const patch = new Uint8Array(await new Response(stream).arrayBuffer());
-        const updated = new Uint8Array(38297090);
+        const updated = new Uint8Array(38373682);
         let offset = 0, patchOffset = 0;
-        for (const [start, end] of [[0,69447],[70241,29106416],[29106841,33775214],[33790221,33901160],[33906999,34836274],[34858534,34876486],[34915309,34937527],[34955186,35006934],[35008379,37808689],[-1,590653]]) {
+        for (const [start, end] of [[0,69447],[70241,28871614],[28895834,28908844],[28918452,28985625],[28996636,29005617],[29022146,29106416],[29106841,33761699],[33790221,33824499],[33833894,33901160],[33906999,34791224],[34819275,34836274],[34858534,34876486],[34931129,34937527],[34955186,35006934],[35008379,37808689],[-1,795394]]) {
             if (start < 0) {
                 updated.set(patch.subarray(patchOffset, patchOffset + end), offset);
                 patchOffset += end;
@@ -515,7 +515,7 @@ class MyClass {
                 offset += end - start;
             }
         }
-        if (await digest(updated) !== '7917d6d36fe4bf81955f45b92b0ac9eb2bc8faefaaf7d9210143a886d60b6693')
+        if (await digest(updated) !== '29d2354573e77f542ddb942bdc598ece3f35f93e9aa228cae6cfa540990f7e6c')
             throw new Error('Campaign update failed its integrity check.');
         return updated;
     }
@@ -1615,7 +1615,7 @@ class MyClass {
                 // This artwork/voice release preserves the prior maps and saved classes.
                 // Reuse its storage key so existing saves remain visible.
                 let signature = bytes.length + ':' + h.toString(16);
-                if (signature === '37971442:a5bacf8b' || signature === '37971552:8736ff50' || signature === '38122643:20762ffc' || signature === '38123120:6863e5e7' || signature === '38179618:aa51fa74' || signature === '38296556:31de3044' || signature === '38297287:adba8cd6' || signature === '38297090:b637f370') signature = '35171601:7fa800e7';
+                if (signature === '37971442:a5bacf8b' || signature === '37971552:8736ff50' || signature === '38122643:20762ffc' || signature === '38123120:6863e5e7' || signature === '38179618:aa51fa74' || signature === '38296556:31de3044' || signature === '38297287:adba8cd6' || signature === '38297090:b637f370' || signature === '38373682:4e56c529') signature = '35171601:7fa800e7';
                 tag += '|' + a[k].split('/').pop() + ':' + signature;
             }
         } catch (e) { return ''; }
