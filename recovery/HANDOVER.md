@@ -321,3 +321,7 @@ Chris authorised publishing without playtesting. Production commit 45f05110603e1
 ## One-level cheats
 
 Production push a850ab591dae614b061017b6848216b0b4fa018f adds OCANADA Laser Eyes, WAVY levitation and RAPE one-hit damage. VRANGOD lasts for the next level and VRANWORLD / MINDBEAMS offer the next level in Chapters without opening the whole campaign. The top-right cheat coin and Laser Eyes sprites are included in the generated patch. The loader rebuilds the known public archive byte for byte, including the Toronto fix, and preserves the existing save key through alias 38122643:20762ffc. Loader syntax and archive comparisons passed. Engine playtesting was skipped at Chris’s request. Next step: confirm the Pages deployment.
+
+## Immediate cheats and Laser Eyes hotbar
+
+Production commit edf4d850d533e2703da737ba93dee0aeb619c0fe activates gameplay cheats in the current level and carries them into the next level. Title-screen entry activates on the first level opened. Chapter access still opens only the next chapter. Laser Eyes gets a separate 0 socket in every campaign level and can be reselected with 0. The archive was reconstructed byte for byte and the changed loader passed syntax checks. The new save signature is 38123120:6863e5e7 and reuses the established save key. No playtesting at Chris’s request. Next step: confirm the Pages deployment.
