@@ -11,14 +11,12 @@
 <body>
 <main>
   <header class="page-header">
-    <div><p class="eyebrow">VRANQUEST <span>PRIVATE REPORT</span></p><h1>Player analytics</h1><p class="subtitle">Follow each player's progress across their visits.</p></div>
+    <div id="title-block" hidden><p class="eyebrow">VRANQUEST <span>PRIVATE REPORT</span></p><h1>Player analytics</h1></div>
     <div id="actions" hidden><button id="refresh" type="button">Refresh</button><button id="logout" class="quiet" type="button">Log out</button></div>
   </header>
   <form id="login">
-    <h2>Open the visitor report</h2>
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required autofocus>
-    <button type="submit">View analytics</button>
+    <input id="password" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required autofocus>
+    <button type="submit">Log in</button>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
   <section id="report" hidden aria-label="Player analytics report">
@@ -63,6 +61,6 @@
     </footer>
   </section>
 </main>
-<script src="visitors.js?v=20261203monitoring"></script>
+<script src="visitors.js?v=20261209notext"></script>
 </body>
 </html>

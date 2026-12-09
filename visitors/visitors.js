@@ -94,7 +94,7 @@ function remember(value) {
 }
 function reset() {
  authVersion++;remember('');for(const controller of requests)controller.abort();requests.clear();
- data=null;selectedPlayer='';$('search').value='';login.hidden=false;report.hidden=true;actions.hidden=true;$('player-detail').hidden=true;
+ data=null;selectedPlayer='';$('search').value='';login.hidden=false;report.hidden=true;actions.hidden=true;$('title-block').hidden=true;$('player-detail').hidden=true;
  for(const id of ['summary','leaderboard-rows','player-rows','visit-rows','detail-summary','detail-session','detail-levels','detail-visits'])$(id).replaceChildren();
  for(const id of ['detail-title','detail-id','result-count'])$(id).textContent='';
 }
@@ -184,7 +184,7 @@ async function refresh(silent=false) {
   if(!response.ok)throw new Error('Unavailable');
   const next=await response.json();if(version!==authVersion||access!==token)return;
   if(!Array.isArray(next.players)||!Array.isArray(next.visits))throw new Error('Invalid report');
-  data=next;reportLoadedAt=Date.now();summary();render();login.hidden=true;report.hidden=false;actions.hidden=false;
+  data=next;reportLoadedAt=Date.now();summary();render();login.hidden=true;report.hidden=false;actions.hidden=false;$('title-block').hidden=false;
   status.textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' UK · refreshes every 30 seconds while this page is visible.';
  }catch(error){if(version===authVersion&&error.name!=='AbortError')status.textContent=data?'Could not refresh. The last loaded report is still shown.':'Could not load analytics. Please try again.';}
  finally{loading=false;$('refresh').disabled=false;report.removeAttribute('aria-busy');}
